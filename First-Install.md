@@ -1,8 +1,8 @@
 _last tested on MacOS Sonoma February 6, 2024_
 
-## MacOS Installation
+## MacOS Instructions
 
-These instructions assume you have the following already installed on your Mac.
+This assumes you have the following already installed on your Mac.
 
 * **Xcode command line tools** - open a terminal window and type `xcode-select --install` and accept license, then wait.
 * **Node Version Manager** (`nvm`) - follow instructions for **[nvm-sh](https://github.com/nvm-sh/nvm?tab=readme-ov-file#installing-and-updating)**
