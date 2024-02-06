@@ -1,6 +1,7 @@
-_last tested on MacOS Sonoma February 6, 2024_
+
 
 ## MacOS Instructions
+_last tested on MacOS Sonoma February 6, 2024_
 
 This assumes you have the following already installed on your Mac.
 
