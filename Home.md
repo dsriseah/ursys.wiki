@@ -1,3 +1,3 @@
 Welcome to the ursys wiki!
 
-* [Quick Install (MacOS](install)
+* [Quick Install (MacOS)](install)
