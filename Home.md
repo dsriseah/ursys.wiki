@@ -1,4 +1,4 @@
-Welcome to the ursys wiki!
+Welcome to the URSYS wiki! 
 
 * [Quick Install](First-Install) - Officially MacOS is supported, but Linux should also work.
-* [Walkthrough](Features/Walkthrough)
+* [Creating Addons](Creating-Addons) -

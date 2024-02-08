@@ -1,5 +1,3 @@
-
-
 ## MacOS Instructions
 > _last tested on MacOS Sonoma February 6, 2024_
 
