@@ -2,4 +2,4 @@ Welcome to the URSYS Wiki! Currently, the Wiki hosts notes that are captured fro
 
 * Quick [Install](Installation)
 * Creating [Addons](Addons) 
-* Using (URNET](URNET)
+* Using [URNET](URNET)
