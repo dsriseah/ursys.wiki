@@ -1,5 +1,5 @@
-Welcome to the URSYS wiki! 
+Welcome to the URSYS Wiki! Currently, the Wiki hosts notes that are captured from pull requests and other ad-hoc descriptions from Slack conversations. If there's something specific you'd like to know, just contact Sri and ask!
 
-* [Quick Install](First-Install) - Officially MacOS is supported, but Linux should also work.
+* [Quick Install](First-Install)
 * [Creating Addons](Creating-Addons) 
 * [Using URNET](Using-URNET)
