@@ -4,5 +4,5 @@ Welcome to the URSYS Wiki! Currently, the Wiki hosts notes that are captured fro
 
 Architecture
 
-* [Addon System](Arch/Addons) 
-* [Message System](Arch/URNET) 
+* [Addon System](Addons) 
+* [Message System](URNET) 
