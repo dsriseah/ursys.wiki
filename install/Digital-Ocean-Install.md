@@ -96,14 +96,9 @@ curl -4 icanhazip.com          # shows me my public IPv4 address (e.g. 165.22.37
 # browse to ip address in Chrome or something to see 'Welcome to nginx!' page
 ```
 
-> [!INFO]  
+> [!TIP]
 > Here's the list of **systemctl** commands:
-> `sudo systemctl stop nginx`
-> `sudo systemctl start nginx`
-> `sudo systemctl restart nginx`
-> `sudo systemctl reload nginx`
-> `sudo systemctl disable nginx    # disable start at boot`
-> `sudo systemctl enable nginx     # set to start at boot`
+> `stop` `start` `restart` `reload` `disable` `enable`
 
 Here the host files will be in 'ursys_dsri_xyz/html', with permissions set correctly. Make sure who are logged in at the superuser, not root (use `whoami` to see). Also not that `chown` is on `/html` and `chmod` is not below!
 ```
