@@ -157,6 +157,7 @@ There's another [DO tutorial](https://www.digitalocean.com/community/tutorials/h
 - server block for domain installed
 - check server block domain name
 - check ufw allow 'Nginx Full'
+- check ufw allow 'OpenSSH' (just to make sure we can still login)
 
 We've already done all that, so next we just install the certbot. Make sure we're looged in as our superuse (use `whoami` command to see who you're logged in as). Then it's just a matter of these two lines:
 ```
@@ -223,7 +224,67 @@ Hooray! Incidentally, the serverblock definition has now being annotated with ce
 
 ## Appendix: Setting up SSH
 
-So far we've been relying on digital ocean's console from the control panel, but we'd like to SSH from our own terminal on the local dev machine.
+So far we've been relying on digital ocean's console from the control panel, but we'd like to SSH from our own terminal on the local dev machine. Here's the instructions from [Setting up SSH Keys](https://davidseah.com/2007/02/other-optimizations-for-the-media-temple-dv-base/) from DO, on which this is based:
+
+First generate a key pair if you don't already have one. On your Mac:
+```
+ssh-keygen -t ed25519  # generate key pair identity
+```
+Make sure you use a name like `do-nyc1.ed25519` for the pair, which will live in your `~/.ssh` directory. **Don't overwrite the existing `id_rsa` identitiy!!!** which is the default.
+
+Next, you have to add a new ssh identity to your `~/.ssh/config` file, somethiing like this:
+```
+Host do-nyc1
+  HostName somehost.domain.com
+  User dsri
+  PubkeyAuthentication yes
+  IdentitiesOnly yes
+  IdentityFile ~/.ssh/do_nyc1_ed25519
+  UseKeychain yes
+  AddKeysToAgent yes
+```
+> [!NOTE]
+> It's a good idea to securely back up your keys in case you have to change computers or restore the operating system. If you lose the two key files, you will lose access to any systems you used with with!
+
+After updating the `config` you'll reload the configuration (this is Apple specific):
+```
+ssh-add -K ~/.ssh/keyfile   # this is an Apple thing
+ssh-add -D                  # reload ssh agent with updated config
+```
+
+On the server, you'll want to append the contents of the ***Public*** key to the server's `~/dsri/.ssh/authorized_keys` file. This public key ends with `.pub`, so in this example it would be in the `~/.ssh/do_nyc1_ed25519.pub` file.
+
+To [upload the public key](https://docs.digitalocean.com/products/droplets/how-to/add-ssh-keys/to-existing-droplet/#with-ssh-copy-id):
+```
+ssh-copy-id -i ~/.ssh/publickey dsri@host
+```
+> [!NOTE]
+> in the `.ssh/config` file, the `Host` field is what matches as `user@host`, _not_ `HostName`. For example, if you had two different user names on the same server, you would define two entries with `Host server-alice HostNme server.com` and `Host server-bob HostName server.com` and login with ssh with `ssh alice@server-alice`
+
+After you do that, you should be able to connect to the host with
+```
+ssh dsri@host
+```
+Where `host` is one of the `Host` fields in your `.ssh/config` file.
+
+> [!NOTE]  
+> If there is an issue connecting with the server, it may be because an obsolete version of SHA1 is not allowed by MacOS. The workaround is not to use the default `ssh-keygen` command, but to use a different cipher system `-t ed25519` as shown above. See [this superuser comment](https://superuser.com/a/1749365)
+
+Now that this is all done...
+
+## Appendix: Setting up VSCODE Remote
+
+Using [DO Guide to setting up VSCode for Remote-SSH](https://davidseah.com/2007/02/other-optimizations-for-the-media-temple-dv-base/>
+
+First...
+* open vscode
+* make sure "Remote-SSH" extension is installed
+* cmd-shift-p "Remote-SSH: Connect to Host"
+
+You'll be presented with a list of hosts that are pulled from your `.ssh/config` file. You should be able to just select it.
+
+Now, you can open the folder! If there's a workspace select that!
+
 
 
 ### REFERENCE DOCS
