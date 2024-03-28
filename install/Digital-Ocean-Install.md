@@ -7,7 +7,12 @@ NetCreate can run on a Digital Ocean (DO) Droplet of at **least 1GB** in size wh
 - create DO droplet running Ubuntu 23 on subdomain (nc.dsri.xyz)
 - login as root via DO console
 
-If you want to use Visual Studio You can directly connect to the Digital Ocean droplet through Visual Studio Code, but this requires at least another 1 gigabyte of CPU memory. A 2 gigabyte DO droplet should work fine. 
+#### If you want to use Visual Studio on the Droplet:
+
+You can directly connect to the Digital Ocean droplet through Visual Studio Code, but this requires at least 2GB of working memory by itself. While 2GB droplet will initially work, any editing or search operations will quickly overload it in testing. A 4GB droplet seems to be stable at the time of this writing.
+
+> [!TIP]
+> Create the _smallest_ possible droplet first with 25GB of disk, then _resize CPU only_ to capacity. This keeps your flexibility in having either a minimum build for most things, resizing to the larger capacity later for on-server testing, then scaling down later.
 
 
 Next update ubuntu and other housekeeping chores via the DO droplet console
