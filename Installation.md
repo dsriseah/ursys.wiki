@@ -22,5 +22,5 @@ The Live environment is dependent on configuration files that are tailored for d
 ## System Specific URSYS Installation Instructions
 
 After ensuring that `git` and `nvm` are installed correctly, follow the instructions for your specific system:
-- **[MacOS]()**
-- **[Digital Ocean/Ubuntu]()**
+- **[MacOS](Quick-Install)**
+- **[Digital Ocean/Ubuntu](Digital-Ocean-Install)**
