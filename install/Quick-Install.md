@@ -1,6 +1,16 @@
 ## MacOS Instructions
 > _last tested on MacOS Sonoma February 6, 2024_
 
+PREREQUESITES
+
+This assumes you have the following already installed on your Mac.
+
+* **Xcode command line tools** - open a terminal window and type `xcode-select --install` and accept license, then wait.
+* **Node Version Manager** (`nvm`) - follow instructions for **[nvm-sh](https://github.com/nvm-sh/nvm?tab=readme-ov-file#installing-and-updating)**
+* **Visual Studio Code** - download at [code.visualstudio.com/download](https://code.visualstudio.com/download)
+
+After you've successfully installed the above, you can proceed:
+
 ### Quick Instructions
 
 * `git clone https://github.com/dsriseah/ursys.git`
@@ -10,14 +20,6 @@
 * run the test app with `npm run example`
 
 ### Detailed Instructions
-
-This assumes you have the following already installed on your Mac.
-
-* **Xcode command line tools** - open a terminal window and type `xcode-select --install` and accept license, then wait.
-* **Node Version Manager** (`nvm`) - follow instructions for **[nvm-sh](https://github.com/nvm-sh/nvm?tab=readme-ov-file#installing-and-updating)**
-* **Visual Studio Code** - download at [code.visualstudio.com/download](https://code.visualstudio.com/download)
-
-After you've successfully installed the above, you can proceed:
 
 * Open a terminal window `cd` to your developer directory, then `clone git@github.com:dsriseah/ursys.git`
 * In Visual Studio Code, open the `sri-ursys.code-workspace` project file.
