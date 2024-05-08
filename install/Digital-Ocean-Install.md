@@ -9,12 +9,10 @@ NetCreate can run on a Digital Ocean (DO) Droplet of at **least 1GB** in size wh
 
 #### If you want to use Visual Studio on the Droplet:
 
-You can directly connect to the Digital Ocean droplet through Visual Studio Code, but this requires at least 2GB of working memory by itself. While 2GB droplet will initially work, any editing or search operations will quickly overload it in testing. A 4GB droplet seems to be stable at the time of this writing, which has about 3GB of free space (as reported by `free -h` command) after the VSCode remote server starts up. 
-> [!TIP]
-> Create the _smallest_ possible droplet first with 25GB of disk, then _resize CPU only_ to capacity. This keeps your flexibility in having either a minimum build for most things, resizing to the larger capacity later for on-server testing, then scaling down later.
+You can directly connect to the Digital Ocean droplet through Visual Studio Code, but this requires at least 2GB of working memory by itself. While 2GB droplet will initially work, any editing or search operations will quickly overload it in testing. A 4GB droplet seems to be stable at the time of this writing, which has about 3GB of free space (as reported by `free -h` command) after the VSCode remote server starts up. These links at [StackOverflow](https://stackoverflow.com/a/63495296) and [DevTo](https://dev.to/jennieji/memory-management-in-v8-garbage-collection-and-improvements-18e6) helped with understanding memory allocation for Node JS.
 
 > [!TIP]
-> Helpful info about memory allocation at [StackOverflow](https://stackoverflow.com/a/63495296) and [DevTo](https://dev.to/jennieji/memory-management-in-v8-garbage-collection-and-improvements-18e6)
+> Create the _smallest_ possible droplet first with 25GB of disk, then _resize CPU only_ to capacity. This keeps your flexibility in having either a minimum build for most things, resizing to the larger capacity later for on-server testing, then scaling down later.
 
 Next update ubuntu and other housekeeping chores via the DO droplet console
 ```
