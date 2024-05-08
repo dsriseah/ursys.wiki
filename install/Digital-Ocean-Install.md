@@ -9,7 +9,7 @@ NetCreate can run on a Digital Ocean (DO) Droplet of at **least 1GB** in size wh
 
 #### If you want to use Visual Studio on the Droplet:
 
-You can directly connect to the Digital Ocean droplet through Visual Studio Code, but this requires at least 2GB of working memory by itself. While 2GB droplet will initially work, any editing or search operations will quickly overload it in testing. A 4GB droplet seems to be stable at the time of this writing.
+You can directly connect to the Digital Ocean droplet through Visual Studio Code, but this requires at least 2GB of working memory by itself. While 2GB droplet will initially work, any editing or search operations will quickly overload it in testing. A 4GB droplet seems to be stable at the time of this writing, which has about 3GB of free space (as reported by `free -h` command) after the VSCode remote server starts up.
 
 > [!TIP]
 > Create the _smallest_ possible droplet first with 25GB of disk, then _resize CPU only_ to capacity. This keeps your flexibility in having either a minimum build for most things, resizing to the larger capacity later for on-server testing, then scaling down later.
@@ -249,7 +249,7 @@ Host do-nyc1
   AddKeysToAgent yes
 ```
 > [!NOTE]
-> It's a good idea to securely back up your keys in case you have to change computers or restore the operating system. If you lose the two key files, you will lose access to any systems you used with with!
+> Securely back-up your keys in case you have to change computers or restore the operating system. If you lose the two key files, you will lose access to any systems you used with with!
 
 After updating the `config` you'll reload the configuration (this is Apple specific):
 ```
