@@ -73,5 +73,6 @@ Try `graph` and `net start` as well.
 
 You'll need to create a secure shell (SSH) key pair to connect to the server.
 
-> [!TIP]
-> System Administration notes for [[Ubuntu/Server Admin]] on configuring a Digital Ocean Ubuntu Droplet
+## Server Adminstration Stuff
+
+To make URSYS running on a Digital Ocean Droplet accessible during development, there are a lot of other chores to set up such as https, remote access, etc. See [[Ubuntu Server Admin]] for my collection of running notes.
