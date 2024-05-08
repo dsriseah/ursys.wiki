@@ -121,9 +121,7 @@ certbot renew --dry-run
 Hooray! Incidentally, the serverblock definition has now being annotated with certbot additions that makes this all work. Try `more /etc/nginx/sites-available/ursys_dsri_xyz` to see what's been added.
 
 > [!CAUTION] 
-> wildcard certificates don't work via certbot with autorenewal, so I have to install some kind of "hook script" as described [here](https://www.digitalocean.com/community/tutorials/how-to-acquire-a-let-s-encrypt-certificate-using-dns-validation-with-certbot-dns-digitalocean-on-ubuntu-20-04) in a few months when the current cert expires.
-
-
+> Wildcard certificates don't work on Digital Ocean with autorenewal, so I have to install some kind of "hook script" as described [here](https://www.digitalocean.com/community/tutorials/how-to-acquire-a-let-s-encrypt-certificate-using-dns-validation-with-certbot-dns-digitalocean-on-ubuntu-20-04) in a few months when the current cert expires. 
 
 ## 4. Setting up SSH Access Key Pairs for User
 
