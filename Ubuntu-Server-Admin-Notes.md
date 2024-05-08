@@ -9,6 +9,8 @@ usermod -aG sudo dsri
 ```
 which makes sure my Ubuntu instance is up-to-date, and I have a user named `dsri` that is part of the superuser group so I can use `sudo` to execute privileged commands.
 
+
+
 ## Making the Droplet Reachable
 
 Do this in the DO Control Panel under **Networking**, and point subdomains to specific droplets. For example, I've pointed the `ursys.dsri.xyz` domain to my Ubuntu droplet using the DO Control Panel. The domain's nameservers are set to `ns1.digitalocean.com`, etc so this works.
@@ -83,7 +85,9 @@ sudo systemctl restart nginx
 ```
 Browse to the website and you should see that your index file being served for the domain. If you go directly to the IP address, you should see the default nginx greeting that's stored in `/var/www` (see the nginx conf default server)
 
-## Appendix: Setting up HTTPS with SSL Certificate from Let's Encrypt
+
+
+## Setting up HTTPS with SSL Certificate from Let's Encrypt
 
 There's another [DO tutorial](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-20-04) on setting up nginx with let's encrypt. Basically make sure these preequisites are already set:
 
@@ -211,7 +215,7 @@ Where `host` is one of the `Host` fields in your `.ssh/config` file.
 
 Now that this is all done...
 
-## Appendix: Setting up VSCODE Remote
+## Setting up VSCODE Remote Server
 
 Using [DO Guide to setting up VSCode for Remote-SSH](https://davidseah.com/2007/02/other-optimizations-for-the-media-temple-dv-base/)...
 
