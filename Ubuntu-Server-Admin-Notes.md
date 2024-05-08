@@ -11,13 +11,13 @@ which makes sure my Ubuntu instance is up-to-date, and I have a user named `dsri
 
 
 
-## Making the Droplet Reachable
+## 1. Making the Droplet Reachable
 
 Do this in the DO Control Panel under **Networking**, and point subdomains to specific droplets. For example, I've pointed the `ursys.dsri.xyz` domain to my Ubuntu droplet using the DO Control Panel. The domain's nameservers are set to `ns1.digitalocean.com`, etc so this works.
 
 At minimum, I need to setup various services. So far, we only have SSH installed and a superuser `dsri` created. These following steps are roughly in the order that makes sense, building on previous steps.
 
-## 1. Setting up NGINX Web Server
+## 2. Setting up NGINX Web Server
 
 From [this tutorial](https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-ubuntu-22-04#step-1-installing-nginx), modified for use from the Digital Ocean root console.
 ```
@@ -87,7 +87,7 @@ Browse to the website and you should see that your index file being served for t
 
 
 
-## 2. Setting up HTTPS with SSL Certificate from Let's Encrypt
+## 3. Setting up HTTPS with SSL Certificate from Let's Encrypt
 
 There's another [DO tutorial](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-20-04) on setting up nginx with let's encrypt. Basically make sure these preequisites are already set:
 
@@ -167,7 +167,7 @@ Hooray! Incidentally, the serverblock definition has now being annotated with ce
 
 
 
-## 3. Setting up SSH Access Key Pairs for User
+## 4. Setting up SSH Access Key Pairs for User
 
 So far we've been relying on Digital Ocean's console from the control panel, but we'd like to SSH from our own terminal on the local dev machine. This involves creating an **ssh key pair** on the machine that I want to login *from*, and then copying the public part of the key pair to the DO Droplet. 
 
@@ -219,7 +219,7 @@ Where `host` is one of the `Host` fields in your `.ssh/config` file.
 
 
 
-## Setting up VSCODE Remote Server
+## 5. Configuring VSCode for Remote Editing
 
 Using [DO Guide to setting up VSCode for Remote-SSH](https://davidseah.com/2007/02/other-optimizations-for-the-media-temple-dv-base/)...
 
@@ -234,7 +234,7 @@ Now, you can open the folder! If there's a workspace select that!
 
 
 
-## Enabling the Firewall
+## Appendix: Enabling the Firewall
 
 
 
