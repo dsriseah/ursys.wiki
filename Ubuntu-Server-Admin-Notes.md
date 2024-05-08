@@ -17,6 +17,9 @@ Do this in the DO Control Panel under **Networking**, and point subdomains to sp
 
 At minimum, I need to setup various services. So far, we only have SSH installed and a superuser `dsri` created. These following steps are roughly in the order that makes sense, building on previous steps.
 
+
+
+
 ## 2. Setting up NGINX Web Server
 
 From [this tutorial](https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-ubuntu-22-04#step-1-installing-nginx), modified for use from the Digital Ocean root console.
@@ -105,68 +108,21 @@ We've already done all that, so next we just install the **Let's Encrypt CertBot
 Still as root via the DO Control Panel, run these two lines:
 ```
 apt install certbot python3-certbot-nginx
-certbot --nginx -v -d ursys.dsri.xyz   # can include multiple -d options
+certbot --nginx -v -d *.dsri.xyz -d dsri.xyz  # wildcard subdomain plus main domain
 ```
-(alternate manual setup to investigate later: `certbot certonly --manual --preferred-challenges dns -d '*.dsri.xyz' -d dsri.xyz.com
-`)
+After following the instructions and seeing confirmation that the certificate has been installed in `nginx` config, test that the certificate will autorenew via `certbot`
 
-You'll see output like:
+> [!WARNING] wildcard certificates don't work via certbot with autorenewal, so I have to install some kind of "hook script" as described [here](https://www.digitalocean.com/community/tutorials/how-to-acquire-a-let-s-encrypt-certificate-using-dns-validation-with-certbot-dns-digitalocean-on-ubuntu-20-04) in a few months when the current cert expires.
+
 ```
-Saving debug log to /var/log/letsencrypt/letsencrypt.log
-Plugins selected: Authenticator nginx, Installer nginx
-Enter email address (used for urgent renewal and security notices)
- (Enter 'c' to cancel): david@davidseah.com 
-
-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-Please read the Terms of Service at
-https://letsencrypt.org/documents/LE-SA-v1.3-September-21-2022.pdf. You must
-agree in order to register with the ACME server. Do you agree?
-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-(Y)es/(N)o: Y
-
-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-Would you be willing, once your first certificate is successfully issued, to
-share your email address with the Electronic Frontier Foundation, a founding
-partner of the Let's Encrypt project and the non-profit organization that
-develops Certbot? We'd like to send you email about our work encrypting the web,
-EFF news, campaigns, and ways to support digital freedom.
-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-(Y)es/(N)o: N
-Account registered.
-Requesting a certificate for ursys.dsri.xyz
-Performing the following challenges:
-http-01 challenge for ursys.dsri.xyz
-Waiting for verification...
-Cleaning up challenges
-
-Successfully received certificate.
-Certificate is saved at: /etc/letsencrypt/live/ursys.dsri.xyz/fullchain.pem
-Key is saved at:         /etc/letsencrypt/live/ursys.dsri.xyz/privkey.pem
-This certificate expires on 2024-06-20.
-These files will be updated when the certificate renews.
-Certbot has set up a scheduled task to automatically renew this certificate in the background.
-
-Deploying certificate
-Deploying Certificate to VirtualHost /etc/nginx/sites-enabled/ursys_dsri_xyz
-Successfully deployed certificate for nc.dsri.xyz to /etc/nginx/sites-enabled/ursys_dsri_xyz
-Redirecting all traffic on port 80 to ssl in /etc/nginx/sites-enabled/ursys_dsri_xyz
-Congratulations! You have successfully enabled HTTPS on https://ursys.dsri.xyz
-
-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-If you like Certbot, please consider supporting our work by:
- * Donating to ISRG / Let's Encrypt:   https://letsencrypt.org/donate
- * Donating to EFF:                    https://eff.org/donate-le
-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-```
-Then, test that **certbot** will autorenew
-```
-sudo systemctl status certbot.timer
+systemctl status certbot.timer
 ```
 Then test that it would work with
 ```
-sudo certbot renew --dry-run
+certbot renew --dry-run
 ```
 Hooray! Incidentally, the serverblock definition has now being annotated with certbot additions that makes this all work. Try `more /etc/nginx/sites-available/ursys_dsri_xyz` to see what's been added.
+
 
 
 
