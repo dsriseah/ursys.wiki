@@ -161,7 +161,7 @@ sudo certbot renew --dry-run
 ```
 Hooray! Incidentally, the serverblock definition has now being annotated with certbot additions that makes this all work. Try `more /etc/nginx/sites-available/ursys_dsri_xyz` to see what's been added.
 
-## Appendix: Setting up SSH
+## Setting up SSH Access
 
 So far we've been relying on digital ocean's console from the control panel, but we'd like to SSH from our own terminal on the local dev machine. Here's the instructions from [Setting up SSH Keys](https://davidseah.com/2007/02/other-optimizations-for-the-media-temple-dv-base/) from DO, on which this is based:
 
