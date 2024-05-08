@@ -112,7 +112,8 @@ certbot --nginx -v -d *.dsri.xyz -d dsri.xyz  # wildcard subdomain plus main dom
 ```
 After following the instructions and seeing confirmation that the certificate has been installed in `nginx` config, test that the certificate will autorenew via `certbot`
 
-> [!WARNING] wildcard certificates don't work via certbot with autorenewal, so I have to install some kind of "hook script" as described [here](https://www.digitalocean.com/community/tutorials/how-to-acquire-a-let-s-encrypt-certificate-using-dns-validation-with-certbot-dns-digitalocean-on-ubuntu-20-04) in a few months when the current cert expires.
+> [!WARNING] 
+> wildcard certificates don't work via certbot with autorenewal, so I have to install some kind of "hook script" as described [here](https://www.digitalocean.com/community/tutorials/how-to-acquire-a-let-s-encrypt-certificate-using-dns-validation-with-certbot-dns-digitalocean-on-ubuntu-20-04) in a few months when the current cert expires.
 
 ```
 systemctl status certbot.timer
