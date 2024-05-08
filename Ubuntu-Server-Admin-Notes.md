@@ -15,9 +15,9 @@ which makes sure my Ubuntu instance is up-to-date, and I have a user named `dsri
 
 Do this in the DO Control Panel under **Networking**, and point subdomains to specific droplets. For example, I've pointed the `ursys.dsri.xyz` domain to my Ubuntu droplet using the DO Control Panel. The domain's nameservers are set to `ns1.digitalocean.com`, etc so this works.
 
-Next, I have to add some public services
+At minimum, I need to setup various services. So far, we only have SSH installed and a superuser `dsri` created. These following steps are roughly in the order that makes sense, building on previous steps.
 
-## Setting up NGINX Web Server
+## 1. Setting up NGINX Web Server
 
 From [this tutorial](https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-ubuntu-22-04#step-1-installing-nginx), modified for use from the Digital Ocean root console.
 ```
@@ -87,7 +87,7 @@ Browse to the website and you should see that your index file being served for t
 
 
 
-## Setting up HTTPS with SSL Certificate from Let's Encrypt
+## 2. Setting up HTTPS with SSL Certificate from Let's Encrypt
 
 There's another [DO tutorial](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-20-04) on setting up nginx with let's encrypt. Basically make sure these preequisites are already set:
 
@@ -165,9 +165,13 @@ sudo certbot renew --dry-run
 ```
 Hooray! Incidentally, the serverblock definition has now being annotated with certbot additions that makes this all work. Try `more /etc/nginx/sites-available/ursys_dsri_xyz` to see what's been added.
 
-## Setting up SSH Access
 
-So far we've been relying on digital ocean's console from the control panel, but we'd like to SSH from our own terminal on the local dev machine. Here's the instructions from [Setting up SSH Keys](https://davidseah.com/2007/02/other-optimizations-for-the-media-temple-dv-base/) from DO, on which this is based:
+
+## 3. Setting up SSH Access Key Pairs for User
+
+So far we've been relying on Digital Ocean's console from the control panel, but we'd like to SSH from our own terminal on the local dev machine. This involves creating an **ssh key pair** on the machine that I want to login *from*, and then copying the public part of the key pair to the DO Droplet. 
+
+Here's the instructions from [Setting up SSH Keys](https://davidseah.com/2007/02/other-optimizations-for-the-media-temple-dv-base/) from DO, on which this is based:
 
 First generate a key pair if you don't already have one. On your Mac:
 ```
@@ -213,7 +217,7 @@ Where `host` is one of the `Host` fields in your `.ssh/config` file.
 > [!NOTE]  
 > If there is an issue connecting with the server, it may be because an obsolete version of SHA1 is not allowed by MacOS. The workaround is not to use the default `ssh-keygen` command, but to use a different cipher system `-t ed25519` as shown above. See [this superuser comment](https://superuser.com/a/1749365)
 
-Now that this is all done...
+
 
 ## Setting up VSCODE Remote Server
 
@@ -227,4 +231,10 @@ First...
 You'll be presented with a list of hosts that are pulled from your `.ssh/config` file. You should be able to just select it.
 
 Now, you can open the folder! If there's a workspace select that!
+
+
+
+## Enabling the Firewall
+
+
 
