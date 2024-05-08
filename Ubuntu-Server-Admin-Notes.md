@@ -107,6 +107,9 @@ Still as root via the DO Control Panel, run these two lines:
 apt install certbot python3-certbot-nginx
 certbot --nginx -v -d ursys.dsri.xyz   # can include multiple -d options
 ```
+(alternate manual setup to investigate later: `certbot certonly --manual --preferred-challenges dns -d '*.dsri.xyz' -d dsri.xyz.com
+`)
+
 You'll see output like:
 ```
 Saving debug log to /var/log/letsencrypt/letsencrypt.log
