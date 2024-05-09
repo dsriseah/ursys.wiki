@@ -38,9 +38,17 @@ These directives are for **maintaining clarity of the source code and program op
 - If multiple files are part of the same system or module, name them so they sort alphabetically together and be consistent with other patterns in the source code
 - Add runtime error detection and helpful reporting as confusion and installation errors are noted in supporting the code
 - Double-check for clear and consistent technical system naming, avoiding use of words that are overused like “type”, “module”, “feature”, etc as much as possible.
+
+These directives address coding style that do not take other developer's experiences into account.
+
 - Don’t leave debug comments in the source code before making an official pull request
 - Don’t leave testing stuff in the Javascript console
 - Don’t leave flagged bugs in the code
 - Don’t leave unused source code, functions, or API calls. Mark them as unused or deprecated in the function signature or first line of function
 - Ensure the build process does not emit ANY warnings; resolve them immediately
-- Follow module commenting style and naming conventions defined in .vscode/module.code-snippets
+- Follow module commenting style and naming conventions defined in `.vscode/module.code-snippets`
+- Check your method names, variables, parameters, and API calls for grammatical and spelling consistency. 
+- Avoid "tricky code" that uses esoteric knowledge of the language that may be unclear to intermediate-level programmers
+- Avoid premature optimization that makes . Optimize when performance becomes an issue. 
+- Avoid indirect access or multi-hop data lookups/invocations as much as possible. If you are passing the same operation or parameters more than once under different names, try to simplify it. 
+
