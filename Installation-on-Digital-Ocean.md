@@ -1,5 +1,4 @@
-## Digital Ocean Minimum Instructions
-> _last tested on DO Ubuntu 23.10 x64 March 22, 2024_
+_last tested on DO Ubuntu 23.10 x64 March 22, 2024_
 
 The URSYS Build Framework can run on a Digital Ocean (DO) Droplet of at **least 1GB** in size when using the command line directly through its console. You should create a distinct user for running the framework rather than run as root.
 
@@ -7,7 +6,7 @@ The URSYS Build Framework can run on a Digital Ocean (DO) Droplet of at **least 
 - create DO droplet running Ubuntu 23 on subdomain (nc.dsri.xyz)
 - login as root via DO console
 
-#### If you want to use Visual Studio on the Droplet:
+_If you want to use Visual Studio on the Droplet_
 
 You can directly connect to the Digital Ocean droplet through Visual Studio Code, but this requires at least 2GB of working memory by itself. While 2GB droplet will initially work, any editing or search operations will quickly overload it in testing. A 4GB droplet seems to be stable at the time of this writing, which has about 3GB of free space (as reported by `free -h` command) after the VSCode remote server starts up. These links at [StackOverflow](https://stackoverflow.com/a/63495296) and [DevTo](https://dev.to/jennieji/memory-management-in-v8-garbage-collection-and-improvements-18e6) helped with understanding memory allocation for Node JS.
 
@@ -73,6 +72,6 @@ Try `graph` and `net start` as well.
 
 You'll need to create a secure shell (SSH) key pair to connect to the server.
 
-## Server Adminstration Stuff
+_Server Adminstration Stuff_
 
 To make URSYS running on a Digital Ocean Droplet accessible during development, there are a lot of other chores to set up such as https, remote access, etc. See [[Ubuntu Server Admin]] for my collection of running notes.
