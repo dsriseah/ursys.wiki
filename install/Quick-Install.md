@@ -12,11 +12,11 @@ For Linux/Ubuntu:
 
 After you've successfully installed the above, you can proceed:
 
-### Quick Instructions
-
 * `git clone https://github.com/dsriseah/ursys.git`
 * `cd ursys`
 * in VSCODE, open the `sri-ursys.code-workspace` workspace file
 * in the VSCODE integrated terminal: `nvm use; npm ci`
 * run the test app with `npm run example`
 
+Detailed Instructions for [MacOS]()
+Detailed Instructions for [Linux/Ubuntu on Digital Ocean]()
