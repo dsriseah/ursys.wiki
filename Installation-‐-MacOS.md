@@ -3,6 +3,7 @@
 * Open a terminal window `cd` to your developer directory, then `clone git@github.com:dsriseah/ursys.git`
 * In Visual Studio Code, open the `sri-ursys.code-workspace` project file.
 
+> [!TIP]
 > You may see the list of recommended extensions for this project, and choose to install them. Next:
 
 * In VSCode, type `ctrl ~ (tilde)` to open the **integrated terminal**.
