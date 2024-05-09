@@ -19,8 +19,17 @@ The Build Framework's target developer is an intermediate-level programmer who d
 
 The Live environment is dependent on configuration files that are tailored for day-to-day use, but you must **open the `.code-workspace` project file** to ensure runtime checks are working.
 
-## System Specific URSYS Installation Instructions
+## URSYS Build Framework Installation Instructions
+
+### Quick Installation
 
 After ensuring that `git` and `nvm` are installed correctly, follow the instructions for your specific system:
+
+1. From the terminal: `git clone https://github.com/dsriseah/ursys.git`
+2. Open **Visual Studio Code** and open the `sri-ursys` workspace file.
+3. Open the integrated terminal (`ctrl ~`), type: `nvm use; npm ci`
+4. Run the test app with `npm run example`
+
+### Detailed Installation
 - **[MacOS](Installation-on-MacOS)** Quick Install
 - **[Ubuntu](Installation-on-Digital-Ocean)** on Digital Ocean
