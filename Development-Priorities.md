@@ -4,15 +4,15 @@ URSYS is a build framework for web applications of medium complexity and speed, 
 
 We also try to accommodate developers who are not interested in the deep guts of computer programming theory by relying on simple data structures and concepts that map well to "one program" rather than a constellation of servers and services to manage. 
 
-The developer experience goal is to provide immediate gratification and feedback in the development cycle:
+The developer experience goal is to provide **immediate gratification and feedback in the development cycle**:
 
 - "I can clone the source code from git, do a one-line install, and it runs immediately without other setup". 
 - "I can modify the source code as the program runs results in instant feedback"
 - "I can understand data structures and infer how the program works without 10 years of programming experience or a CS degree"
 
-## DIRECTIVES
+## Directives
 
-These directives list metrics that match our developer experience goals.
+These directives list metrics that match our **developer experience goals**.
 
 - Projects are standalone, one-command install and startup without additional configuration needed to “just see something happen” immediately.
 - Projects can be built on a Macbook with our minimum installation requirements (`xcodeselect` to add `git` and `nvm` to provide node version control)
@@ -20,7 +20,7 @@ These directives list metrics that match our developer experience goals.
 - Standardize on free tools and code editors to make installation quick and accessible for students and researchers, with standardized config of workspace via prettier, eslint, editorconfig, .gitignore, the vscode .code-workspace and .vscode/settings.json, and nvm. 
 - Use hot reloading servers wherever possible when any file is touched.
 
-These directives are for providing a uniformly good experience for everyone who is touching the source code.
+These directives are for providing a **uniformly good editing experience** for everyone who is touching the source code.
 
 - We enforce source code formatting on save with the prettier configuration file and the VSCode Prettier extension. 
 - Linting is handled with our custom set of ESLint rules in the editor with the VSCode ESLint plugin.
@@ -31,7 +31,7 @@ These directives are for providing a uniformly good experience for everyone who 
 - Enforce (or flag) use of the source code-workspace project file, so recommended VSCode extensions are installed by users
 - Provide runtime status messages in the browser javascript 
 
-These directives are related to code quality patterns that improve clarity of the source code for people who are exploring parts of it for the first time, building up their understanding of how the source code relates to program operation.
+These directives are for **maintaining clarity of the source code and program operation** for people who are exploring parts of it for the first time.
 
 - System features should be autoconfiguring on startup without need for explicit calls. If they are managing dynamic data, they maintain a collection of a guaranteed up-to-date data in their buffers. Importing a module of this type should handle its connections through the lifecycle interface.
 - Leave breadcrumbs that refer to other necessary files or information so new users/researchers can find the relevant related areas, but we try to avoid having too many indirect jumps.
