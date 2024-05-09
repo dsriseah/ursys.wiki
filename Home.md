@@ -3,7 +3,8 @@ Welcome to the URSYS Wiki! Currently, the Wiki hosts notes that are captured fro
 Installation & Config
 
 * [[Quick Install]]
-* [[Digital Ocean Install]]
+* [[Installation on MacOS]]
+* [[Installation on Digital Ocean]]
 
 Code Architecture
 
