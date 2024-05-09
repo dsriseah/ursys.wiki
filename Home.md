@@ -6,7 +6,7 @@ Configuration and Management
 
 Code Architecture
 
-* [[Overview of URSYS]]
+* [[Overview of URSYS Networking]]
 * [[Overview of URSYS Addons]]
 
 Specifications
