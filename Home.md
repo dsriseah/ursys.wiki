@@ -6,8 +6,8 @@ Configuration and Management
 
 Code Architecture
 
-* [[Addons Overview]]
-* [[URNET Overview]]
+* [[Overview of URSYS]]
+* [[Overview of URSYS Addons]]
 
 Specifications
 
