@@ -1,4 +1,4 @@
-To install the URSYS Build Framework, you'll need to have `git` and `nvm` already installed as per the [[Quick Install]] docs.
+To install the URSYS Build Framework, you'll need to have `git` and `nvm` already installed as per the [[Installation]] docs.
 
 * Open a terminal window `cd` to your developer directory, then `clone git@github.com:dsriseah/ursys.git`
 * In Visual Studio Code, open the `sri-ursys.code-workspace` project file.
