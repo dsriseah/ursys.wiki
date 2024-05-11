@@ -1,4 +1,4 @@
-My testing instance is a Digital Ocean 4GB Ubuntu Droplet. This is an unmanaged bareUbuntu install, so I have to do a bunch of stuff to make it reachable by the outside world. Setting up this access is done from the Digital Ocean control panel via their website, as this provides root login via their console tool. 
+My testing instance is a Digital Ocean 4GB Ubuntu Droplet. This is an unmanaged bare Ubuntu install, so I have to do a bunch of stuff to make it reachable by the outside world. Setting up this access is done from the Digital Ocean control panel via their website, as this provides root login via their console tool. 
 
 Note: I've already executed these commands on the freshly created server:
 ```
