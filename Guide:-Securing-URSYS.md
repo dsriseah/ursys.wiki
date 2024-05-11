@@ -22,7 +22,9 @@ location /app/ {
   proxy_read_timeout 7200;  # 2 hours
 }
 ```
-3. Make sure the express app's `listen()` is using the address `http://127.0.0.1:8080` to force IPV4.
+3. **restart nginx** by first testing the config with `nginx -t` then `systemctl nginx restart`
+4. Make sure the express app's `listen()` is using the address `http://127.0.0.1:8080` to force IPV4.
+
 
 > [!NOTE]
 > The proxy settings specific for websockets are `proxy_http_version`, "Upgrade", and "Connection". WebSocket requires HTTP/1.1. The Upgrade and Connection headers are passed-through to the WebSocket Server library in the Express application so it can configure itself appropriately. 
