@@ -1,6 +1,6 @@
 The URSYS Build Framework utilizes both Express webservers and WebSocket servers running on **localhost**, and do not support https. This is sufficient for developing on your own machine, but if you want to deploy to a remote server you want at least secure http (https). This guide provides details on how to achieve that.
 
-### Configuring NGINX as WebSocket and WebServer Proxy
+## Configuring NGINX as WebSocket and WebServer Proxy
 
 While our Node Express code uses plain http, Nginx can both handle https and redirect websocket connections. 
 
@@ -24,7 +24,7 @@ location /app/ {
 ```
 3. **Restart nginx** by first testing the config with `nginx -t` then `systemctl nginx restart`
 
-### Modifying the Express App for the Proxy
+## Modifying the Express App for the Proxy
 
 Make sure your Express app's `listen()` is using the address `http://127.0.0.1:8080` to force IPV4, then browser to the route (here it's set to app) on the Nginx server. 
 
