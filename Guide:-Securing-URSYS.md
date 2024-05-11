@@ -1,6 +1,6 @@
 The URSYS Build Framework utilizes both Express webservers and WebSocket servers running on **localhost**, and do not support https. This is sufficient for developing on your own machine, but if you want to deploy to a remote server you want at least secure http (https). This guide provides details on how to achieve that.
 
-## Using NGINX as a Proxy
+### Configuring NGINX as WebSocket and WebServer Proxy
 
 While our Node Express code uses plain http, Nginx can both handle https and redirect websocket connections. 
 
@@ -22,12 +22,15 @@ location /app/ {
   proxy_read_timeout 7200;  # 2 hours
 }
 ```
-3. **restart nginx** by first testing the config with `nginx -t` then `systemctl nginx restart`
-4. Make sure the express app's `listen()` is using the address `http://127.0.0.1:8080` to force IPV4.
+3. **Restart nginx** by first testing the config with `nginx -t` then `systemctl nginx restart`
 
+### Modifying the Express App for the Proxy
 
-> [!NOTE]
-> The proxy settings specific for websockets are `proxy_http_version`, "Upgrade", and "Connection". WebSocket requires HTTP/1.1. The Upgrade and Connection headers are passed-through to the WebSocket Server library in the Express application so it can configure itself appropriately. 
+Make sure your Express app's `listen()` is using the address `http://127.0.0.1:8080` to force IPV4, then browser to the route (here it's set to app) on the Nginx server. 
+
+This proxy is forwarding the url to `127.0.0.1:8080` _without_ additional route information. To support that, you will need to rewrite your nginx location block _and_ express server accordingly to handle **routes** and **route parameters**. 
+
+## Appendix: Complete Config
 
 This particular location block redirects a **single** path like `http://ursys.dsri.xyz/app/` to the Express app running on `127.0.0.1:8080`, handling websocket traffic as well. The `http` connection is changed to `https` behind the scenes through the nginx configuration.
 
@@ -87,4 +90,8 @@ server {
 
 }
 ```
+
+> [!NOTE]
+> The proxy settings specific for websockets are `proxy_http_version`, "Upgrade", and "Connection". WebSocket requires HTTP/1.1. The Upgrade and Connection headers are passed-through to the WebSocket Server library in the Express application so it can configure itself appropriately. 
+
  
