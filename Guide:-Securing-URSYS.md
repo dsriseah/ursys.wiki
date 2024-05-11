@@ -4,7 +4,7 @@ The URSYS Build Framework utilizes both Express webservers and WebSocket servers
 
 While our Node Express code uses plain http, Nginx can both handle https and redirect websocket connections. 
 
-1. Follow [[Guide: Ubuntu Server Adminstration]] to set up nginx with let's encrypt
+1. Follow [[Guide: Ubuntu Server Administration]] to set up nginx with let's encrypt
 2. Add the following **location** to the nginx **https server block**, which in this example will redirect https://ursys.dsri.xyz/app/ to the express app
 ```nginx
 server_name ursys.dsri.xyz ;
