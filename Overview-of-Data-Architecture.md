@@ -20,6 +20,8 @@ In general, datacore modules use a "write then notify" loop. Using the CRUD API 
 
 Examples of datacore architecture is implicit in all of our simulation-based realtime data as the `piece manager` classes (GEMSTEP), `nodes and edges` database modules for graphs (NETCREATE, MEME).
 
+`code examples link`
+
 ## APPCORE MODULES
 
 These use the `ac-` module naming pattern, and similarly to datacore modules implement a very specific set of operations related to the application. Like with datacore, there can be multiple appcore modules, each importing one or more datacore modules with which to interact with.
@@ -44,8 +46,12 @@ The State Manager propagates back to the UI component(s) that have subscribed to
 The Appcore, since it's centralizing handling of state, can then perform additional operations by requesting followup changes.
 AppCores can communicate with other AppCores by using the URSYS messaging system if necessary, or by loading a read-only instance of UI State Manager instance that corresponds to other AppCores since they are all named and unique.
 
+`code examples link`
+
 ## ARCHITECTURAL GOALS
 
 The gist of this architecture is to consolidate APIs for data and ui transformations in smaller modules so they are easier to understand. There are some protections in place to force developers to not reuse property names and think-through their operational groups, actions, and shareable state.
 
 However, it is also up to the programmer to think systematically about how different types of data, derived data, view models, and user interface handling are separate and distinct entities that do not overlap while maintaining good consistency in API method and property naming.
+
+`complete code example link`
