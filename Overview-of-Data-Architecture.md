@@ -55,3 +55,7 @@ The gist of this architecture is to consolidate APIs for data and ui transformat
 However, it is also up to the programmer to think systematically about how different types of data, derived data, view models, and user interface handling are separate and distinct entities that do not overlap while maintaining good consistency in API method and property naming.
 
 `complete code example link`
+
+## STATE MANAGER CLASS
+
+TBD
