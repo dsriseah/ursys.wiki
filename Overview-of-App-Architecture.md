@@ -84,5 +84,4 @@ To make this all work seamlessly, there's a particular way that each type of mod
 
 The above section discusses direct dependencies through `import` and other means. However, URSYS provides the **messaging system** which allows programmers to decouple modules from each other through the same interface. DataCore and AppCore modules may make use of the messaging system to **broadcast** interesting state changes to subscribers anywhere in the system. The validity of this data is ensured through the LifeCycle system which strictly controls validity of data and the operations that produce data such that when one's code runs, it doesn't have to worry about annoying asynchronous programming structure. 
 
-The same interface also works across the network, providing asynchronous transactions `CALL` (data sent, data received in return) as well as `SIGNAL`, `SEND`, and `PING` methods.  
-
+The same interface also works across the network, providing asynchronous transactions `CALL` (data sent, data received in return) as well as `SIGNAL`, `SEND`, and `PING` methods. More detail can be found in [[Overview of URSYS Networking]].
