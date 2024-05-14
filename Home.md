@@ -10,8 +10,8 @@ Code Architecture
 * [[Overview of App Architecture]]
 
 Code Concepts
-* [[Overview of URSYS Core]] 
-* [[Overview of URSYS Addons]]
+* [[Overview of URSYS Core Build Framework]] 
+* [[Overview of URSYS Addons Framework]]
 * [[Overview of URSYS Networking]]
 
 
