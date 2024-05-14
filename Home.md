@@ -9,7 +9,7 @@ Code Architecture
 * [[Overview of URSYS]]
 * [[Overview of URSYS Networking]]
 * [[Overview of URSYS Addons]]
-* [[Overview of Data Architecture]]
+* [[Overview of App Architecture]]
 
 Specifications
 
