@@ -10,4 +10,4 @@ URSYS is a "build framework" for web-based simulations of medium complexity and 
 
 Our target developers tend to be teachers, researchers, designers, and experimenters who do not have dedicated internal tech support, quality assurance, or release management. The "vibe" we are going for is a self-contained kit for expressing ideas in prototype form that can be easily deployed to laptops or cheap servers.
 
-See [[Development Priorities]] for more detail about how we are trying to achieve this. 
+See [[Development Priorities]] for more detail about how we are trying to achieve this.
