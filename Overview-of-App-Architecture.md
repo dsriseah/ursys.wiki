@@ -9,6 +9,7 @@ The gist of this architecture is to consolidate APIs for data and UI transformat
 
 A challenge for programmers is having a common set of concepts and principles with which to think **systematically** about application operations, user interface events, and how to separate them cleanly in modular code. Related to this are the multiple types of data, derived data, view models, and user interface handling are separate and distinct entities without creating undue duplication of effort. 
 
+`skeleton code example link`
 
 ## Data Modules
 
@@ -57,9 +58,6 @@ AppCores can communicate with other AppCores by using the URSYS messaging system
 
 `code examples link`
 
-
-`complete code example link`
-
 ### Independent Application State Managers
 
 There are multiple layers of state that are used to conditionally render and perform operations on data. The UI renders a representation of data, and operations transform data. 
@@ -68,6 +66,8 @@ There are multiple layers of state that are used to conditionally render and per
 - The operations require their own data in the form of `application state` that determines things like "what page should I be displaying", "enabled/disabled buttons", "what operations are allowed, disallowed", "progression through a transactional operation", and "mode of operation". Having a collection of switches centralized and associated with each type of data, along with supporting code, can help clarify what happens where.
 
 To support the AppCore modules, we have a **StateManager **class which implements a React-compatible flat state object of primitive values and arrays of values. In addition to implementing the property dictionary, the StateManager also has a notifications API so interested code modules can be informed of  changes made through its change API. Each StateManager instance is initialized and owned by an AppCore module, but multiple modules can also access its internal state in a read-only way for rendering purposes. The StateManager also enforces uniqueness of state property names across all instances of StateManager to force programmers to not lazily reuse property names or use inconsistent letter casing standards. This helps with clarity and code refactoring.
+
+`code examples link`
 
 ## Module Types
 
@@ -83,5 +83,7 @@ To make this all work seamlessly, there's a particular way that each type of mod
 ## Module Interconnection
 
 The above section discusses direct dependencies through `import` and other means. However, URSYS provides the **messaging system** which allows programmers to decouple modules from each other through the same interface. DataCore and AppCore modules may make use of the messaging system to **broadcast** interesting state changes to subscribers anywhere in the system. The validity of this data is ensured through the LifeCycle system which strictly controls validity of data and the operations that produce data such that when one's code runs, it doesn't have to worry about annoying asynchronous programming structure. 
+
+`code examples link`
 
 The same interface also works across the network, providing asynchronous transactions `CALL` (data sent, data received in return) as well as `SIGNAL`, `SEND`, and `PING` methods. More detail can be found in [[Overview of URSYS Networking]].
