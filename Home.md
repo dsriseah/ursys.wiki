@@ -1,4 +1,4 @@
-Welcome to the URSYS Wiki! Currently, the Wiki hosts notes that are captured from pull requests and other ad-hoc descriptions from Slack conversations. If there's something specific you'd like to know, just contact Sri and ask!
+Welcome to the URSYS Wiki! This is a work in progress, driven by questions from other developers as well as myself as I pull cool bits of code from our other open source NSF grant projects. If you have questions, just ask Sri!
 
 Configuration and Management
 
