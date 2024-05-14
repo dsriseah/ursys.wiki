@@ -192,5 +192,7 @@ Now, you can open the folder! If there's a workspace select that!
 
 ## Appendix: Enabling the Firewall
 
+TBD or moved to [[Securing URSYS]]
+
 
 
