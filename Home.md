@@ -11,6 +11,6 @@ Code Architecture
 * [[Overview of URSYS Addons]]
 * [[Overview of App Architecture]]
 
-Specifications
+Developer Experience
 
 * [[Development Priorities]]
