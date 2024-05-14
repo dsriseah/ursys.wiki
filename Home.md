@@ -7,9 +7,13 @@ Configuration and Management
 Code Architecture
 
 * [[Overview of URSYS Goals]]
-* [[Overview of URSYS Networking]]
-* [[Overview of URSYS Addons]]
 * [[Overview of App Architecture]]
+
+Code Concepts
+* [[Overview of URSYS Core]] 
+* [[Overview of URSYS Addons]]
+* [[Overview of URSYS Networking]]
+
 
 Developer Experience
 
