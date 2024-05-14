@@ -31,5 +31,5 @@ After ensuring that `git` and `nvm` are installed correctly, follow the instruct
 4. Run the test app with `npm run example`
 
 ### Detailed Installation
-- **[MacOS](Installation-on-MacOS)** Quick Install
-- **[Ubuntu](Installation-on-Digital-Ocean)** on Digital Ocean
+- **[MacOS](Installation-on-MacOS)**
+- **[Ubuntu](Installation-on-Digital-Ocean)** (on Digital Ocean)
