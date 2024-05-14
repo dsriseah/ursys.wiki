@@ -18,4 +18,4 @@ Code Concepts
 Developer Experience
 
 * [[Development Priorities]]
-* [[VSCode: Dev Environment]]
+* [[Development Environment]]
