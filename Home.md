@@ -11,7 +11,8 @@ Code Architecture
 * [[Overview of URSYS Apps]]
 
 
-Code Concepts
+Technical Overviews
+
 * [[Overview of URSYS Addons Framework]]
 * [[Overview of URSYS Networking]]
 
@@ -26,5 +27,6 @@ Works in Progress
 * [[Using DataCore]]
 * [[Using AppCore]]
 * [[Using AppStateMgr]]
+* [[Using URSYS Messages]]
 * [[Using React with URSYS]]
 * [[Using PhaseMachine]]
