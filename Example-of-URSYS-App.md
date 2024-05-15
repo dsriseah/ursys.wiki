@@ -9,6 +9,51 @@ We call our models **DataCore**, which are groups of related data. They are "pur
 - Handle persistence of data (e.g. a database) behind the scenes while maintaining the data freshness guarantee.
 - Manages **derived data** structures and related calls (e.g. lookup maps)
 
+### Pseudocode for DataCore Structure
+
+```js
+// import external libs
+import * as UR from '@ursys/core'
+import { graph } from 'graphlib';
+
+// declare data structures
+const NODES = new Map();
+const EDGES = new Map();
+
+// initialize data structures during LOAD_ASSETS phase
+UR.Hook('LOAD_ASSETS', UR.Call('NET:SRV_GET_GRAPH', data => {
+  const { nodes, edges } = data;
+  graph.set(NODES, nodes);
+  graph.set(EDGES, edges);
+});
+
+// provide API
+function GetNodesAsArray() {
+  return NODES
+}
+function UpdateNode(nodeData) {
+  const { id } = nodeData;
+  graphlib.update(NODES,id,nodeData);
+  m_UpdateNodeDB(nodeData);
+}
+
+// helper function that isn't exported
+function m_UpdateNodeData(nodeData) {
+  UR.Call('NET:SRV_UPDATE_NODE',nodeData)
+  .then(data=>{
+    if (data.err) throw Error(`error on db update ${data.err}`);
+    else UR.Send('GRAPH_NODE_UPDATE, GetNodesAsArray());
+  });
+}
+
+// export API
+export {
+  GetNodesAsArray, 
+  UpdateNode
+}
+ 
+```
+
 ## The View (V)
 
 A "view" in UR Apps is the visual representation of data in a GUI Framework. Strictly speaking, the visual representation has to manage different classes of data to work. Using React as the example of a GUI Framework, a View needs:
