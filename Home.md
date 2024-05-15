@@ -20,10 +20,10 @@ Developer Experience
 Works in Progress
 
 * [[Overview of URSYS Core Build Framework]] 
-* [[Development Environment]]
-* [[Example of URSYS App]]
+* [[Overview of URSYS Apps]]
 * [[Example using DataCore]]
-* [[Example using AppCore]]
-* [[Example using AppStateMgr]]
-* [[Example using React with URSYS]]
-* [[Example using PhaseMachine]]
+* [[Development Environment]]
+* [[Using AppCore]]
+* [[Using AppStateMgr]]
+* [[Using React with URSYS]]
+* [[Using PhaseMachine]]
