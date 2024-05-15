@@ -13,14 +13,17 @@ We call our models **DataCore**, which are groups of related data. They are "pur
 _uses URNET calls; see [[Overview of URSYS Networking]]_ 
 ```js
 /** import external libs **/
+
 import * as UR from '@ursys/core'
 import { graph } from 'graphlib';
 
 /** declare data structures **/
+
 const NODES = new Map();
 const EDGES = new Map();
 
 /** initialize data structures during LOAD_ASSETS phase **/
+
 UR.Hook('LOAD_ASSETS', ()=>{
   return UR.Call('NET:SRV_GET_GRAPH', data => {
     const { nodes, edges } = data;
@@ -30,6 +33,7 @@ UR.Hook('LOAD_ASSETS', ()=>{
 });
 
 /** API Methods **/
+
 function GetNodesAsArray() {
   return NODES
 }
@@ -41,6 +45,7 @@ function UpdateNode(nodeData) {
 }
 
 /** non-exported helper function **/
+
 function m_UpdateNodeData(nodeData) {
   UR.Call('NET:SRV_UPDATE_NODE',nodeData)
   .then(data=>{
@@ -49,7 +54,8 @@ function m_UpdateNodeData(nodeData) {
   });
 }
 
-/** API Exports **/
+/** Module Exports **/
+
 export {
   GetNodesAsArray, 
   UpdateNode
