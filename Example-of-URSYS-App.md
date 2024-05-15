@@ -19,23 +19,26 @@ import { graph } from 'graphlib';
 
 /** declare data structures **/
 
-const NODES = new Map();
-const EDGES = new Map();
+graph.setNodes.new Map();
+graph.setEdges.new Map();
 
 /** initialize data structures during LOAD_ASSETS phase **/
 
 UR.Hook('LOAD_ASSETS', ()=>{
   return UR.Call('NET:SRV_GET_GRAPH', data => {
     const { nodes, edges } = data;
-    graph.set(NODES, nodes);
-    graph.set(EDGES, edges);
+    graph.setNodes(nodes);
+    graph.setEdges(edges);
   }); // Promise
 });
 
 /** API Methods **/
 
 function GetGraph() {
-  return { nodes:NODES, edges:EDGES };
+  return { 
+    nodes: graph.getNodes().values(),
+    edges: graph.getEdges().values()
+  }
 }
 
 function UpdateGraph(graphData) {
