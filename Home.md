@@ -10,23 +10,23 @@ Code Architecture
 * [[Overview of App Architecture]]
 * [[Overview of URSYS Apps]]
 
-
 Technical Overviews
 
+* [[Overview of URSYS Core Build Framework]] 
 * [[Overview of URSYS Addons Framework]]
 * [[Overview of URSYS Networking]]
 
 Developer Experience
 
 * [[Development Priorities]]
-
-Works in Progress
-
-* [[Overview of URSYS Core Build Framework]] 
 * [[Development Environment]]
+
+Developer Guides
+
+* [[Using URSYS Messages]]
 * [[Using DataCore]]
 * [[Using AppCore]]
 * [[Using AppStateMgr]]
-* [[Using URSYS Messages]]
 * [[Using React with URSYS]]
 * [[Using PhaseMachine]]
+
