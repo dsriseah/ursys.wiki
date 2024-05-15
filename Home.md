@@ -23,7 +23,7 @@ Developer Experience
 
 Developer Guides
 
-* [[Using URSYS Messages]] - WIP
+* [[Using URSYS Messages]]
 * [[Using DataCore]]
 * [[Using AppCore]] - WIP
 * [[Using AppStateMgr]] - WIP
