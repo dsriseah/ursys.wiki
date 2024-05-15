@@ -42,7 +42,9 @@ URSYS messages are comprised of a **channel** and a **message**. If the channel 
 
 ### Network Message Subscribers
 
-Similar to the local declaration, except with the addition of the `NET:` prefix:
+Similar to the local declaration, except with the addition of the `NET:` prefix and use of the `UR.registerRemoteMessages()` to send the message list to the upstream URNET message dispatch server (can also be invoked when the messages change through addition `registerMessage()` and `deregisterMessage()` calls. 
+
+#### pseudocode
 ```js
 import * as UR from '@ursys/core';
 
@@ -51,11 +53,15 @@ UR.registerMessage('NET:NETWORK_MESSAGE', data => {
   // optionally return data
   return { result: 'success' };
 });
+
+UR.registerRemoteMessages();
 ```
 
 ### Network Message Invocation
 
 Likewise, invocations to the network-defined message subscribers look the same, except with the addition of the `NET:` prefix and using the method `netCall` instead of `call`.
+
+#### pseudocode
 ```js
 import * as UR from '@ursys/core';
 
@@ -72,5 +78,24 @@ The available methods for network messages mirror the local names:
 # Service Messages
 
 URNET is a "hub and spoke" message architecture. The hub is the "URNET Server" which accepts connections from "URSYS Clients". Since the server has access to a file system and other fancy stuff, it is often also used to home **system service** messages. It uses the message prefix `SRV:`, which can only be registered on the URNET server implementing the underlying network connectivity.
+
+#### pseudocode
+```js
+import * as UR from '@ursys/core';
+import * as DB from 'database';
+
+UR.registerMessage('SRV:DB_GET_ALL', async () => {
+  const { records } = await DB.getAllCollections();
+  return { records };
+});
+
+UR.registerMessage('SRV:DB_SAVE', async (data) => {
+  const { collection, records } = data;
+  const result = await DB.updateCollection(collection, records);
+  const { err, changeSet } = result;
+  return { err, changeSet };
+});
+
+```
 
 URNET server services use the same interface as clients, and can also act as clients on the network. 
