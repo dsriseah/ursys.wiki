@@ -1,3 +1,5 @@
+This is an overview of the technical underpinnings of URSYS Networking (also called URNET). For developers not implementing the network infrastructure, the page [[Using URSYS Messages]] may be more useful.
+
 ## Technical Details
 
 The `net` addon is a modular version of URSYS messaging (aka URNET), which is used to implement our asynchronous data passing between multiple webapps by using the server as the messaging hub. It's similar to other message-based systems like MQTT except that URNET provides a **transaction** call that returns data. 
