@@ -32,25 +32,35 @@ UR.Hook('LOAD_ASSETS', ()=>{
   }); // Promise
 });
 
+/** register network graph update event **/
+
+UR.Subscribe('NET:SRV_GRAPH_UPDATED', data => {
+  const { nodes, edges } = data;
+  graph.set(NODES, nodes);
+  graph.set(EDGES, edges);
+});
+
 /** API Methods **/
 
-function GetNodesAsArray() {
-  return NODES
+function GetGraph() {
+  return { nodes:NODES, edges:EDGES };
 }
 
-function UpdateNode(nodeData) {
-  const { id } = nodeData;
-  graph.update(NODES,id,nodeData);
-  m_UpdateNodeDB(nodeData);
+function UpdateGraph(graphData) {
+  const { nodes, edges } = graphData;
+  const g = { nodes, edges };
+  graph.update(g);
+  m_UpdateNodeDB(g);
 }
 
 /** non-exported helper function **/
 
-function m_UpdateNodeData(nodeData) {
-  UR.Call('NET:SRV_UPDATE_NODE',nodeData)
+function m_UpdateNodeDB(graphData) {
+  UR.Call('NET:SRV_UPDATE_GRAPH',nodeData)
   .then(data=>{
-    if (data.err) throw Error(`error on db update ${data.err}`);
-    else UR.Send('GRAPH_NODE_UPDATE, GetNodesAsArray());
+    const { err, changed, new, modified } = data;
+    if (err) throw Error(`error on db update ${err}`);
+    else UR.Send('GRAPH_UPDATE, {changed, new, modified});
   });
 }
 
