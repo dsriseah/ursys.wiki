@@ -9,7 +9,7 @@ We call our models **DataCore**, which are groups of related data. They are "pur
 - Handle persistence of data (e.g. a database) behind the scenes while maintaining the data freshness guarantee.
 - Manages **derived data** structures and related calls (e.g. lookup maps)
 
-## The View** (V)
+## The View (V)
 
 A "view" in UR Apps is the visual representation of data in a GUI Framework. Strictly speaking, the visual representation has to manage different classes of data to work. Using React as the example of a GUI Framework, a View needs:
 
