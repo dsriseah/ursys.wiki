@@ -8,6 +8,8 @@ Code Architecture
 
 * [[Overview of URSYS Goals]]
 * [[Overview of App Architecture]]
+* [[Overview of URSYS Apps]]
+
 
 Code Concepts
 * [[Overview of URSYS Addons Framework]]
@@ -20,7 +22,6 @@ Developer Experience
 Works in Progress
 
 * [[Overview of URSYS Core Build Framework]] 
-* [[Overview of URSYS Apps]]
 * [[Development Environment]]
 * [[Using DataCore]]
 * [[Using AppCore]]
