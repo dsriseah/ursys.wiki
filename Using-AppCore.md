@@ -11,7 +11,11 @@ An AppCore module has:
 
 AppCore modules are not easy to write, but they have the advantage of consolidating a **related set of operations** into the same source file. Since you can have many different AppCore modules, they help with splitting code into smaller units of operation. 
 
-Here is an example of a minimal AppCore module
+## AppCore Pseudocode
+
+> [!NOTE]
+> This example is based on GEMSTEP, which is the first codebase we tried separating appcore-out from the spaghetti logic witnessed in the GUI code. We are still clarifying our best practices, as it's difficult to discern the differences between all these kinds of operations. We want to strike a balance between "single file source of truth" and "easy to follow in chunks".
+
 #### pseudocode
 ```js
 // import ursys core and a datacore for managing simulation pieces
@@ -91,3 +95,6 @@ export {
   DB_SaveViewDataPieceList
 }
 ```
+> [!TIP]
+> See [[Using StateManager]] and [[Using React with URSYS]] for more information about the how these pieces all fit together.
+
