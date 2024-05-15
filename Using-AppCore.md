@@ -14,4 +14,80 @@ AppCore modules are not easy to write, but they have the advantage of consolidat
 Here is an example of a minimal AppCore module
 #### pseudocode
 ```js
+// import ursys core and a datacore for managing simulation pieces
+import UR from '@ursys/core';
+import PIECES from 'datacore/dc-simpieces';
+import SIM from 'sim/simcontroller';
+const { StateMgr } = UR.class;
+
+const STORE = new UR.class.StateMgr('PieceList');
+STORE._initializeState({
+  pieces: [],
+  piece_sel: null
+});
+  
+/// STATE CHANGE LOGIC ///////////////////////////////////////////////////////
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+STORE._interceptState(state => {
+  const { pieces } = state;
+});
+
+
+/** OPERATION STYLE **/
+
+function AddPiece (piece) {
+  PIECES.AddPiece(piece)
+  const pl = PIECES.GetPieceList();
+  // convert piece dictionary to GUI-friendly 
+  // viewdata 
+  pieces = [];
+  pl.forEach(p=>{
+    const { id, name } = p;
+    pieces.push({ label:name, option: id });
+  });
+  // update to users of 'PieceList' statemanager
+  STORE.SendState({ pieces });
+};
+
+/** EVENT HANDLER STYLE **/
+
+function DispatchSelectEvent(event) {
+  event.preventDefault();
+  event.stopPropagation();
+  // validate event type logic
+  const { id } = event.data;
+  const piece_sel = PIECES.validate(id);
+  STORE.SendState({piece_sel});
+  console.log(`${fn}`, event);
+}
+
+/** CONDITIONAL FLAGS **/
+
+function IsValidSelection() {
+  const { piece_sel, pieces } = STORE.state();
+  return piece_sel && pieces.length > 0;
+}
+
+/** DATA OPERATIONS **/
+
+function DB_SaveViewDataPieceList() {
+  const { pieces } = STORE.state();
+  UR.netCall('SRV:SAVE_VIEWDATA', { pieces }).then( ()=> {
+    console.log('server saved view state');
+  });
+}
+
+/** EXPORTED STATE METHODS **/
+
+const { State, SendState, SubscribeState, UnsubscribeState, QueueEffect } = STORE;
+export { State, SendState, SubscribeState, UnsubscribeState, QueueEffect };
+
+/** EXPORTED APPCORE METHODS **/
+
+export {
+  AddPiece,
+  DispatchSelectEvent,
+  IsValidSelection,
+  DB_SaveViewDataPieceList
+}
 ```
