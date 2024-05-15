@@ -10,7 +10,7 @@ We call our models **DataCore**, which are groups of related data. They are "pur
 - Manages **derived data** structures and related calls (e.g. lookup maps)
 
 ### Pseudocode for DataCore Structure
-_uses URNET calls; see [[Overview of URSYS Networking]]_ 
+_uses URNET calls; see [[Example of URSYS Message System]]_ 
 ```js
 /** import external libs **/
 
