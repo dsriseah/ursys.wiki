@@ -19,14 +19,14 @@ Technical Overviews
 Developer Experience
 
 * [[Development Priorities]]
-* [[Development Environment]]
+* [[Development Environment]] - WIP
 
 Developer Guides
 
-* [[Using URSYS Messages]]
+* [[Using URSYS Messages]] - WIP
 * [[Using DataCore]]
-* [[Using AppCore]]
-* [[Using AppStateMgr]]
-* [[Using React with URSYS]]
-* [[Using PhaseMachine]]
+* [[Using AppCore]] - WIP
+* [[Using AppStateMgr]] - WIP
+* [[Using React with URSYS]] - WIP
+* [[Using PhaseMachine]] - WIP
 
