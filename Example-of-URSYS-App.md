@@ -33,7 +33,7 @@ function GetNodesAsArray() {
 }
 function UpdateNode(nodeData) {
   const { id } = nodeData;
-  graphlib.update(NODES,id,nodeData);
+  graph.update(NODES,id,nodeData);
   m_UpdateNodeDB(nodeData);
 }
 
