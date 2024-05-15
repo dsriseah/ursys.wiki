@@ -96,5 +96,5 @@ export {
 }
 ```
 > [!TIP]
-> See [[Using StateManager]] and [[Using React with URSYS]] for more information about the how these pieces all fit together.
+> See [[Using AppStateMgr]] and [[Using React with URSYS]] for more information about the how these pieces all fit together.
 
