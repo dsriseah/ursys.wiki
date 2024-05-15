@@ -22,6 +22,8 @@ A "view" in UR Apps is the visual representation of data in a GUI Framework. Str
 - The means to convert **UI Events** into **application operations** that ultimately modify data or operational control. In React, this is a two-part process of adding event handlers to Components that convert the contents of `this.state` into the model data structures and then invoking a command to a module outside of the component that knows what to do. React-Redux is one possible candidate for managing such operations.
 - The means for **data binding** to occur between Model changes or other state changes. In React, `props` and `this.state` in the `render()` function perform behind-the-scenes magical data binding, but reacting to _external_ data changes is done through other libraries like React-Redux. 
 
+See [[Using React with URSYS Apps]], but read the below section first.
+
 ## The ViewModel (VM)
 
 In UR Apps, there should be only one type of module that is allowed to talk with both View and Model called an **AppCore**. This can be thought of as similar to the Controller as in [MVC](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller), but in our implementation was also include GUI-specific data structures. To put it another way, we make the distinction between _data used for controlling the View and _data used to manipulate the Model_. 
