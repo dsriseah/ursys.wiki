@@ -101,5 +101,8 @@ UR.registerMessage('SRV:DB_SAVE', async (data) => {
 });
 
 ```
-
 URNET server services use the same interface as clients, and can also act as clients on the network. 
+
+## Additional Information
+
+For details on how the URNET server and client classes work, see [[Overview of URSYS Networking]].
