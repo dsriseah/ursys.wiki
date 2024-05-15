@@ -50,12 +50,12 @@ function UpdateGraph(graphData) {
   const { nodes, edges } = graphData;
   const g = { nodes, edges };
   graph.update(g);
-  m_UpdateNodeDB(g);
+  m_UpdateGraphDB(g);
 }
 
 /** non-exported helper function **/
 
-function m_UpdateNodeDB(graphData) {
+function m_UpdateGraphDB(graphData) {
   UR.Call('NET:SRV_UPDATE_GRAPH',nodeData)
   .then(data=>{
     const { err, changed, new, modified } = data;
