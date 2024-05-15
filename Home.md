@@ -21,8 +21,8 @@ Works in Progress
 
 * [[Overview of URSYS Core Build Framework]] 
 * [[Overview of URSYS Apps]]
-* [[Example using DataCore]]
 * [[Development Environment]]
+* [[Using DataCore]]
 * [[Using AppCore]]
 * [[Using AppStateMgr]]
 * [[Using React with URSYS]]
