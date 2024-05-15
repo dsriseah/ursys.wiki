@@ -32,14 +32,6 @@ UR.Hook('LOAD_ASSETS', ()=>{
   }); // Promise
 });
 
-/** register network graph update event **/
-
-UR.Subscribe('NET:SRV_GRAPH_UPDATED', data => {
-  const { nodes, edges } = data;
-  graph.set(NODES, nodes);
-  graph.set(EDGES, edges);
-});
-
 /** API Methods **/
 
 function GetGraph() {
@@ -60,11 +52,19 @@ function m_UpdateGraphDB(graphData) {
   .then(data=>{
     const { err, changed, new, modified } = data;
     if (err) throw Error(`error on db update ${err}`);
-    else UR.Send('GRAPH_UPDATE, {changed, new, modified});
+    else UR.Signal('GRAPH_UPDATE, {changed, new, modified});
   });
 }
 
-/** Module Exports **/
+/** register network graph update event **/
+
+UR.Subscribe('NET:SRV_GRAPH_UPDATED', data => {
+  const { changed, new, modified } = data;
+  graph.updateAllTheThings(changed, new, modified);
+  UR.Signal('GRAPH_UPDATE, {changed, new, modified});
+});
+
+/** module exports **/
 
 export {
   GetNodesAsArray, 
