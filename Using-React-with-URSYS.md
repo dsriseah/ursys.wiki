@@ -3,7 +3,7 @@ URSYS WebApps try to keep data- and app-level operations code out of the user in
 >[!NOTE]
 > The following pseudocode is based on GEMSTEP's Script Editing Wizard prototype, and uses an earlier version of URSYS conventions
 
-#### pseudocode
+#### pseudocode - class component
 ``` ts
 /** IMPORT LIBRARIES **/
 
