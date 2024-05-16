@@ -24,7 +24,7 @@ In URSYS, the word "operation" describes the high level task that a module perfo
 #### API / Interface
 In URSYS, an API usually means the "public service interface" for a module, which is an object with methods and properties attached to it. We also use it to refer to the public methods of a class instance, though technically this probably should be called the "class interface". 
 
-#### Event Emitter Pattern / PubSub Patterns
+#### Event Emitter Pattern / PubSub Pattern
 an EventEmitter is an object that can send and receive events. PubSub objects also do the same. The difference is that an EventEmitter requires "coupling" between two object (e.g. `EventEmitter.addListener('event')`) but a PubSub object is **decoupled** because it uses widely-accessible dispatcher. Top-level URSYS modules tend to use both patterns:
 * EventEmitter patterns in classes like `AppStateMgr` and AppCore modules that require tighter coupling and interactive performance.
 * PubSub patterns in the [[URSYS Messaging System|Using URSYS Messages]]
