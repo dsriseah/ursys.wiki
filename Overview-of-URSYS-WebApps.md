@@ -2,7 +2,9 @@ URSYS WebApps are roughly-based on the [Model-View-ViewModel](https://en.wikiped
 
 UR Apps ideally are **GUI agnostic**, so we aren't tied to any specific one. This requires a style of coding that is stricter than "The Front End is the Application" approach that beginner UI system designers tend to follow. We'll use MVVM terminology to try to explain the differences.
 
-## The Model (M)
+## GUI Perspective
+
+### The Model (M)
 
 We call our models **DataCore**, which are groups of related data. They are "pure" modules in that they are free of dependencies so any module in the App can import them, and that they only implement data operations.
 - Responsible for implementing the CRUD interface to model data and guaranteeing that its data is always fresh and up-to-date. 
@@ -11,7 +13,7 @@ We call our models **DataCore**, which are groups of related data. They are "pur
 
 See [[Using DataCore]]
 
-## The View (V)
+### The View (V)
 
 A "view" in UR Apps is the visual representation of data in a GUI Framework. Strictly speaking, the visual representation has to manage different classes of data to work. Using React as the example of a GUI Framework, a View needs:
 
@@ -24,7 +26,7 @@ A "view" in UR Apps is the visual representation of data in a GUI Framework. Str
 
 See [[Using React with URSYS]] with [[Using AppCore]] for underlying concepts.
 
-## The ViewModel (VM)
+### The ViewModel (VM)
 
 In UR Apps, there should be only one type of module that is allowed to talk with both View and Model called an **AppCore**. This can be thought of as similar to the Controller as in [MVC](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller), but in our implementation was also include GUI-specific data structures. To put it another way, we make the distinction between _data used for controlling the View and _data used to manipulate the Model_. 
 
@@ -41,3 +43,7 @@ Using React as an example, Components import one or more AppCore modules and...
 - Handles local visual updates using the GUI's system, if they do not result in a change to Model data
 
 See [[Using AppCore]]
+
+## Lifecycle Perspective
+
+See [[Using PhaseMachine]]
