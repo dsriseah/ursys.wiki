@@ -1,4 +1,4 @@
-An URSYS-style app (aka "UR App") uses the following concepts, roughly-based on the [Model-View-ViewModel](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93viewmodel) paradigm (MVVM) with additional criteria.
+URSYS WebApps are roughly-based on the [Model-View-ViewModel](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93viewmodel) paradigm (MVVM) with additional criteria.
 
 UR Apps ideally are **GUI agnostic**, so we aren't tied to any specific one. This requires a style of coding that is stricter than "The Front End is the Application" approach that beginner UI system designers tend to follow. We'll use MVVM terminology to try to explain the differences.
 
@@ -40,3 +40,4 @@ Using React as an example, Components import one or more AppCore modules and...
 - Connects local UI events that mean "do something" to an AppCore-defined API method
 - Handles local visual updates using the GUI's system, if they do not result in a change to Model data
 
+See [[Using AppCore]]
