@@ -7,7 +7,7 @@ An object that exposes read-only status properties and methods to control them. 
 In URSYS, a DataCore module implement single source of truth access to a set of "core data" that is persisted across user sessions. See [[Using DataCore]].
 
 #### AppCore or AC-Module
-
+In URSYS, AppCore modules are similar ViewModels in the MVVM pattern, providing a "bridge" between the View components (e.g. React) and Model (e.g. DataCore) concerns to centralize operation and action. See [[Using AppCore]]
 
 #### Method
 A named block of code (e.g. a named function) that is accessed as a property on an object or interface. 
