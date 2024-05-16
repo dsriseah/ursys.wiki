@@ -16,13 +16,13 @@ import * as WIZCORE from 'modules/appcore/ac-wizcore';
 import * as DC_PROJECTS from 'modules/datacore/dc-projects';
 import { ButtonConsole } from './wiz/edit/ButtonConsole';
 
-/** LIFECYCLE HOOKS **/
+/** lifecycle hook **/
 
 UR.HookPhase('UR/LOAD_ASSETS', () => {
   return DC_PROJECTS(`/assets/projectname`);
 });
 
-/** REACT ROOT **/
+/** react root **/
 
 class DevWizard extends React.Component {
   constructor() {
@@ -39,11 +39,13 @@ class DevWizard extends React.Component {
     WIZCORE.UnsubscribeState(this.handleWizUpdate);
   }
 
-  /** INCOMING: handle WIZCORE event updates **/
+  /** handle incoming WIZCORE state updates **/
 
   handleWizUpdate(vmStateEvent) {
     this.setState(vmStateEvent);
   }
+
+  /** react render function **/
 
   render() {
     const { sel_linenum, sel_linepos, script_page } = this.state;
@@ -56,7 +58,8 @@ class DevWizard extends React.Component {
   }
 }
 
-/** EXPORT COMPONENT **/
+/** component export **/
+
 export default DevWizard;
 ```
 
@@ -64,7 +67,7 @@ export default DevWizard;
 
 URSYS controls its lifecycle from application load to start with [[Phase Hooks|Using PhaseMachine]]. One of the most used ones in any module is to tap into a `LOAD_ASSETS` that happens very early in system initialization, even before React renders anything. 
 ```ts
-/** LIFECYCLE HOOKS **/
+/** lifecycle hook **/
 
 UR.HookPhase('UR/LOAD_ASSETS', () => {
   return DC_PROJECTS(`/assets/projectname`);
@@ -100,6 +103,7 @@ The `WIZCORE` appcore is using [[AppStateMgr|Using AppStateMgr]] to initialize s
 // ac-wizcore.ts
 
 /** import class **/
+
 import UR from '@gemstep/ursys/client';
 const { StateMgr } = UR.class;
 
