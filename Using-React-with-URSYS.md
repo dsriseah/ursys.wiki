@@ -1,4 +1,4 @@
-URSYS WebApps try to keep data- and app-level operations code out of the user interface, so our code can be run without an GUI or be easily adapted to other GUI frameworks. 
+URSYS WebApps try to keep data- and app-level operations code out of the user interface, so our code can be run without an GUI or be easily adapted to other GUI frameworks. Here's an example of how a **React root component** interfaces with URSYS lifecycle and appcore modules.
 
 >[!NOTE]
 > The following pseudocode is based on GEMSTEP's Script Editing Wizard prototype, and uses an earlier version of URSYS conventions
@@ -59,3 +59,5 @@ class DevWizard extends React.Component {
 /** EXPORT COMPONENT **/
 export default DevWizard;
 ```
+
+## Lifecycle Notes
