@@ -4,7 +4,7 @@ Configuration and Management
 
 * [[Installation]]
 
-Code Architecture
+Code Design
 
 * [[Overview of URSYS Goals]]
 * [[Overview of URSYS Architecture]]
@@ -15,6 +15,7 @@ Technical Overviews
 * [[URSYS Core Build Framework]] 
 * [[URSYS Addons Framework]]
 * [[URSYS Network Concepts]]
+* [[URSYS Glossary]]
 
 Developer Experience
 
