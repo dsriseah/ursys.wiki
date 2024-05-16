@@ -6,6 +6,8 @@ URSYS WebApps try to keep data- and app-level operations code out of the user in
 #### pseudocode - class component
 _boilerplate stuff removed for clarity_
 ``` ts
+// DevWizard.jsx
+
 /** IMPORT LIBRARIES **/
 
 import React from 'react';
@@ -25,8 +27,6 @@ UR.HookPhase('UR/LOAD_ASSETS', () => {
 class DevWizard extends React.Component {
   constructor() {
     this.state = WIZCORE.State();
-    this.handleWizUpdate = this.handleWizUpdate.bind(this);
-    this.handleSlotUpdate = this.handleSlotUpdate.bind(this);
   }
 
   componentDidMount() {
@@ -61,3 +61,64 @@ export default DevWizard;
 ```
 
 ## Lifecycle Notes
+
+URSYS controls its lifecycle from application load to start with [[Phase Hooks|Using PhaseMachine]]. One of the most used ones in any module is to tap into a `LOAD_ASSETS` that happens very early in system initialization, even before React renders anything. 
+```ts
+/** LIFECYCLE HOOKS **/
+
+UR.HookPhase('UR/LOAD_ASSETS', () => {
+  return DC_PROJECTS(`/assets/projectname`);
+});
+```
+Here, it's using the `UR` phasemachine, which in GEMSTEP controls the app's overall lifecycle. As a quick synopsis, the lifecycle stages for the `UR` PhaseMachine are something like this:
+```
+'SYS_INIT',     // initialize key runtime parameters
+'DOM_READY',    // the dom is stable
+'NET_CONNECT',  // initiate connection to URNET message broker
+'NET_READY',    // the network is stable with initial services
+'LOAD_DB',      // load database stuff from wherever
+'LOAD_CONFIG',  // app modules can request asynchronous loads
+'LOAD_ASSETS'   // can use loaded configs to load assets
+'APP_CONFIGURE' // app modules can configure data structure from loaded data
+'APP_READY'     // all apps have loaded and configured and are ready to run
+'APP_START',    // app modules start execution, all modules are ready
+```
+
+## React `DevWizard` Component Constructor
+
+React components construct only after React is invoked. In GEMSTEP, this happens after `LOAD_ASSETS` fires. Note that because the PhaseMachine hook `UR/LOAD_ASSETS` is defined at the time of module load, it's able to fire before React initializes. This order-of-operations is handled by application bootstrap code that controls the application lifecycle.
+
+In React class components, the constructor is used for first initialization of state and data structures. Instead of using code like `this.state = { stuff }`, we're instead fetching the initial state from the `WIZCORE` appcore module. 
+
+```ts
+  constructor() {
+    this.state = WIZCORE.State();
+  }
+```
+The `WIZCORE` appcore is using [[AppStateMgr|Using AppStateMgr]] to initialize state with this code:
+```ts
+// ac-wizcore.ts
+
+/** import class **/
+import UR from '@gemstep/ursys/client';
+const { StateMgr } = UR.class;
+
+/** create StateMgr instance **/
+
+const STORE = new StateMgr('ScriptWizard');
+const { State, SendState, SubscribeState } = STORE;
+
+/** initialize StateMgr for use with React component constructors **/
+
+STORE._initializeState({
+  script_page: [], // source tokens 'printed' as lines
+  sel_linenum: -1, // selected line of wizard. If < 0 it is not set, pointer to script_page
+  sel_linepos: -1, // select index into line. If < 0 it is not set
+});
+
+...
+
+/** export StateMgr's needed messages **/
+
+export { State, SendState, SubscribeState };
+```
