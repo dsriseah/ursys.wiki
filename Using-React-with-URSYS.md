@@ -87,6 +87,8 @@ Here, it's using the `UR` phasemachine, which in GEMSTEP controls the app's over
 'APP_START',    // app modules start execution, all modules are ready
 ```
 
+
+
 ## Component Constructor
 
 React components construct only after React is invoked. In GEMSTEP, this happens after `LOAD_ASSETS` fires. Note that because the PhaseMachine hook `UR/LOAD_ASSETS` is defined at the time of module load, it's able to fire before React initializes. This order-of-operations is handled by application bootstrap code that controls the application lifecycle.
@@ -128,6 +130,9 @@ export { State, SendState, SubscribeState };
 ```
 The `State()` method returns the state object (which is React-compatible). 
 
+
+
+
 ## AppCore-to-Component State Loop
 
 Because we're using WIZCORE's StateMgr class instance to manage our state, we have to create a **bidirectional link**. 
@@ -164,3 +169,8 @@ This will of course cause the `render()` function to be invoked by React, passin
     );
   }
 ```
+So that's how state is initialized in the appcore and read by the component. Now let's talk about the reverse direction.
+
+
+
+## Component-to-AppCore State Loop
