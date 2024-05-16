@@ -1,0 +1,1 @@
+(WIP) PhaseMachine is an URSYS class that implements a sequence of operations using hooks. It's similar conceptually to a simple state machine, an "action hook" system, or "run levels" in unix-like systems.
