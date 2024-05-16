@@ -87,7 +87,7 @@ Here, it's using the `UR` phasemachine, which in GEMSTEP controls the app's over
 'APP_START',    // app modules start execution, all modules are ready
 ```
 
-## React `DevWizard` Component Constructor
+## Component Constructor
 
 React components construct only after React is invoked. In GEMSTEP, this happens after `LOAD_ASSETS` fires. Note that because the PhaseMachine hook `UR/LOAD_ASSETS` is defined at the time of module load, it's able to fire before React initializes. This order-of-operations is handled by application bootstrap code that controls the application lifecycle.
 
@@ -125,4 +125,46 @@ STORE._initializeState({
 /** export StateMgr's needed messages **/
 
 export { State, SendState, SubscribeState };
+```
+The `State()` method returns the state object (which is React-compatible). 
+
+## Component-AppCore Integration
+
+Because we're using WIZCORE's StateMgr class instance to manage our state, we have to create a **bidirectional link**. 
+```ts
+
+  /** appcore-to-reactstate integration **/
+
+  componentDidMount() {
+      UR.SystemAppConfig({ autoRun: true }); // initialize renderer
+      WIZCORE.SubscribeState(this.handleWizUpdate);
+  }
+
+  componentWillUnmount() {
+    WIZCORE.UnsubscribeState(this.handleWizUpdate);
+  }
+```
+React's `componentDidMount()` will fire after this component has been fully rendered, and since it's the root view that means that all its subviews have rendered as well. There are a couple things shown here:
+1. A call to `UR.SystemAppConfig()` tells the lifecycle system to start running the other phases, which are `APP_CONFIGURE'`, `'APP_READY'`, and `'APP_START'`. That means as soon as the application has completely initialized, we can make assumptions about what is available in the system.
+2. The  `WIZCORE.SubscribeState(this.handleWizUpdate)` call receives notification from WIZCORE's state manager instance, which fires whenever that state updates. Since multiple components can import WIZCORE, that means a change made by another component will be propagated to all subscribers.
+
+In this example, `handleWizUpdate(vmStateEvent)` just uses React's `this.setState()` directly without any filtering or processing.
+```ts
+  handleWizUpdate(vmStateEvent) {
+    this.setState(vmStateEvent);
+  }
+```
+This will of course cause the `render()` function to be invoked by React, passing props down to the `<ScriptView>` child component so it knows what to render.
+```ts
+  /** react render function **/
+
+  render() {
+    const { sel_linenum, sel_linepos, script_page } = this.state;
+    return (
+      <div id="gui-wizard">
+        <ScriptView script_page={script_page} sel_linenum={sel_linenum} />
+        <ButtonConsole />
+      </div>
+    );
+  }
 ```
