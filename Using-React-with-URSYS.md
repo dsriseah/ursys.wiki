@@ -190,14 +190,14 @@ Here's a slight modification of the sample code's `render()` function to include
   }
 
   submitText(event) {
-    const script_text = event.target.value;
+    const { script_text } = this.state;
     WIZCORE.SaveScriptText(script_text);
   }
 
   /** render function with events **/
 
   render() {
-    const { sel_linenum, sel_linepos, script_page, script_text } = this.state;
+    const { script_text } = this.state;
     return (
       <div id="gui-wizard">
         <textarea rows={20} value={script_text} onChange=event=>this.updateText(event) />
@@ -206,3 +206,8 @@ Here's a slight modification of the sample code's `render()` function to include
     );
   }
 ```
+We've added the **onChange** and **onClick** event handlers, which are bound to arrow functions that accept the `event` object and pass it on to local handlers. These are doing different things, as evidenced by the way WIZCORE is being used.
+- For the `onChange` handler, it's only updating this component's view state, not application data. This handler is fired everytime a change occurs to the value of the textarea, so the effect is that this is a **controlled component** in React's terminology.
+- For the `onSubmit` handler, we want to change application data only, so we grab the text value out the internal `this.state` which should be up-to-date, and then submit it to a WIZCORE `SaveScriptText()` method that performs the desired operation. Because WIZCORE knows what dependent state might be generated, the logic can assemble a larger state update to notify all state subscribers. 
+
+ 
