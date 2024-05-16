@@ -174,3 +174,35 @@ So that's how state is initialized in the appcore and read by the component. Now
 
 
 ## Component-to-AppCore State Loop
+
+React is responsible for capturing user-interface events and also updating its display state, and loops through WIZCORE's export `SendState()` method instead of using `this.setState()` in the component. This eventually fires the `handleWizUpdate()` method of the component which _then_ calls `this.setState()`. 
+
+Here's a slight modification of the sample code's `render()` function to include a text area and a submit button:
+#### pseudocode
+```ts
+
+  /** local UI handlers **/
+
+  updateText(event) {
+    const script_text = event.target.value;
+    WIZCORE.SendState({ script_text });
+    // render() function will get updated via this.handleWizEvent()
+  }
+
+  submitText(event) {
+    const script_text = event.target.value;
+    WIZCORE.SaveScriptText(script_text);
+  }
+
+  /** render function with events **/
+
+  render() {
+    const { sel_linenum, sel_linepos, script_page, script_text } = this.state;
+    return (
+      <div id="gui-wizard">
+        <textarea rows={20} value={script_text} onChange=event=>this.updateText(event) />
+        <button type="submit" onClick=event=>this.submitText(event)>Submit Text</button>
+      </div>
+    );
+  }
+```
