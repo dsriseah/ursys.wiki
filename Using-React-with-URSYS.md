@@ -212,4 +212,8 @@ We've added the **onChange** and **onClick** event handlers, which are bound to 
 
 
 
+## Shared StateMgr across Multiple AppCores
+
+A component can include multiple AppCore modules, each with their own managed instance of StateMgr. However, you can also use the StateMgr's static method `GetStateManager(groupName: string): StateMgr` to request the instance that any given AppCore may be using so you can **observe state changes** in a read-only manner. This helps eliminate excessive props passing in React component trees.
+
  
