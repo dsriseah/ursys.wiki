@@ -29,7 +29,7 @@ Developer Guides
 * [[Using URSYS Messages]]
 * [[Using DataCore]]
 * [[Using AppCore]]
+* [[Using React with URSYS]]
 * [[Using AppStateMgr]] - WIP
-* [[Using React with URSYS]] - WIP
 * [[Using PhaseMachine]] - WIP
 
