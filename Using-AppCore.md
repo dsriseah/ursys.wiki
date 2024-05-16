@@ -1,4 +1,4 @@
-As described in [[Overview of URSYS Apps]], an "AppCore" is a bridge model that can talk to both DataCore and the GUI. There can be multiple AppCore modules, typically named with the `ac-` prefix in the filename. AppCores consolidate GUI-specific data processing and requirements while acting as a buffer to the sensitive data operations in datacore.
+As described in [[Overview of URSYS WebApps]], an "AppCore" is a bridge model that can talk to both DataCore and the GUI. There can be multiple AppCore modules, typically named with the `ac-` prefix in the filename. AppCores consolidate GUI-specific data processing and requirements while acting as a buffer to the sensitive data operations in datacore.
 
 An AppCore module has:
 - one or more State Managers with a pub/sub interface

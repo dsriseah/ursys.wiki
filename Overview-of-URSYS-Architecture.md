@@ -86,4 +86,4 @@ The above section discusses direct dependencies through `import` and other means
 
 `code examples link`
 
-The same interface also works across the network, providing asynchronous transactions `CALL` (data sent, data received in return) as well as `SIGNAL`, `SEND`, and `PING` methods. More detail can be found in [[Overview of URSYS Networking]].
+The same interface also works across the network, providing asynchronous transactions `CALL` (data sent, data received in return) as well as `SIGNAL`, `SEND`, and `PING` methods. More detail can be found in [[URSYS Network Concepts]].

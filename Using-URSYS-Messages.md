@@ -105,4 +105,4 @@ URNET server services use the same interface as clients, and can also act as cli
 
 ## Additional Information
 
-For details on how the URNET server and client classes work, see [[Overview of URSYS Networking]].
+For details on how the URNET server and client classes work, see [[URSYS Network Concepts]].
