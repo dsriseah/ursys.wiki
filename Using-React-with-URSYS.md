@@ -63,7 +63,7 @@ class DevWizard extends React.Component {
 export default DevWizard;
 ```
 
-## Lifecycle Notes
+## 1. Lifecycle Notes
 
 URSYS controls its lifecycle from application load to start with [[Phase Hooks|Using PhaseMachine]]. One of the most used ones in any module is to tap into a `LOAD_ASSETS` that happens very early in system initialization, even before React renders anything. 
 ```ts
@@ -89,7 +89,7 @@ Here, it's using the `UR` phasemachine, which in GEMSTEP controls the app's over
 
 
 
-## Component Constructor
+## 2. Component Constructor
 
 React components construct only after React is invoked. In GEMSTEP, this happens after `LOAD_ASSETS` fires. Note that because the PhaseMachine hook `UR/LOAD_ASSETS` is defined at the time of module load, it's able to fire before React initializes. This order-of-operations is handled by application bootstrap code that controls the application lifecycle.
 
@@ -133,7 +133,7 @@ The `State()` method returns the state object (which is React-compatible).
 
 
 
-## AppCore-to-Component State Loop
+## 3. AppCore-to-Component State Loop
 
 Because we're using WIZCORE's StateMgr class instance to manage our state, we have to create a **bidirectional link**. 
 ```ts
@@ -173,11 +173,11 @@ So that's how state is initialized in the appcore and read by the component. Now
 
 
 
-## Component-to-AppCore State Loop
+## 4. Component-to-AppCore State Loop
 
 React is responsible for capturing user-interface events and also updating its display state, and loops through WIZCORE's export `SendState()` method instead of using `this.setState()` in the component. This eventually fires the `handleWizUpdate()` method of the component which _then_ calls `this.setState()`. 
 
-Here's a slight modification of the sample code's `render()` function to include a text area and a submit button:
+Here's a slight modification of the sample code to include a **textarea** and a **submit button** with event handlers:
 #### pseudocode
 ```ts
 
@@ -197,9 +197,12 @@ Here's a slight modification of the sample code's `render()` function to include
   /** render function with events **/
 
   render() {
+    const { sel_linenum, sel_linepos, script_page } = this.state;
     const { script_text } = this.state;
     return (
       <div id="gui-wizard">
+        <ScriptViewWiz_Block script_page={script_page} sel_linenum={sel_linenum} />
+        <ButtonConsole />
         <textarea rows={20} value={script_text} onChange=event=>this.updateText(event) />
         <button type="submit" onClick=event=>this.submitText(event)>Submit Text</button>
       </div>
@@ -212,7 +215,7 @@ We've added the **onChange** and **onClick** event handlers, which are bound to 
 
 
 
-## Shared StateMgr across Multiple AppCores
+## 5. Shared StateMgr across Multiple AppCores
 
 A component can include multiple AppCore modules, each with their own managed instance of StateMgr. However, you can also use the StateMgr's static method `GetStateManager(groupName: string): StateMgr` to request the instance that any given AppCore may be using so you can **observe state changes** in a read-only manner. This helps eliminate excessive props passing in React component trees.
 
