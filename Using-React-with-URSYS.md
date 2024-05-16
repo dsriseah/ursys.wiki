@@ -139,10 +139,6 @@ Because we're using WIZCORE's StateMgr class instance to manage our state, we ha
       UR.SystemAppConfig({ autoRun: true }); // initialize renderer
       WIZCORE.SubscribeState(this.handleWizUpdate);
   }
-
-  componentWillUnmount() {
-    WIZCORE.UnsubscribeState(this.handleWizUpdate);
-  }
 ```
 React's `componentDidMount()` will fire after this component has been fully rendered, and since it's the root view that means that all its subviews have rendered as well. There are a couple things shown here:
 1. A call to `UR.SystemAppConfig()` tells the lifecycle system to start running the other phases, which are `APP_CONFIGURE'`, `'APP_READY'`, and `'APP_START'`. That means as soon as the application has completely initialized, we can make assumptions about what is available in the system.
