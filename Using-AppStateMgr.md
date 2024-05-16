@@ -1,0 +1,3 @@
+At the time of writing, URSYS WebApps use [AppCore Modules](Using-Appcore) to act as a [ViewModel](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93viewmodel#Components_of_MVVM_pattern) that mediates communication between GUI components with other modules. 
+
+The `AppStateMgr` class is used to store GUI-compatible state. It follows the EventEmitter pattern, providing a direct subscription/notification interface that is exported as part of the AppCore module's public API.
