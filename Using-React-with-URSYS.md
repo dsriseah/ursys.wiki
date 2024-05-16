@@ -128,7 +128,7 @@ export { State, SendState, SubscribeState };
 ```
 The `State()` method returns the state object (which is React-compatible). 
 
-## Component-AppCore Integration
+## AppCore-to-Component State Loop
 
 Because we're using WIZCORE's StateMgr class instance to manage our state, we have to create a **bidirectional link**. 
 ```ts
