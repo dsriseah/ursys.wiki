@@ -4,6 +4,7 @@ URSYS WebApps try to keep data- and app-level operations code out of the user in
 > The following pseudocode is based on GEMSTEP's Script Editing Wizard prototype, and uses an earlier version of URSYS conventions
 
 #### pseudocode - class component
+_boilerplate stuff removed for clarity_
 ``` ts
 /** IMPORT LIBRARIES **/
 
