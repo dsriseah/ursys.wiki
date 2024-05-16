@@ -207,7 +207,9 @@ Here's a slight modification of the sample code's `render()` function to include
   }
 ```
 We've added the **onChange** and **onClick** event handlers, which are bound to arrow functions that accept the `event` object and pass it on to local handlers. These are doing different things, as evidenced by the way WIZCORE is being used.
-- For the `onChange` handler, it's only updating this component's view state, not application data. This handler is fired everytime a change occurs to the value of the textarea, so the effect is that this is a **controlled component** in React's terminology.
-- For the `onSubmit` handler, we want to change application data only, so we grab the text value out the internal `this.state` which should be up-to-date, and then submit it to a WIZCORE `SaveScriptText()` method that performs the desired operation. Because WIZCORE knows what dependent state might be generated, the logic can assemble a larger state update to notify all state subscribers. 
+- The responsibility of the **textarea** `onChange` handler is only to updating its _appearance_ as the user types. It does not change application data. This handler is fired when a change occurs, and we yoink the text from `event.target`. Using React's terminology, this is a **controlled component** as opposed to an **uncontrolled** one. 
+- For the `onSubmit` handler of the **button**, we want to change application data only, so we grab the text value not out of the event.target (which is the button, not the text area), but from `this.state`. It's up-to-date from the prior `onChange` handling. we submit it to a WIZCORE `SaveScriptText()` method that performs the desired operation. Because WIZCORE knows what dependent state might be generated, the logic can assemble a larger state update to notify all state subscribers (e.g. a word count).
+
+
 
  
