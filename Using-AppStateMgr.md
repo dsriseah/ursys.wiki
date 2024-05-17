@@ -81,7 +81,7 @@ These methods provide object manipulation to ensure that each state object gener
 
 ## Internal State Lifecycle Control
 
-These methods implement the stages of state change in an orderly way, and are likely of no use to AppCore authors.
+These methods implement the stages of state change in an orderly way, and are likely of no use to AppCore authors. 
 
 * `_isValidState( stateObj )` - Returns true if `stateObj` conforms to key naming standards. Does not check for nested objects; it's only top-level keys that are tested.
 * `_enqueue( actionObj )` - Used by `sendState()` to queue the state object and any callback functions. 
@@ -92,7 +92,6 @@ These utility methods support the `_dequeue` operation.
 * `_doCallbacks()` - Process the callbacks queued by `_dequeue()` immediately
 * `_notifySubs( stateObj )` - Send a clone of each stateObj to every subscriber. 
 * `_doEffect()` - Invokes all queued effect functions on the next Javascript thread tick, allowing time for them to 
-
 
 
 
