@@ -26,10 +26,10 @@ Developer Experience
 
 Developer Guides
 
-* [[Using URSYS Messages]] - DR01
-* [[Using DataCore]] - DR01
-* [[Using AppCore]] - DR01
-* [[Using React with URSYS]] - DR01
+* [[Using URSYS Messages]]
+* [[Using DataCore]]
+* [[Using AppCore]]
+* [[Using React with URSYS]]
 * [[Using AppStateMgr]] - WIP
 * [[Using PhaseMachine]] - WIP
 
