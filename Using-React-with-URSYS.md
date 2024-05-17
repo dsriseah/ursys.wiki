@@ -1,10 +1,10 @@
 URSYS WebApps try to keep data- and app-level operations code out of the user interface, so our code can be run without an GUI or be easily adapted to other GUI frameworks. Here's an example of how a **React root component** interfaces with URSYS lifecycle and appcore modules.
 
 >[!NOTE]
-> The following pseudocode is based on GEMSTEP's Script Editing Wizard prototype, and uses an earlier version of URSYS conventions
+> Many URSYS WebApps were written before React Functional Components and Hooks; we don't have URSYS hooks best practices available at the time of this writing in May 2024.
 
 #### pseudocode - class component
-_boilerplate stuff removed for clarity_
+_Much boilerplate stuff removed for clarity._
 ``` ts
 // DevWizard.jsx
 
