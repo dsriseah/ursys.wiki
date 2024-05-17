@@ -13,7 +13,7 @@ The StateMgr class has both private methods and public methods.
 
 - The public methods do not have an underscore prefix (e.g. `state()`), and are simple access and subscribe methods. The use model is to expose a simple EventEmitter-style interface: `subscribe()`, `unsubscribe()`, `sendState()`, and `getState()`. 
 
-= The private methods are preceded with an underscore (e.g. `_setState()`) and are for use only by AppCore module authors. That's because these private methods are used to create complicated state dependencies that we want to hide in the public interface. For example, you might want to intercept the `sendState()` call do some special stuff by using the `_interceptState()` tap hook.
+- The private methods are preceded with an underscore (e.g. `_setState()`) and are for use only by AppCore module authors. That's because these private methods are used to create complicated state dependencies that we want to hide in the public interface. For example, you might want to intercept the `sendState()` call do some special stuff by using the `_interceptState()` tap hook.
 
 The StateMgr class is designed to work as a queue. 
 
