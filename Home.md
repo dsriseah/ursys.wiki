@@ -22,7 +22,7 @@ Technical Overviews
 Developer Experience
 
 * [[Development Priorities]]
-* [[Development Environment]] - TBD
+* [[Development Environment]] - WIP
 
 Developer Guides
 
