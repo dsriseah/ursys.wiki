@@ -30,6 +30,6 @@ Developer Guides
 * [[Using DataCore]]
 * [[Using AppCore]]
 * [[Using React with URSYS]]
-* [[Using AppStateMgr]] - WIP
+* [[Using AppStateMgr]]
 * [[Using PhaseMachine]] - WIP
 
