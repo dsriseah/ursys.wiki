@@ -31,5 +31,5 @@ Developer Guides
 * [[Using AppCore]]
 * [[Using React with URSYS]]
 * [[Using AppStateMgr]]
-* [[Using PhaseMachine]] - WIP
+* [[Using PhaseMachine]]
 
