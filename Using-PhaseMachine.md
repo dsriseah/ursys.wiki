@@ -1,3 +1,6 @@
+> [!WARNING]
+> This class needs refactoring to clarify its semantics before being added to `@ursys/core`. See [issue #4](/dsriseah/ursys/issues/4)
+
 PhaseMachine is an URSYS class that implements a sequence of operations using hooks. It's similar conceptually to a simple state machine, an "action hook" system, or "run levels" in unix-like systems. Originally, it was used for **application lifecycle management**.
 
 Within the context of URSYS WebApps, the PhaseMachine is a primitive control mechanism similar to an EventEmitter. It allows one to declare a number of named **phase groups** that contain an array of **phases** in each instance of PhaseMachine. You can then attach code for execution during one of the named phases using syntax like this:
