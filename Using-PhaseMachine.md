@@ -17,9 +17,6 @@ UR.Hook('UR/APP_READY', ()=>{
 ```
 So long as you make the Hook call _before_ the phase runs, you are guaranteed that your code will run sometime during that phase. You can use the `Hook()` call on module load. 
 
-> [!WARNING]
-> PhaseMachine is rather outdated. I'd like to extend its operation into a more robust state machine that can manage its state transitions more elegantly. Currently, implementing complicated run control with PhaseMachine is very fragile.
-
 Behind the scenes, URSYS WebApps will then run every phase in the PhaseMachine by group through a call that looks like this:
 ```js
 (async ()=>{
