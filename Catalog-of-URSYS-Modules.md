@@ -22,7 +22,7 @@ Testing Modules
 
 There are a number of interesting data structures and managers from our past work that might be adaptable into URSYS CORE or as an Addon.
 
-### STEP (2013), PLAE (2014), ISTEP (2015)
+### [STEP, PLAE, ISTEP](https://embodiedplay.org/) (2013, 2015, 2016)
 
 These are realtime simulation-based activities using a motion tracker system as the controller input, allowing kids to run around in the space.
 
@@ -32,7 +32,7 @@ These are realtime simulation-based activities using a motion tracker system as 
 - **WebGL** - this used ThreeJS with a fairly decent transformation pipeline I built on top of it, which is worth porting as a standard. The Inquirium version of the Visual/Piece hierarchy is built-into this
 - **WebRTC** - this was a poor implementation from when it was new, but would like this
 
-### NETCREATE (2016), ITEST (2023)
+### [Net.Create](https://iuni.iu.edu/projects/netcreate) (2018)
 
 NetCreate implements a group-editable network graph. 
 
@@ -41,10 +41,13 @@ NetCreate implements a group-editable network graph.
 - **Declare Modules** - these are ideas about how to model things architecturally, particular naming. Not actually used for anything
 - **SQLite** - I think there's a test version in ITEST
 - **Standalone Mode** - This implemented a static-html build mode, unfortunately using an ancient build tool. Conceptually would be nice to have.
+
+## Net.Create ITEST (2023)
+
 - **Template System** - This is yet to be created in ITEST, but will be ported
 - **Login Tokens** - Generates short "passwordless" logins with hash protection. Not intended to be secure, used instead for tracking users in a classroom context for manual distribution. 
 
-### MEME SEEDS (2017)
+### [MEME SEEDS](https://modelingandevidence.org/) (2018)
 
 - **Admin Interface** - One of the more comprehensive interfaces for admin stuff
 - **Student Manager** - Implement a variation of Login Tokens from NetCreate, but with student name encoded into it. 
@@ -52,11 +55,9 @@ NetCreate implements a group-editable network graph.
 - **Electron** aka **App Versions** - This might still be worth porting over, but would need a huge rework with the build system
 - **SVG Renderer** - This is what draws the MEME model, might have some stuff worth pulling out though it's not that sophisticated. The nested box renderer might be worthwhile to make universal.
 
+### [GEM-STEP](https://embodiedplay.org/) (2019)
 
-
-### GEMSTEP (2019)
-
-One of our most complicated projects with IU to date, many interesting technologies
+One of our most complicated projects to date, many interesting technologies
 
 Data Persistence
 - **Logger** - client app logging utility
