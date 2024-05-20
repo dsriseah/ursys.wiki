@@ -18,7 +18,9 @@ Testing Modules
 - **LokiJS** - minimal test implementation, runnable from UR CLI
 - **MIDI** - minimal midi test app+appserver, runnable from UR CLI
 
-## Potential Features to Port
+## Potential Features to Port and Update
+
+There are a number of interesting data structures and managers from our past work that might be adaptable into URSYS CORE or as an Addon.
 
 ### STEP (2013), PLAE (2014), ISTEP (2015)
 
