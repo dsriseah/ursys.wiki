@@ -42,11 +42,6 @@ NetCreate implements a group-editable network graph.
 - **SQLite** - I think there's a test version in ITEST
 - **Standalone Mode** - This implemented a static-html build mode, unfortunately using an ancient build tool. Conceptually would be nice to have.
 
-## Net.Create ITEST (2023)
-
-- **Template System** - This is yet to be created in ITEST, but will be ported
-- **Login Tokens** - Generates short "passwordless" logins with hash protection. Not intended to be secure, used instead for tracking users in a classroom context for manual distribution. 
-
 ### [MEME SEEDS](https://modelingandevidence.org/) (2018)
 
 - **Admin Interface** - One of the more comprehensive interfaces for admin stuff
@@ -107,3 +102,9 @@ Services
 Utilities
 - **Path** - Path strings?
 - **URNetPeek** - utility app for researchers to snoop or URNET message traffic for logging purposes
+
+## Net.Create ITEST (2023)
+
+- **Template System** - This is yet to be created in ITEST, but will be ported
+- **Login Tokens** - Generates short "passwordless" logins with hash protection. Not intended to be secure, used instead for tracking users in a classroom context for manual distribution. 
+
