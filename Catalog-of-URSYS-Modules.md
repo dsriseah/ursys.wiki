@@ -32,13 +32,6 @@ These are realtime simulation-based activities using a motion tracker system as 
 - **WebGL** - this used ThreeJS with a fairly decent transformation pipeline I built on top of it, which is worth porting as a standard. The Inquirium version of the Visual/Piece hierarchy is built-into this
 - **WebRTC** - this was a poor implementation from when it was new, but would like this
 
-### MEME SEEDS (2017)
-
-- **Admin Interface** - One of the more comprehensive interfaces for admin stuff, worth looking at
-- **Electron Build System** - This is kind of interesting in how it uses Webpack to do its bidding
-- **Electron** aka **App Versions** - This might still be worth porting over, but would need a huge rework with the build system
-- **SVG Renderer** - This is what draws the MEME model, might have some stuff worth pulling out though it's not that sophisticated. The nested box renderer might be worthwhile to make universal.
-
 ### NETCREATE (2016), ITEST (2023)
 
 NetCreate implements a group-editable network graph. 
@@ -49,6 +42,17 @@ NetCreate implements a group-editable network graph.
 - **SQLite** - I think there's a test version in ITEST
 - **Standalone Mode** - This implemented a static-html build mode, unfortunately using an ancient build tool. Conceptually would be nice to have.
 - **Template System** - This is yet to be created in ITEST, but will be ported
+- **Login Tokens** - Generates short "passwordless" logins with hash protection. Not intended to be secure, used instead for tracking users in a classroom context for manual distribution. 
+
+### MEME SEEDS (2017)
+
+- **Admin Interface** - One of the more comprehensive interfaces for admin stuff
+- **Student Manager** - Implement a variation of Login Tokens from NetCreate, but with student name encoded into it. 
+- **Electron Build System** - This is kind of interesting in how it uses Webpack to do its bidding
+- **Electron** aka **App Versions** - This might still be worth porting over, but would need a huge rework with the build system
+- **SVG Renderer** - This is what draws the MEME model, might have some stuff worth pulling out though it's not that sophisticated. The nested box renderer might be worthwhile to make universal.
+
+
 
 ### GEMSTEP (2019)
 
