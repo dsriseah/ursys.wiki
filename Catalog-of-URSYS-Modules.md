@@ -46,6 +46,10 @@ Data Managers
 - **StickyCache** - a buffered version of DifferenceCache, which allows for "aging" of items before they are considered removed.
 - **Vector** - Vector utilities related to interpolated motion
 
+Runtime Managers
+- **StateMgr** - manages collections of flat state objects, enforcing naming uniqueness and casing rules. For use by AppCore modules that are bridging user interface with data.
+- **PhaseMachine** - an async hook-based system for controlling the order of code execution, similar to "run levels", to control runtime on the front end instead of letting the UI run the show.
+
 I/O
 - **Input, UDevice** - client-side device implementation, which GEMSTEP controller apps use to send, and clients of devices to "subscribe" to "device specs"
 - **NetDevices** - manager for UDevice connect/disconnect, maintaining the pool of UDevices that are active as they appear/disappear on URNET
