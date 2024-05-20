@@ -1,6 +1,26 @@
 This is a running list of old code to port into the URSYS library, either as a core library or an addon.
 
-## STEP (2013), PLAE (2014), ISTEP (2015)
+## Current Features
+
+
+- **UR CLI** Core - system to fork processes from folder structure, import packages from UR folders by top-levels apps.
+- **UR HTTPS** Core - adding secure server-compatible operation via HTTPS and websocket upgrades.
+- **Net** Addon - implementing refactored URNET server-client support for websockets, http+websockets, and unix domain sockets.
+
+Being developed as part of NetCreate ITEST (2023).
+
+- **Commenting** Addon - commenting database system WIP
+- **Templating** Addon - project data management, customizable by end users to set app-level settings within a domain
+
+Testing Modules
+
+- **SQLite** - minimal test implementation runnable from UR CLI
+- **LokiJS** - minimal test implementation, runnable from UR CLI
+- **MIDI** - minimal midi test app+appserver, runnable from UR CLI
+
+## Potential Features to Port
+
+### STEP (2013), PLAE (2014), ISTEP (2015)
 
 These are realtime simulation-based activities using a motion tracker system as the controller input, allowing kids to run around in the space.
 
@@ -10,14 +30,14 @@ These are realtime simulation-based activities using a motion tracker system as 
 - **WebGL** - this used ThreeJS with a fairly decent transformation pipeline I built on top of it, which is worth porting as a standard. The Inquirium version of the Visual/Piece hierarchy is built-into this
 - **WebRTC** - this was a poor implementation from when it was new, but would like this
 
-## MEME SEEDS (2017)
+### MEME SEEDS (2017)
 
 - **Admin Interface** - One of the more comprehensive interfaces for admin stuff, worth looking at
 - **Electron Build System** - This is kind of interesting in how it uses Webpack to do its bidding
 - **Electron** aka **App Versions** - This might still be worth porting over, but would need a huge rework with the build system
 - **SVG Renderer** - This is what draws the MEME model, might have some stuff worth pulling out though it's not that sophisticated. The nested box renderer might be worthwhile to make universal.
 
-## NETCREATE (2016), ITEST (2023)
+### NETCREATE (2016), ITEST (2023)
 
 NetCreate implements a group-editable network graph. 
 
@@ -28,7 +48,7 @@ NetCreate implements a group-editable network graph.
 - **Standalone Mode** - This implemented a static-html build mode, unfortunately using an ancient build tool. Conceptually would be nice to have.
 - **Template System** - This is yet to be created in ITEST, but will be ported
 
-## GEMSTEP (2019)
+### GEMSTEP (2019)
 
 One of our most complicated projects with IU to date, many interesting technologies
 
