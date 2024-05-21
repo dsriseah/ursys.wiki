@@ -23,7 +23,13 @@ In our projects, we have implemented our own version of Git Flow, sort of.
 
 - We have a 'main' branch that has "the current working public release". As this is the default branch that is set when the repo is cloned, it makes sense that this should be ready-to-run per our [[Development Priorities]]. However, to date this is more the ideal than the practice.
 - We have a working branch called `dev`. Our feature branches use directories named after the developer containing the feature reference. For example, for me the directory is `dev-sri`, and if I were making some updates to an SVG library I might call it `dev-sri/svg-updates`.
-- The deliveries to research groups coincide with their data gathering trials. The `CHANGELOG.md` file reflects the name and data of the data collection trial, and the version is **tagged** accordingl.
+- The deliveries to research groups coincide with their data gathering trials. The `CHANGELOG.md` file reflects the name and data of the data collection trial, and the version is **tagged** accordingly.
+
+There's sometimes a `dev-next` branch, as the `dev` branch tends to become the working branch for sharing work-in-progress with the research team. 
+- `main` (or `master`) - the public branch that is "pull and run", may not be the latest version but puts its best face forward
+- `dev` - the main integration branch for working with researchers as features are developed. Branched from `main`. Researchers will tend to use this branch in actual field testing, so...
+- `dev-next` - a second integration branch for upcoming features because `dev` gets used in the field instead of `main`
+- `dev-ds/feature-name` - feature branches use the pattern `dev`+dash+`initials/feature` as the naming convention
 
 ## Readme Conventions
 
