@@ -102,7 +102,8 @@ class MyClass {
     this.propertyZ = 'Z'; // class instance prop declaration
   }
 
-  /** GROUPED DESCRIPTION **/
+  /** GROUPED DESCRIPTION HEADER **/
+  /// ALTERNATE GROUPED DESCRIPTION HEADER ///
 
   /** short jsdoc comment allowed */
   myClassMethod() {
