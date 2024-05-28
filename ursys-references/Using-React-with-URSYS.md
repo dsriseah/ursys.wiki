@@ -200,10 +200,49 @@ A component can include multiple AppCore modules, each with their own managed in
 <br><br><br>
 ## Functional Components in React
 
-Functional Components interact with URSYS through the `useEffect()` hook, subscribing and unsubscribing to message/state handlers. 
+Functional Components interact with URSYS through the `useEffect()` hook, subscribing and unsubscribing to message/state handlers. The structure of declaring `useEffect()` pseudocode looks like this
+```js
+import React, { useState, useEffect } from 'react';
+
+import { Endpoint } from '@ursys/core'; // this is pseudocode
+const UDATA = new Endpoint();
+
+function MyComponent ( props ) {
+
+  // initialize state
+  const [state, setState] = useState({ ... });
+  
+  // add "side-effect" hooks
+  useEffect(() => {
+
+    // define helpers
+    const urstate_UpdateCommentVObjs = () => { ... code };
+    const urmsg_UpdatePermissions = () => { ... code }
+
+    // attach UNISYS state change and message handlers on mount
+    UDATA.OnAppStateChange('COMMENTVOBJS', urstate_UpdateCommentVObjs);
+    UDATA.HandleMessage('COMMENT_UPDATE_PERMISSIONS', urmsg_UpdatePermissions);
+
+    // detach UNISYS state change and message handler on unmount
+    return () => {
+      UDATA.AppStateChangeOff('COMMENTVOBJS', urstate_UpdateCommentVObjs);
+      UDATA.UnhandleMessage('COMMENT_UPDATE_PERMISSIONS', urmsg_UpdatePermissions);
+    };
+  }, [state.uIsBeingEdited]); // optional state to monitor for mount/unmount code
+
+  // render 
+  return (
+    <>
+      <p>{state.textTitle}</p>
+    </>
+  )
+
+} // end MyComponent()
+```
+If you're not familiar with functional components, see [React.dev](https://react.dev/learn) which uses them for all its examples; class components are a legacy method for creating components that is still supported, but no longer the meta. You can intermix the types however. 
 
 <details>
-<summary><b>pseudocode - functional components</b></summary>
+<summary><b>pseudocode - functional component</b></summary>
 
 _Based on older functional component in NetCreate-ITEST, but this shows the basic idea_
 ```js
