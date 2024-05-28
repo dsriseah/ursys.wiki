@@ -260,7 +260,8 @@ import CMTMGR from 'comment-mgr';
 /// CONSTANTS & DECLARATIONS //////////////////////////////////////////////////
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 const UDATAOwner = { name: 'URComment' };
-const UDATA = UNISYS.NewDataLink(UDATAOwner);
+const UDATA = UR.NewDataLink(UDATAOwner); // this is not actual UR syntax but
+                                          // this gives you an idea
 
 /// REACT FUNCTIONAL COMPONENT ////////////////////////////////////////////////
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
