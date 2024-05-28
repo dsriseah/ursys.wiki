@@ -4,6 +4,120 @@
 
 - top-level functions use `function`, but internal event-related function handlers are declared as arrow functions (this binds `this` implicitly, which is good for event handlers)
 
+## Generic Module Style
+
+> [!NOTE]
+> Our VSCODE environments usually define this as a "snippet" named "module example"
+> Use CMD-SHIFT-P "Insert Snippet" to find it
+
+
+```js
+/*///////////////////////////////// ABOUT \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*\
+  
+    Example of Sri's Module Style
+    Designed to be more like C# in its letter-casing conventions
+
+    note: included .editorconfig use two-space indents, LF line endings
+          included .prettierrc declares format rules
+          autoformat on save is generally turned on
+  
+\*\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ * /////////////////////////////////////*/
+
+/** presuming es6 modules and/or typescript **/
+
+import * as MODULE from './module'; // uppercase name
+import MyExternalClass from './class-myexternalclass'; // exported as default 
+import { a, b, c } from './module'; // individual non-default exports
+import type { TCustomType } from './typescript-module' // import type only
+/// special stuff
+import D_ASYNC from '../common/declare-async.js'; // import JS file into TS
+const { URDEX } = D_ASYNC.UR_EVENTS;
+
+/// CONSTANTS & DECLARATIONS //////////////////////////////////////////////////
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+const TYPE_CONSTANT_A = 'A'; // module global constant are UPPER_SNAKE_CASE
+let m_collection = []; //    // module collection
+/// DEBUG FLAGS
+const DBG = true;
+const LOG = LOG.bind(console.log);
+
+/// TYPE DECLARATIONS //////////////////////////////////////////////////////////
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+/// insert local typescript declarations here
+type TBanana = 'long' | 'short';
+
+/// MODULE HELPERS /////////////////////////////////////////////////////////////
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+/** jsdoc comment
+ *  indent to align with top
+ *  initial m_ prefix followed by UpperCaseMethodName
+ */
+function m_Method() {
+  // helper functions for the module begin with m_PascalCase within module
+  m_collection.push('hello');
+  return 'hello';
+}
+
+/** An Extended Comment Block *************************************************\
+
+    For in-line documentation or longer explanations of key classes
+    No need to add/remove comment prefixes for each line. JUST WRITE.
+
+\*****************************************************************************/
+
+/// CLASS DECLARATION /////////////////////////////////////////////////////////
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+/** jsdoc comment
+ *  indent
+ */
+class MyClass {
+  /* for declaring classes, one per file */
+  /* remove if you're making a module (see below) */
+
+  constructor() {
+    this.propertyZ = 'Z'; // class instance prop declaration
+  }
+
+  myClassMethod() {
+    m_collection.push(this.propertyZ);
+  }
+
+  /* static methods with Typescript */
+  static StaticMethod() { ... }
+}
+
+/// PUBLIC METHODS ////////////////////////////////////////////////////////////
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+/** jsdoc comment
+ *  indent
+ */
+function PublicA() {}
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+/** jsdoc comment
+ *  indent
+ */
+function PublicB() {}
+
+/// PHASE MACHINE DIRECT INTERFACE ////////////////////////////////////////////
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+UR.HookPhase('MACHINE','PHASE',(...args)=>{
+  /* optionally return Promise to hold phase (e.g. asset loading) */
+})
+
+/// INITIALIZATION ////////////////////////////////////////////////////////////
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+/// any code that runs when module is loaded
+(function(){
+  /* use immediately-invoked function express (IIFE) for scope safety */
+  /* though you probably don't need to */
+})();
+
+/// EXPORTS ///////////////////////////////////////////////////////////////////
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+export default MODULE_or_ClassName;
+export { PublicA, Public B };
+```
+
 ## React Functional Components
 
 These are used inside the root functional declaration
