@@ -14,12 +14,12 @@
 ```js
 /*///////////////////////////////// ABOUT \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*\
   
-    Example of Sri's Module Style
-    Designed to be more like C# in its letter-casing conventions
+  Example of Sri's Module Style
+  Designed to be more like C# in its letter-casing conventions
 
-    note: included .editorconfig use two-space indents, LF line endings
-          included .prettierrc declares format rules
-          autoformat on save is generally turned on
+  note: included .editorconfig use two-space indents, LF line endings
+        included .prettierrc declares format rules
+        autoformat on save is generally turned on
   
 \*\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ * /////////////////////////////////////*/
 
