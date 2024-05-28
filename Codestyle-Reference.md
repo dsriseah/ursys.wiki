@@ -188,6 +188,7 @@ Commenting
 - use `/** comment **/` as the subheaders style in the functional component to separate in this orderThere should be a space above and below it.
 - tersely document conditions and what they are used to change in conditional rendering
 
+<br><br><br>
 ## Typescript Conventions
 
 - get rid of jsdoc? Yes, but keep descriptions. typescript will also read jsdoc param too so it uses it, but as you add typedefs you can start removing them
@@ -195,3 +196,45 @@ Commenting
 - should I use the data object as passing parameters or parameters? Use data param objects, but can use multiple params if the function name indicates (eg instead of AddComment(data) could use AddCommentById(id,data). Then immediately destructure (const { a, b } = data ) at the top of the function to make it obvious what is in the data packet right next to the signature
 - uiRefs are new nomenclature for identifying specific UI elements - there are two main perspectives, data-focused versus ui target focused, so make a table
 - for (NetCreate) CTYPE, change template string def ('foo' | 'bar') to string because these will be templated as arbitrary things in the future? For now, leave it as static strings; defer changing to a template-ready type for the future after everything else is typedef'd. Stage optimization for later.
+
+<br><br><br>
+## Autoformatting
+
+EditorConfig Setting `.editorconfig` (2024)
+```
+# EditorConfig helps developers define and maintain consistent
+# coding styles between different editors and IDEs
+
+# Make sure your editor has a supported plugin that will
+# automatically set according to this file
+# http://editorconfig.org/#download
+
+# stop searching for editorconfig in this file
+root = true
+
+# settings for our default files
+[*.{js,jsx,txt,json,md}]
+indent_style = space
+indent_size = 2
+end_of_line = lf
+charset = utf-8
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+# trailing whitespace means something in markdown
+[*.md]
+trim_trailing_whitespace = false
+```
+
+Prettier Settings `.prettier.rc` (2024)
+```
+module.exports = {
+  semi: true,
+  printWidth: 86,
+  singleQuote: true,
+  quoteProps: 'preserve',
+  arrowParens: 'avoid',
+  trailingComma: 'none'
+};
+
+```
