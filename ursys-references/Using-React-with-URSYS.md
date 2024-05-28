@@ -3,68 +3,7 @@ URSYS WebApps try to keep data- and app-level operations code out of the user in
 >[!NOTE]
 > Many URSYS WebApps were written before React Functional Components and Hooks; we don't have URSYS hooks best practices available at the time of this writing in May 2024.
 
-<details>
-<summary><b>pseudocode - class component</b></summary>
 
-_Much boilerplate stuff removed for clarity._
-``` ts
-// DevWizard.jsx
-
-/** IMPORT LIBRARIES **/
-
-import React from 'react';
-import UR from '@gemstep/ursys/client';
-import * as WIZCORE from 'modules/appcore/ac-wizcore';
-import * as DC_PROJECTS from 'modules/datacore/dc-projects';
-import { ButtonConsole } from './wiz/edit/ButtonConsole';
-
-/** lifecycle hook **/
-
-UR.HookPhase('UR/LOAD_ASSETS', () => {
-  return DC_PROJECTS(`/assets/projectname`);
-});
-
-/** react root **/
-
-class DevWizard extends React.Component {
-  constructor() {
-    this.state = WIZCORE.State();
-  }
-
-  componentDidMount() {
-      UR.SystemAppConfig({ autoRun: true }); // initialize renderer
-      document.addEventListener('click', WIZCORE.DispatchClick);
-      WIZCORE.SubscribeState(this.handleWizUpdate);
-  }
-
-  componentWillUnmount() {
-    WIZCORE.UnsubscribeState(this.handleWizUpdate);
-  }
-
-  /** handle incoming WIZCORE state updates **/
-
-  handleWizUpdate(vmStateEvent) {
-    this.setState(vmStateEvent);
-  }
-
-  /** react render function **/
-
-  render() {
-    const { sel_linenum, sel_linepos, script_page } = this.state;
-    return (
-      <div id="gui-wizard">
-        <ScriptViewWiz_Block script_page={script_page} sel_linenum={sel_linenum} />
-        <ButtonConsole />
-      </div>
-    );
-  }
-}
-
-/** component export **/
-
-export default DevWizard;
-```
-</details>
 <details>
 <summary><b>pseudocode - functional components</b></summary>
 
@@ -208,7 +147,7 @@ export default URComment;
 ```
 </details>
 
-## 1. Lifecycle Notes
+## Context: Lifecycle Notes
 
 URSYS controls its lifecycle from application load to start with [[Phase Hooks|Using PhaseMachine]]. One of the most used ones in any module is to tap into a `LOAD_ASSETS` that happens very early in system initialization, even before React renders anything. 
 ```ts
@@ -234,7 +173,70 @@ Here, it's using the `UR` phasemachine, which in GEMSTEP controls the app's over
 
 
 
-## 2. Component Constructor
+## Class Components in React
+
+<details>
+<summary><b>pseudocode - class component</b></summary>
+
+_Much boilerplate stuff removed for clarity._
+``` ts
+// DevWizard.jsx
+
+/** IMPORT LIBRARIES **/
+
+import React from 'react';
+import UR from '@gemstep/ursys/client';
+import * as WIZCORE from 'modules/appcore/ac-wizcore';
+import * as DC_PROJECTS from 'modules/datacore/dc-projects';
+import { ButtonConsole } from './wiz/edit/ButtonConsole';
+
+/** lifecycle hook **/
+
+UR.HookPhase('UR/LOAD_ASSETS', () => {
+  return DC_PROJECTS(`/assets/projectname`);
+});
+
+/** react root **/
+
+class DevWizard extends React.Component {
+  constructor() {
+    this.state = WIZCORE.State();
+  }
+
+  componentDidMount() {
+      UR.SystemAppConfig({ autoRun: true }); // initialize renderer
+      document.addEventListener('click', WIZCORE.DispatchClick);
+      WIZCORE.SubscribeState(this.handleWizUpdate);
+  }
+
+  componentWillUnmount() {
+    WIZCORE.UnsubscribeState(this.handleWizUpdate);
+  }
+
+  /** handle incoming WIZCORE state updates **/
+
+  handleWizUpdate(vmStateEvent) {
+    this.setState(vmStateEvent);
+  }
+
+  /** react render function **/
+
+  render() {
+    const { sel_linenum, sel_linepos, script_page } = this.state;
+    return (
+      <div id="gui-wizard">
+        <ScriptViewWiz_Block script_page={script_page} sel_linenum={sel_linenum} />
+        <ButtonConsole />
+      </div>
+    );
+  }
+}
+
+/** component export **/
+
+export default DevWizard;
+```
+</details>
 
 React components construct only after React is invoked. In GEMSTEP, this happens after `LOAD_ASSETS` fires. Note that because the PhaseMachine hook `UR/LOAD_ASSETS` is defined at the time of module load, it's able to fire before React initializes. This order-of-operations is handled by application bootstrap code that controls the application lifecycle.
 
@@ -278,7 +280,7 @@ The `State()` method returns the state object (which is React-compatible).
 
 
 
-## 3. AppCore-to-Component State Loop
+### AppCore-to-Component State Loop
 
 Because we're using WIZCORE's StateMgr class instance to manage our state, we have to create a **bidirectional link**. 
 ```ts
@@ -318,7 +320,7 @@ So that's how state is initialized in the appcore and read by the component. Now
 
 
 
-## 4. Component-to-AppCore State Loop
+### Component-to-AppCore State Loop
 
 React is responsible for capturing user-interface events and also updating its display state, and loops through WIZCORE's export `SendState()` method instead of using `this.setState()` in the component. This eventually fires the `handleWizUpdate()` method of the component which _then_ calls `this.setState()`. 
 
@@ -358,9 +360,7 @@ We've added the **onChange** and **onClick** event handlers, which are bound to 
 - The responsibility of the **textarea** `onChange` handler is only to updating its _appearance_ as the user types. It does not change application data. This handler is fired when a change occurs, and we yoink the text from `event.target`. Using React's terminology, this is a **controlled component** as opposed to an **uncontrolled** one. 
 - For the `onSubmit` handler of the **button**, we want to change application data only, so we grab the text value not out of the event.target (which is the button, not the text area), but from `this.state`. It's up-to-date from the prior `onChange` handling. we submit it to a WIZCORE `SaveScriptText()` method that performs the desired operation. Because WIZCORE knows what dependent state might be generated, the logic can assemble a larger state update to notify all state subscribers (e.g. a word count).
 
-
-
-## 5. Shared StateMgr across Multiple AppCores
+### Shared StateMgr across Multiple AppCores
 
 A component can include multiple AppCore modules, each with their own managed instance of StateMgr. However, you can also use the StateMgr's static method `GetStateManager(groupName: string): StateMgr` to request the instance that any given AppCore may be using so you can **observe state changes** in a read-only manner. This helps eliminate excessive props passing in React component trees.
 
