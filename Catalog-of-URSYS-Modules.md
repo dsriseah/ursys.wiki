@@ -27,6 +27,7 @@ There are a number of interesting data structures and managers from our past wor
 These are realtime simulation-based activities using a motion tracker system as the controller input, allowing kids to run around in the space.
 
 - **Location** - this had an implementation of a LocaleManager that could be improved and remodeled to modern architectural standards. It contained various transforms
+- **PieceManager** - the foundation of all our simulation logic since 1995 (2007+ for Inquirium)
 - **PTrack** - GEMSTEP implements the improved version of this module
 - **WebCam** - Some basic connectivity stuff, but with Viewports.
 - **WebGL** - this used ThreeJS with a fairly decent transformation pipeline I built on top of it, which is worth porting as a standard. The Inquirium version of the Visual/Piece hierarchy is built-into this
