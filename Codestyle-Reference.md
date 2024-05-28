@@ -19,8 +19,9 @@
 
   note: included .editorconfig use two-space indents, LF line endings
         included .prettierrc declares format rules
-        autoformat on save is generally turned on
-  
+        autoformat on save is generally turned on, which autoindents
+        and removes duplicate blank lines
+   
 \*\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ * /////////////////////////////////////*/
 
 /** presuming es6 modules and/or typescript **/
