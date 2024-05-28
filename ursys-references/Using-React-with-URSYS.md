@@ -3,7 +3,9 @@ URSYS WebApps try to keep data- and app-level operations code out of the user in
 >[!NOTE]
 > Many URSYS WebApps were written before React Functional Components and Hooks; we don't have URSYS hooks best practices available at the time of this writing in May 2024.
 
-#### pseudocode - class component
+<details>
+<summary><b>pseudocode - class component</b></summary>
+
 _Much boilerplate stuff removed for clarity._
 ``` ts
 // DevWizard.jsx
@@ -62,11 +64,10 @@ class DevWizard extends React.Component {
 
 export default DevWizard;
 ```
+</details>
+<details>
+<summary><b>pseudocode - functional components</b></summary>
 
-
-
-
-#### pseudocode for functional components
 _Based on older functional component in NetCreate-ITEST, but this shows the basic idea_
 ```js
 /*//////////////////////////////// ABOUT \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*\
@@ -205,6 +206,7 @@ function URComment({ cref, cid, uid }) {
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 export default URComment;
 ```
+</details>
 
 ## 1. Lifecycle Notes
 
