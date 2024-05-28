@@ -63,6 +63,161 @@ class DevWizard extends React.Component {
 export default DevWizard;
 ```
 
+
+
+
+#### pseudocode for functional components
+_Based on older functional component in NetCreate-ITEST, but this shows the basic idea_
+```js
+/*//////////////////////////////// ABOUT \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*\
+
+  URComment is a representation of an individual comment, used in the context
+  of a URCommentThread.
+
+\*\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ * //////////////////////////////////////*/
+
+import React, { useState, useEffect } from 'react';
+import UR from '@ursys/core';
+import CMTMGR from 'comment-mgr';
+
+/// CONSTANTS & DECLARATIONS //////////////////////////////////////////////////
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+const UDATAOwner = { name: 'URComment' };
+const UDATA = UNISYS.NewDataLink(UDATAOwner);
+
+/// REACT FUNCTIONAL COMPONENT ////////////////////////////////////////////////
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+/** URComment renders a single comment in the context of a URCommentThread
+ *  manager.
+ *  @param {string} cref - Collection reference
+ *  @param {string} cid - Comment ID
+ *  @param {string} uid - User ID
+ *  @returns {React.Component} - URComment
+ */
+function URComment({ cref, cid, uid }) {
+  const [state, setState] = useState({
+    commenter: '',
+    createtime_string: '',
+    ...
+  });
+
+  /** Component Effect - initial comment viewobject on mount */
+  useEffect(
+    () => c_LoadCommentVObj(),
+    [] // run once because no dependencies are declared
+  );
+
+  /** Component Effect - updated comment */
+  useEffect(() => {
+    // declare helpers
+    const urmsg_UpdatePermissions = data => {
+      console.log('......URComment useEffect COMMENT_UPDATE_PERMISSIONS');
+      setState(prevState => ({
+        ...prevState,
+        uIsDisabled: data.commentBeingEditedByMe
+      }));
+    };
+    const urstate_UpdateCommentVObjs = () => c_LoadCommentVObj();
+
+    // hook UNISYS state change and message handlers
+    UDATA.OnAppStateChange('COMMENTVOBJS', urstate_UpdateCommentVObjs);
+    UDATA.HandleMessage('COMMENT_UPDATE_PERMISSIONS', urmsg_UpdatePermissions);
+
+    // cleanup methods for functional component unmount
+    return () => {
+      if (state.uIsBeingEdited) CMTMGR.UnlockComment(state.cid);
+      UDATA.AppStateChangeOff('COMMENTVOBJS', urstate_UpdateCommentVObjs);
+      UDATA.UnhandleMessage('COMMENT_UPDATE_PERMISSIONS', urmsg_UpdatePermissions);
+    };
+  }, [state.uIsBeingEdited]); // run when uIsBeingEdited changes
+
+  /// COMPONENT HELPER METHODS ////////////////////////////////////////////////
+  /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  /** Declare helper method to load viewdata from comment manager into the
+   *  component state */
+  function c_LoadCommentVObj() {
+    ... 
+    // set loaded component state
+    setState({
+      ... stuff here
+    });
+  }
+
+  /// COMPONENT UI HANDLERS ///////////////////////////////////////////////////
+  /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  /** handle edit button, which toggles the viewmode of this URComment */
+  const evt_EditBtn = () => { ... };
+  /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  /** handle save button, which saves the state to comment manager.
+   *  looks like there are some side effects being handled at the end */
+  const evt_SaveBtn = () => { ... };
+  /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  /** handle select button, which updates the comment type associated with this
+   *  comment via comment manager */
+  const evt_TypeSelector = event => { ... } 
+  /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  /** handle input update, which updates the text associated with this comment
+   *  via comment manager */
+  const evt_CommentText = (index, event) => { ... }
+
+  /// COMPONENT RENDER ////////////////////////////////////////////////////////
+  /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  /** The URComment conditionally renders its display state based on several
+   *  states:
+   *  - isAdmin - read from commentmgr directly
+   *  - state.uViewMode - "edit" or "view" mode of comment
+   *  - state.uIsSelected - is current selected comment
+   *  - state.uIsBeingEdited - is being live edited
+   *  - state.uIsEditable - can be edited
+   *  - state.uIsDisabled - is active/inactive
+   */
+  const {
+    commenter,
+    selected_comment_type,
+    commenter_text,
+    comment_error,
+    uViewMode,
+    uIsDisabled,
+    uAllowReply
+  } = state;
+
+  const isAdmin = CMTMGR.IsAdmin();
+  const comment = CMTMGR.GetComment(cid);
+  const commentTypes = CMTMGR.GetCommentTypes();
+
+  // SUB COMPONENTS
+  const EditBtn = (
+    <button className="outline small" onClick={evt_EditBtn}>
+      Edit
+    </button>
+  );
+  const SaveBtn = <button onClick={evt_SaveBtn}>Save</button>;
+  const TypeSelector = (
+    <select value={selected_comment_type} onChange={evt_TypeSelector}>
+      {[...commentTypes.entries()].map(type => (
+        <option key={type[0]} value={type[0]}>
+          {type[1].label}
+        </option>
+      ))}
+    </select>
+  );
+
+  let CommentComponent = (
+    <>
+      <div className="editbar">
+        {EditBtn}
+        {SaveBtn}
+      </div>
+      <div>{TypeSelector}</div>
+  );
+  return CommentComponent;
+}
+
+/// EXPORT REACT COMPONENT ////////////////////////////////////////////////////
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+export default URComment;
+```
+
 ## 1. Lifecycle Notes
 
 URSYS controls its lifecycle from application load to start with [[Phase Hooks|Using PhaseMachine]]. One of the most used ones in any module is to tap into a `LOAD_ASSETS` that happens very early in system initialization, even before React renders anything. 
