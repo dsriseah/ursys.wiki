@@ -411,5 +411,10 @@ Here, it's using the `UR` phasemachine, which in GEMSTEP controls the app's over
 ```
 
 
+<br><br><br>
 
- 
+## Appendix: Handling State Outside of React Components
+
+URSYS is designed to work independently of React's many obtuse implementations of application state (e.g. redux, context, higher-order components), as we try to maintain UI Framework Independence. Typically, we use **URSYS lifecycle hooks** to allow modules to implement datastores with pub/sub methods and direct invocation hooks. 
+
+For both functional and class components, we provide **subscribe/unsubscribe** methods for a State Manager (exposed through "AppCore" modules) that fire during an appropriat lifecycle (either on component mount or on **hooks** to PhaseMachine, as well as unhooking). 
