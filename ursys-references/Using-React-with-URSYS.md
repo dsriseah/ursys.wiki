@@ -200,6 +200,7 @@ function URComment({ cref, cid, uid }) {
         {SaveBtn}
       </div>
       <div>{TypeSelector}</div>
+    </>
   );
   return CommentComponent;
 }
