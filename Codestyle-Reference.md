@@ -148,7 +148,11 @@ UR.HookPhase('MACHINE','PHASE',(...args)=>{
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 export default MODULE_or_ClassName; // default export 
 export { MyExternalClass }; // forwarded import
-export { PublicA, Public B }; // export any elements
+export { 
+  // API group description 
+  PublicA,  // each export briefly described
+  PublicB   // do not use `export function` so all exports are in one place
+}; 
 export type { TBanana }; // make types available
 ```
 <br><br><br>
