@@ -39,10 +39,9 @@ const { URDEX } = D_ASYNC.UR_EVENTS;              // requires this workaround
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 const TYPE_CONSTANT_A = 'A'; // module global constant are UPPER_SNAKE_CASE
 let m_collection = []; //    // module collection
-
-// DEBUG FLAGS
-const DBG = true;
-const LOG = LOG.bind(console.log);
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+const DBG = true; // use dividers for different groups of declarations
+const LOG = LOG.bind(console.log); // comment each one
 
 
 // u s e   a   s p a c e   b e f o r e   a l l   h e a d e r s ! ! ! //
