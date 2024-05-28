@@ -41,6 +41,7 @@ These directives are for **maintaining clarity of the source code and program op
 
 These directives **fix coding style that ignores other developers' needs** to understand the code and how it works.
 
+- Study the [[Codestyle Reference]] for our module format and required autoformatting support
 - Don’t leave debug comments in the source code before making an official pull request
 - Don’t leave testing stuff in the Javascript console
 - Don’t leave flagged bugs in the code
