@@ -177,11 +177,7 @@ function URComment({ cref, cid, uid }) {
   const commentTypes = CMTMGR.GetCommentTypes();
 
   // SUB COMPONENTS
-  const EditBtn = (
-    <button className="outline small" onClick={evt_EditBtn}>
-      Edit
-    </button>
-  );
+  const EditBtn = <button className="outline small" onClick={evt_EditBtn}>Edit</button>;
   const SaveBtn = <button onClick={evt_SaveBtn}>Save</button>;
   const TypeSelector = (
     <select value={selected_comment_type} onChange={evt_TypeSelector}>
