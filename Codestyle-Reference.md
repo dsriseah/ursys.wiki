@@ -4,6 +4,7 @@
 
 - top-level functions use `function`, but internal event-related function handlers are declared as arrow functions (this binds `this` implicitly, which is good for event handlers)
 
+<br><br><br>
 ## Generic Module Style
 
 > [!NOTE]
