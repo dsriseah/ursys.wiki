@@ -37,16 +37,32 @@ const { URDEX } = D_ASYNC.UR_EVENTS;              // requires this workaround
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 const TYPE_CONSTANT_A = 'A'; // module global constant are UPPER_SNAKE_CASE
 let m_collection = []; //    // module collection
-/// DEBUG FLAGS
+
+// DEBUG FLAGS
 const DBG = true;
 const LOG = LOG.bind(console.log);
+
+
+// u s e   a   s p a c e   b e f o r e   h e a d e r s //
+
 
 /// TYPE DECLARATIONS //////////////////////////////////////////////////////////
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 /// insert local typescript declarations here
 type TBanana = 'long' | 'short';
 
+/// UTILITY FUNCTIONS //////////////////////////////////////////////////////////
+/// These are short pure functions (no side effects), using the u_UtilityName()
+/// syntax
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+function u_DateString() {
+ return new Date().toISOString();
+}
+
 /// MODULE HELPERS /////////////////////////////////////////////////////////////
+/// optional group description (recommended) 
+/// These are functions that implement operations that are private to the
+/// module using the m_ prefix
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 /** jsdoc comment
  *  indent to align with top
@@ -56,6 +72,12 @@ function m_Method() {
   // helper functions for the module begin with m_PascalCase within module
   m_collection.push('hello');
   return 'hello';
+}
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+/** pack helper functions together!!! */
+function m_AnotherMethod( anArray ) {
+  const u_utility = item => {}; // local utility function used multiple times
+  anArray.forEach(u_utility);
 }
 
 /** An Extended Comment Block *************************************************\
@@ -79,13 +101,22 @@ class MyClass {
     this.propertyZ = 'Z'; // class instance prop declaration
   }
 
+  /** GROUPED DESCRIPTION **/
+
+  /** short jsdoc comment allowed */
   myClassMethod() {
     m_collection.push(this.propertyZ);
   }
 
-  /* static methods with Typescript */
+  /** short jsdoc comment allowed */
+  anotherClassMethod() {
+  }
+
+  /** subheader for static methods with Typescript **/
+
+  /** jsdoc comment */
   static StaticMethod() { ... }
-}
+} // end of MyClass
 
 /// PUBLIC METHODS ////////////////////////////////////////////////////////////
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
