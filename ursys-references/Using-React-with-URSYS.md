@@ -111,7 +111,6 @@ function URComment({ cref, cid, uid }) {
   useEffect(() => {
     // declare helpers
     const urmsg_UpdatePermissions = data => {
-      console.log('......URComment useEffect COMMENT_UPDATE_PERMISSIONS');
       setState(prevState => ({
         ...prevState,
         uIsDisabled: data.commentBeingEditedByMe
@@ -138,19 +137,17 @@ function URComment({ cref, cid, uid }) {
   function c_LoadCommentVObj() {
     ... 
     // set loaded component state
-    setState({
-      ... stuff here
-    });
+    setState({ ... stuff here });
   }
 
   /// COMPONENT UI HANDLERS ///////////////////////////////////////////////////
   /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   /** handle edit button, which toggles the viewmode of this URComment */
-  const evt_EditBtn = () => { ... };
+  const evt_EditBtn = () => { ... code here };
   /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   /** handle save button, which saves the state to comment manager.
    *  looks like there are some side effects being handled at the end */
-  const evt_SaveBtn = () => { ... };
+  const evt_SaveBtn = () => { ... code here };
   /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   /** handle select button, which updates the comment type associated with this
    *  comment via comment manager */
@@ -167,18 +164,12 @@ function URComment({ cref, cid, uid }) {
    *  - isAdmin - read from commentmgr directly
    *  - state.uViewMode - "edit" or "view" mode of comment
    *  - state.uIsSelected - is current selected comment
-   *  - state.uIsBeingEdited - is being live edited
-   *  - state.uIsEditable - can be edited
-   *  - state.uIsDisabled - is active/inactive
+   *  - etc...
    */
   const {
     commenter,
     selected_comment_type,
-    commenter_text,
-    comment_error,
-    uViewMode,
-    uIsDisabled,
-    uAllowReply
+    ... more state stuff
   } = state;
 
   const isAdmin = CMTMGR.IsAdmin();
