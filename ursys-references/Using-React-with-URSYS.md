@@ -189,7 +189,7 @@ function URComment({ cref, cid, uid }) {
     </select>
   );
 
-  let CommentComponent = (
+  return(
     <>
       <div className="editbar">
         {EditBtn}
@@ -198,7 +198,6 @@ function URComment({ cref, cid, uid }) {
       <div>{TypeSelector}</div>
     </>
   );
-  return CommentComponent;
 }
 
 /// EXPORT REACT COMPONENT ////////////////////////////////////////////////////
