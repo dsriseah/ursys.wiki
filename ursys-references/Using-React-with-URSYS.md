@@ -1,34 +1,7 @@
 URSYS WebApps try to keep data- and app-level operations code out of the user interface, so our code can be run without an GUI or be easily adapted to other GUI frameworks. Here's an example of how a **React root component** interfaces with URSYS lifecycle and appcore modules.
 
 >[!NOTE]
-> Many URSYS WebApps were written before React Functional Components and Hooks; we don't have URSYS hooks best practices available at the time of this writing in May 2024.
-
-
-## Context: Lifecycle Notes
-
-URSYS controls its lifecycle from application load to start with [[Phase Hooks|Using PhaseMachine]]. One of the most used ones in any module is to tap into a `LOAD_ASSETS` that happens very early in system initialization, even before React renders anything. 
-```ts
-/** lifecycle hook **/
-
-UR.HookPhase('UR/LOAD_ASSETS', () => {
-  return DC_PROJECTS(`/assets/projectname`);
-});
-```
-Here, it's using the `UR` phasemachine, which in GEMSTEP controls the app's overall lifecycle. As a quick synopsis, the lifecycle stages for the `UR` PhaseMachine are something like this:
-```
-'SYS_INIT',     // initialize key runtime parameters
-'DOM_READY',    // the dom is stable
-'NET_CONNECT',  // initiate connection to URNET message broker
-'NET_READY',    // the network is stable with initial services
-'LOAD_DB',      // load database stuff from wherever
-'LOAD_CONFIG',  // app modules can request asynchronous loads
-'LOAD_ASSETS'   // can use loaded configs to load assets
-'APP_CONFIGURE' // app modules can configure data structure from loaded data
-'APP_READY'     // all apps have loaded and configured and are ready to run
-'APP_START',    // app modules start execution, all modules are ready
-```
-
-
+> This a developing section, particularly with regard to Functional Components and URSYS.
 
 ## Class Components in React
 
@@ -224,9 +197,10 @@ A component can include multiple AppCore modules, each with their own managed in
 
 
 
-
+<br><br><br>
 ## Functional Components in React
 
+Functional Components interact with URSYS through the `useEffect()` hook, subscribing and unsubscribing to message/state handlers. 
 
 <details>
 <summary><b>pseudocode - functional components</b></summary>
@@ -370,5 +344,33 @@ function URComment({ cref, cid, uid }) {
 export default URComment;
 ```
 </details>
+
+<br><br><br>
+
+## Appendix: Lifecycle Notes
+
+URSYS controls its lifecycle from application load to start with [[Phase Hooks|Using PhaseMachine]]. One of the most used ones in any module is to tap into a `LOAD_ASSETS` that happens very early in system initialization, even before React renders anything. 
+```ts
+/** lifecycle hook **/
+
+UR.HookPhase('UR/LOAD_ASSETS', () => {
+  return DC_PROJECTS(`/assets/projectname`);
+});
+```
+Here, it's using the `UR` phasemachine, which in GEMSTEP controls the app's overall lifecycle. As a quick synopsis, the lifecycle stages for the `UR` PhaseMachine are something like this:
+```
+'SYS_INIT',     // initialize key runtime parameters
+'DOM_READY',    // the dom is stable
+'NET_CONNECT',  // initiate connection to URNET message broker
+'NET_READY',    // the network is stable with initial services
+'LOAD_DB',      // load database stuff from wherever
+'LOAD_CONFIG',  // app modules can request asynchronous loads
+'LOAD_ASSETS'   // can use loaded configs to load assets
+'APP_CONFIGURE' // app modules can configure data structure from loaded data
+'APP_READY'     // all apps have loaded and configured and are ready to run
+'APP_START',    // app modules start execution, all modules are ready
+```
+
+
 
  
