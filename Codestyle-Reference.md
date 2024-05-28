@@ -14,7 +14,7 @@
 ```js
 /*///////////////////////////////// ABOUT \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*\
   
-  Example of Sri's Module Style
+  Example of Sri's Module Style (2024)
   Designed to be more like C# in its letter-casing conventions
 
   note: included .editorconfig use two-space indents, LF line endings
