@@ -25,13 +25,13 @@
 
 /** presuming es6 modules and/or typescript **/
 
-import * as MODULE from './module'; // uppercase name
-import MyExternalClass from './class-myexternalclass'; // exported as default 
+import * as MODULE from './module'; // uppercase name containing all exports
+import MyExternalClass from './class-external'; // when exported as default 
 import { a, b, c } from './module'; // individual non-default exports
 import type { TCustomType } from './typescript-module' // import type only
 /// special stuff
 import D_ASYNC from '../common/declare-async.js'; // import JS file into TS
-const { URDEX } = D_ASYNC.UR_EVENTS;
+const { URDEX } = D_ASYNC.UR_EVENTS;              // requires this workaround
 
 /// CONSTANTS & DECLARATIONS //////////////////////////////////////////////////
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -62,6 +62,7 @@ function m_Method() {
 
     For in-line documentation or longer explanations of key classes
     No need to add/remove comment prefixes for each line. JUST WRITE.
+    VSCODE "rewrap" extension is helpful for formatting
 
 \*****************************************************************************/
 
@@ -114,10 +115,12 @@ UR.HookPhase('MACHINE','PHASE',(...args)=>{
 
 /// EXPORTS ///////////////////////////////////////////////////////////////////
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-export default MODULE_or_ClassName;
-export { PublicA, Public B };
+export default MODULE_or_ClassName; // default export 
+export { MyExternalClass }; // forwarded import
+export { PublicA, Public B }; // export any elements
+export type { TBanana }; // make types available
 ```
-
+<br><br><br>
 ## React Functional Components
 
 These are used inside the root functional declaration
