@@ -43,7 +43,7 @@ const DBG = true;
 const LOG = LOG.bind(console.log);
 
 
-// u s e   a   s p a c e   b e f o r e   h e a d e r s //
+// u s e   a   s p a c e   b e f o r e   a l l   h e a d e r s ! ! ! //
 
 
 /// TYPE DECLARATIONS //////////////////////////////////////////////////////////
