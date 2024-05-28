@@ -176,7 +176,7 @@ function URComment({ cref, cid, uid }) {
   const comment = CMTMGR.GetComment(cid);
   const commentTypes = CMTMGR.GetCommentTypes();
 
-  // SUB COMPONENTS
+  /** declare subcomponents **/
   const EditBtn = <button className="outline small" onClick={evt_EditBtn}>Edit</button>;
   const SaveBtn = <button onClick={evt_SaveBtn}>Save</button>;
   const TypeSelector = (
@@ -189,6 +189,7 @@ function URComment({ cref, cid, uid }) {
     </select>
   );
 
+  /** return renderable jsx for component **/
   return(
     <>
       <div className="editbar">
