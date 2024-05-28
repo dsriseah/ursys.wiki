@@ -6,7 +6,7 @@ URSYS WebApps try to keep data- and app-level operations code out of the user in
 ## Class Components in React
 
 <details>
-<summary><b>pseudocode - class component</b></summary>
+<summary><b>pseudocode example - class component</b></summary>
 
 _Much boilerplate stuff removed for clarity._
 ``` ts
@@ -242,7 +242,7 @@ function MyComponent ( props ) {
 If you're not familiar with functional components, see [React.dev](https://react.dev/learn) which uses them for all its examples; class components are a legacy method for creating components that is still supported, but no longer the meta. You can intermix the types however. 
 
 <details>
-<summary><b>pseudocode - functional component</b></summary>
+<summary><b>pseudocode example - functional component</b></summary>
 
 _Based on older functional component in NetCreate-ITEST, but this shows the basic idea_
 ```js
