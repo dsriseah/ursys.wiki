@@ -154,7 +154,9 @@ export type { TBanana }; // make types available
 <br><br><br>
 ## React Functional Components
 
-These are used inside the root functional declaration
+See [[Using React with URSYS]] for additional info
+
+Naming Patterns
 
 - declaration `function MyComponent(props){}`
 - internal helper `function c_MyComponentHelper` 
