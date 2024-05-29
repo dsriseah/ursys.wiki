@@ -2,9 +2,9 @@ This is a running list of old code to port into the URSYS library, either as a c
 
 ## Current Features
 
-
 - **UR CLI** Core - system to fork processes from folder structure, import packages from UR folders by top-levels apps.
 - **UR HTTPS** Core - adding secure server-compatible operation via HTTPS and websocket upgrades.
+- **VSENV** CLI - a script that runs within VSCODE to check environment (nodejs version, machine architecture)
 - **Net** Addon - implementing refactored URNET server-client support for websockets, http+websockets, and unix domain sockets.
 
 Being developed as part of NetCreate ITEST (2023).
@@ -72,6 +72,7 @@ Data Managers
 Runtime Managers
 - **StateMgr** - manages collections of flat state objects, enforcing naming uniqueness and casing rules. For use by AppCore modules that are bridging user interface with data.
 - **PhaseMachine** - an async hook-based system for controlling the order of code execution, similar to "run levels", to control runtime on the front end instead of letting the UI run the show.
+- **gsgo** - A CLI build tool that is invoked from a package.json script. More recent projects have a utility like this (e.g. MEME) or have some of its features built-into the custom server. It displays information for current git branch, displays the appserver address, and performs other checks. More complicated utilities may be include to clone data, etc. Would be nice to standardize to make writing custom servers a bit less verbose code-wise.
 
 I/O
 - **Input, UDevice** - client-side device implementation, which GEMSTEP controller apps use to send, and clients of devices to "subscribe" to "device specs"
