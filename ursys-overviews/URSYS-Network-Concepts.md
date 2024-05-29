@@ -43,11 +43,12 @@ EP.configAsServer('SRV03'); // hardcode arbitrary server address
 const WSS = new WebSocketServer(options, () => {
   WSS.on('connection', (client_link, request) => {
     const send = pkt => client_link.send(pkt.serialize());
+    const close = () => client_link.close();
     const onData = data => {
       const returnPkt = EP._ingestClientMessage(data, client_sock);
       if (returnPkt) client_link.send(returnPkt.serialize());
     };
-    const client_sock = new NetSocket(client_link, { send, onData });
+    const client_sock = new NetSocket(client_link, { send, close, onData });
     // check if this is a new socket
     if (EP.isNewSocket(client_sock)) {
       EP.addClient(client_sock);
@@ -67,8 +68,9 @@ SERVER_LINK = new WebSocket(wsURI);
 SERVER_LINK.addEventListener('open', async () => {
   LOG(...PR('Connected to server'));
   const send = pkt => SERVER_LINK.send(pkt.serialize());
+  const close = () => SERVER_LINK.close();
   const onData = event => EP._ingestServerMessage(event.data, client_sock);
-  const client_sock = new NetSocket(SERVER_LINK, { send, onData });
+  const client_sock = new NetSocket(SERVER_LINK, { send, close, onData });
   SERVER_LINK.addEventListener('message', onData);
   ...
 }); 
@@ -77,6 +79,7 @@ In particular, these are the lines that are the **bridge** between the underlyin
 ```ts
   // WSS server managing connections 
   const send = pkt => client_link.send(pkt.serialize());
+  const close = () => client_link.close();
   const onData = data => {
       const returnPkt = EP._ingestClientMessage(data, client_sock);
       if (returnPkt) client_link.send(returnPkt.serialize());
@@ -85,8 +88,9 @@ In particular, these are the lines that are the **bridge** between the underlyin
 
   // client using WebSocket SERVER_LINK
   const send = pkt => SERVER_LINK.send(pkt.serialize());
+  const close = () => SERVER_LINK.close();
   const onData = event => EP._ingestServerMessage(event.data, client_sock);
-  const client_sock = new NetSocket(SERVER_LINK, { send, onData });
+  const client_sock = new NetSocket(SERVER_LINK, { send, close, onData });
   SERVER_LINK.addEventListener('message', onData);
 ```
 
@@ -94,23 +98,97 @@ For comparison, here are the same lines that are used in the Unix Domain Socket 
 ```ts
   // UDS server managing connections
   const send = pkt => client_link.write(pkt.serialize());
+  const close = () => {};
   const onData = data => {
     const returnPkt = EP._ingestClientMessage(data, socket);
     if (returnPkt) client_link.write(returnPkt.serialize());
   };
-  const socket = new NetSocket(client_link, { send, onData });
+  const socket = new NetSocket(client_link, { send, close, onData });
   client_link.on('data', onData);
   
   // UDS client
   const send = pkt => SERVER_LINK.write(pkt.serialize());
+  const close = ()=>{};
   const onData = data => EP._ingestServerMessage(data, client_sock);
-  const client_sock = new NetSocket(SERVER_LINK, { send, onData });
+  const client_sock = new NetSocket(SERVER_LINK, { send, close, onData });
   SERVER_LINK.on('data', onData);
 ```
 >[!NOTE]
-The methods `EP._clientDataIngest` and `EP._serverDataIngest` are intentioned named to suggest they are mirror functions, as the direction of the `send()` and `onData()` functions depends on whether you're a server or a client. This can be really confusing without the naming patterns here.
+The methods `EP._ingestClientMessage` and `EP._ingestServerMessage` are intentioned named to suggest they are mirror functions, as the direction of the `send()` and `onData()` functions depends on whether you're a server or a client. This can be really confusing without the naming patterns here.
 
-#### URNET Protocol Handshaking
+## Other NetSocket Details
+
+The NetSocket class is our own abstraction of a connection object, consisting of: 
+- `send` function
+- `close` function
+- `onData` function
+
+However, you'll likely have to add additional **native** connection object event listeners. These are dependent on the type of connection, as WebSockets, WebSocketServers, Unix Domain Sockets, etc have different events and methods. 
+
+Browsers can also introduce issues. We had an issue with Chrome not automatically send **close frames** on reload, so we have to use      
+```js
+window.addEventListener('beforeunload', () => {
+  EP.disconnectAsClient();
+});
+```
+to force the close. This doesn't happen in Firefox. 
+
+<details>
+
+<summary>Here's an <b>example of browser-side handling (taken from <tt>net/serve-http-app/client-http.ts</tt>)</b></summary>
+
+```ts
+/** create a client connection to the HTTP/WS server */
+function Connect(): Promise<boolean> {
+  const { wss_url } = HTTP_CLIENT_INFO;
+  const promiseConnect = new Promise<boolean>(resolve => {
+    LOG(...PR(`websocket connect to ${wss_url}`));
+    SERVER_LINK = new WebSocket(wss_url);
+    SERVER_LINK.addEventListener('open', async () => {
+      LOG(...PR('Connected to server'));
+      const send = pkt => SERVER_LINK.send(pkt.serialize());
+      const onData = event => EP._ingestServerMessage(event.data, client_sock);
+      const close = () => SERVER_LINK.close();
+      const client_sock = new NetSocket(SERVER_LINK, { send, onData, close });
+      SERVER_LINK.addEventListener('message', onData);
+      SERVER_LINK.addEventListener('close', () => {
+        LOG(...PR('server closed connection'));
+        EP.disconnectAsClient();
+      });
+      // disconnect client on browser reload or close
+      // needed on chrome, which doesn't appear to send a websocket closeframe
+      window.addEventListener('beforeunload', () => {
+        EP.disconnectAsClient();
+      });
+      // 2. start client; EP handles the rest
+      const auth = { identity: 'my_voice_is_my_passport', secret: 'crypty' };
+      const resdata = await EP.connectAsClient(client_sock, auth);
+      if (DBG) LOG(...PR('EP.connectAsClient returned', resdata));
+      if (resdata.error) {
+        LOG.error(resdata.error);
+        resolve(false);
+        return;
+      }
+      // 3. register client with server
+      const info = { name: 'UDSClient', type: 'client' };
+      const regdata = await EP.registerClient(info);
+      if (DBG) LOG(...PR('EP.registerClient returned', regdata));
+      if (regdata.error) {
+        LOG.error(regdata.error);
+        resolve(false);
+        return;
+      }
+      resolve(true);
+    }); // end createConnection
+  });
+  return promiseConnect;
+}
+```
+
+</details>
+
+
+## Appendix: URNET Protocol Handshaking / Authentication
 
 The new version of the URNET protocol now has an official way to **authenticate** and **register** client details, as well as a new **declare** for dynamically-changing aspects of Endpoints. These are special NetPacket types that are recognized by Endpoints configured as a server.
 
