@@ -44,7 +44,7 @@ const WSS = new WebSocketServer(options, () => {
   WSS.on('connection', (client_link, request) => {
     const send = pkt => client_link.send(pkt.serialize());
     const onData = data => {
-      const returnPkt = EP._clientDataIngest(data, client_sock);
+      const returnPkt = EP._ingestClientMessage(data, client_sock);
       if (returnPkt) client_link.send(returnPkt.serialize());
     };
     const client_sock = new NetSocket(client_link, { send, onData });
@@ -67,7 +67,7 @@ SERVER_LINK = new WebSocket(wsURI);
 SERVER_LINK.addEventListener('open', async () => {
   LOG(...PR('Connected to server'));
   const send = pkt => SERVER_LINK.send(pkt.serialize());
-  const onData = event => EP._serverDataIngest(event.data, client_sock);
+  const onData = event => EP._ingestServerMessage(event.data, client_sock);
   const client_sock = new NetSocket(SERVER_LINK, { send, onData });
   SERVER_LINK.addEventListener('message', onData);
   ...
@@ -78,14 +78,14 @@ In particular, these are the lines that are the **bridge** between the underlyin
   // WSS server managing connections 
   const send = pkt => client_link.send(pkt.serialize());
   const onData = data => {
-      const returnPkt = EP._clientDataIngest(data, client_sock);
+      const returnPkt = EP._ingestClientMessage(data, client_sock);
       if (returnPkt) client_link.send(returnPkt.serialize());
   };
   client_link.on('message', onData);
 
   // client using WebSocket SERVER_LINK
   const send = pkt => SERVER_LINK.send(pkt.serialize());
-  const onData = event => EP._serverDataIngest(event.data, client_sock);
+  const onData = event => EP._ingestServerMessage(event.data, client_sock);
   const client_sock = new NetSocket(SERVER_LINK, { send, onData });
   SERVER_LINK.addEventListener('message', onData);
 ```
@@ -95,7 +95,7 @@ For comparison, here are the same lines that are used in the Unix Domain Socket 
   // UDS server managing connections
   const send = pkt => client_link.write(pkt.serialize());
   const onData = data => {
-    const returnPkt = EP._clientDataIngest(data, socket);
+    const returnPkt = EP._ingestClientMessage(data, socket);
     if (returnPkt) client_link.write(returnPkt.serialize());
   };
   const socket = new NetSocket(client_link, { send, onData });
@@ -103,7 +103,7 @@ For comparison, here are the same lines that are used in the Unix Domain Socket 
   
   // UDS client
   const send = pkt => SERVER_LINK.write(pkt.serialize());
-  const onData = data => EP._serverDataIngest(data, client_sock);
+  const onData = data => EP._ingestServerMessage(data, client_sock);
   const client_sock = new NetSocket(SERVER_LINK, { send, onData });
   SERVER_LINK.on('data', onData);
 ```
