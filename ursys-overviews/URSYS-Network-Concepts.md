@@ -161,11 +161,7 @@ SERVER_LINK.addEventListener('open', async () => {
 ```
 
 > [!NOTE]
-> Browsers can also introduce issues. We had an issue with Chrome not automatically send **close frames** on reload, so we have to use      
-```js
-window.addEventListener('beforeunload', () => EP.disconnectAsClient());
-```
-> to force the close. This doesn't happen in Firefox. 
+> Browsers can also introduce transport issues. We had an issue with Chrome not automatically send **close frames** on reload, so we have to use `window.addEventListener('beforeunload', () => EP.disconnectAsClient())` to force the close. This doesn't happen in Firefox.
 
 
 
@@ -207,25 +203,31 @@ if (dcldata.error) console.error(dcldata.error, dcldata)
 > [!Note]
 > `declareClientMessages90` is a convenience method that assembles the list of network messages defined in the Endpoint, then calls the internal `_declareClientServices()` call. The declaration block is intended to be expandable.
 
-## Appendix: Full Example of Browser Side Handling 
+## Appendix: Full Code Examples
 
 <details>
 
-<summary>Here's an <b>example of browser-side handling (taken from <tt>net/serve-http-app/client-http.ts</tt>)</b></summary>
+<summary><b>Example of browser-side handling</b> (taken from <tt>net/serve-http-app/client-http.ts</tt>)</summary>
 
 ```ts
 /** create a client connection to the HTTP/WS server */
-function Connect(): Promise<boolean> {
+function AwaitConnect(): Promise<boolean> {
   const { wss_url } = GetClientInfoFromWindowLocation(window.location);
   const promiseConnect = new Promise<boolean>(resolve => {
     SERVER_LINK = new WebSocket(wss_url);
     SERVER_LINK.addEventListener('open', async () => {
+      let out = `Connected to ${wss_url}`;
+      LOG(...PR(out));
+      ui_AddChatLine(out);
       const send = pkt => SERVER_LINK.send(pkt.serialize());
       const onData = event => EP._ingestServerPacket(event.data, client_sock);
       const close = () => SERVER_LINK.close();
       const client_sock = new NetSocket(SERVER_LINK, { send, onData, close });
       SERVER_LINK.addEventListener('message', onData);
       SERVER_LINK.addEventListener('close', () => {
+        out = `Server closed connection`;
+        LOG(...PR(out));
+        ui_AddChatLine(out);
         EP.disconnectAsClient();
       });
       // needed on chrome, which doesn't appear to send a websocket closeframe
@@ -235,6 +237,7 @@ function Connect(): Promise<boolean> {
       // 2. start client; EP handles the rest
       const auth = { identity: 'my_voice_is_my_passport', secret: 'crypty' };
       const resdata = await EP.connectAsClient(client_sock, auth);
+      if (DBG) LOG(...PR('EP.connectAsClient returned', resdata));
       if (resdata.error) {
         console.error(resdata.error);
         resolve(false);
@@ -243,11 +246,14 @@ function Connect(): Promise<boolean> {
       // 3. register client with server
       const info = { name: 'UDSClient', type: 'client' };
       const regdata = await EP.declareClientProperties(info);
+      if (DBG) LOG(...PR('EP.declareClientProperties returned', regdata));
       if (regdata.error) {
         console.error(regdata.error);
         resolve(false);
         return;
       }
+      // 4. save global uaddr
+      EP_UADDR = EP.uaddr;
       resolve(true);
     }); // end createConnection
   });
@@ -257,6 +263,87 @@ function Connect(): Promise<boolean> {
 
 </details>
 
+
+<details>
+
+<summary><b>Example of server-side handling</b> (taken from <tt>net/serve-http-app/serve-http.mts</tt>)</summary>
+
+```ts
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+/** Start the HTTP and WebSocket servers. The WebSocket server uses the same
+ *  http server instance, which allows it to tunnel websocket traffic after
+ *  the initial handshake. This allows nginx (if running) to proxy forward
+ *  http traffic as https.
+ */
+async function Listen() {
+  const { http_port, http_host, http_docs, wss_path } = HTTP_INFO;
+  FILE.EnsureDir(FILE.AbsLocalPath(http_docs));
+
+  // configure HTTP server
+  APP = express();
+
+  if (SHOW_INDEX) {
+    // show index of the directory if SHOW_INDEX true
+    APP.get('/', serveIndex(http_docs));
+  } else {
+    // handle /
+    APP.get('/', (req, res) => {
+      ServeAppIndex(req, res);
+    });
+  }
+  // sneaky locations list (as app/list)
+  APP.get('/list', (req, res) => {
+    ServeProxyLocations(req, res);
+  });
+
+  // apply static files middleware
+  APP.use(express.static(http_docs));
+
+  /** START HTTP SERVER **/
+  const proxy_url = await m_PromiseProxyURL(http_port);
+
+  SERVER = APP.listen(http_port, http_host, () => {
+    LOG.info(`HTTP AppServer started on http://${http_host}:${http_port}`);
+    if (proxy_url) LOG.info(`HTTP AppServer is proxied from ${proxy_url}`);
+  });
+  /** START WEBSOCKET SERVER with EXISTING HTTP SERVER **/
+  WSS = new WebSocketServer({
+    server: SERVER,
+    path: `/${wss_path}`, // requires leading slash
+    clientTracking: true
+  });
+  LOG.info(`HTTP URNET WSS started on ws://${http_host}:${http_port}/${wss_path}`);
+  WSS.on('connection', (client_link, request) => {
+    const send = pkt => client_link.send(pkt.serialize());
+    const onData = data => {
+      const returnPkt = EP._ingestClientPacket(data, client_sock);
+      if (returnPkt) client_link.send(returnPkt.serialize());
+    };
+    const close = () => client_link.close();
+    const client_sock = new NetSocket(client_link, { send, onData, close });
+    if (EP.isNewSocket(client_sock)) {
+      EP.addClient(client_sock);
+      const uaddr = client_sock.uaddr;
+      LOG(`${uaddr} client connected`);
+    }
+    // handle incoming data and return on wire
+    client_link.on('message', onData);
+    client_link.on('end', () => {
+      const uaddr = EP.removeClient(client_sock);
+      LOG(`${uaddr} client 'end' disconnect`);
+    });
+    client_link.on('close', () => {
+      const uaddr = EP.removeClient(client_sock);
+      LOG(`${uaddr} client 'close' disconnect`);
+    });
+    client_link.on('error', err => {
+      LOG.error(`.. socket error: ${err}`);
+    });
+  });
+}
+```
+
+</details>
 
 ## Appendix: URNET Protocol Handshaking / Authentication
 
