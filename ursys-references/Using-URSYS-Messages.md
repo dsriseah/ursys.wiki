@@ -5,7 +5,7 @@ The URSYS library includes the `net` addon, which implements a message subscribe
 
 # Local Messages
 
-### Local Message Handler
+### Defining a Local Message Handler
 
 #### pseudocode
 ```js
@@ -26,6 +26,13 @@ import * as UR from '@ursys/core';
 
 UR.call('LOCAL_MESSAGE', { foo: 'bar' })
 .then(data=>console.log('response',data);
+```
+alternate
+```js
+(async()=>{
+  const data = await UR.call('LOCAL_MESSAGE, { foo: 'bar' });
+  console.log('response',data);
+})()
 ```
 
 ### Typical Uses of Local Messages
@@ -65,6 +72,9 @@ UR.addMessageHandler('NET:NETWORK_MESSAGE', data => {
 UR.registerRemoteMessages();
 ```
 
+> [!NOTE]
+> Local messages are distinct from network messages. In other words, `MY_MESSAGE` is not the same as `NET:MY_MESSAGE` and have different handlers. You can not substitute `netCall` for `call` to "convert" a message from local to network.
+
 ### Network Message Invocation
 
 Likewise, invocations to the network-defined message handlers look the same, except with the addition of the `NET:` prefix and using the method `netCall` instead of `call`.
@@ -75,6 +85,13 @@ import * as UR from '@ursys/core';
 
 UR.netCall('NET:NETWORK_MESSAGE', { foo: 'bar' })
 .then(data=>console.log('response',data);
+```
+alternate
+```js
+(async()=>{
+  const data = await UR.netCall('NET:NETWORK_MESSAGE, { foo: 'bar' });
+  console.log('response',data);
+})()
 ```
 The available methods for network messages mirror the local names:
 
