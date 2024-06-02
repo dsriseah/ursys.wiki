@@ -210,8 +210,8 @@ if (dcldata.error) console.error(dcldata.error, dcldata)
 <summary><b>Example of browser-side handling</b> (taken from <tt>net/serve-http-app/client-http.ts</tt>)</summary>
 
 ```ts
-/** create a client connection to the HTTP/WS server */
-function AwaitConnect(): Promise<boolean> {
+/** create a client connection to the HTTP/WS server. Use await inside an async function */
+function Connect(): Promise<boolean> {
   const { wss_url } = GetClientInfoFromWindowLocation(window.location);
   const promiseConnect = new Promise<boolean>(resolve => {
     SERVER_LINK = new WebSocket(wss_url);
