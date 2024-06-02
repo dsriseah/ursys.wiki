@@ -345,16 +345,3 @@ async function Listen() {
 
 </details>
 
-## Appendix: URNET Protocol Handshaking / Authentication
-
-The new version of the URNET protocol now has an official way to **authenticate** and **register** client details, as well as a new **declare** for dynamically-changing aspects of Endpoints. These are special NetPacket types that are recognized by Endpoints configured as a server.
-
-When a client connects to a server, the following steps are undertaken by the client:
-1. It calls `EP.connectAsClient(client_sock, auth)` which sends an authentication packet to the server. On connection, the client now as an address but it is not yet able to send/receive messages. 
-2. It calls `EP.registerClient(info)` to define what kind of client it is. After this step, the client is considered to to be connected to URNET and can send/receive data
-3. If the client has messages it wants to register, it calls `EP.clientDeclare({msg_list})` to upload what messages it can receive. The server updates this information whenever it is received, so clients can change their message lists. 
-
-Previously, there was no formal system for managing authentication and client registration, and it is now baked-into the connection logic. All other services can be implemented using regular messaging.
-
->[!TIP]
-For those unfamiliar with URSYS, the messaging system does not rely on addresses to "target" a specific webapp. The message names themselves are considered the address. If there are multiple implementors of a message, all of them will receive it. If data is returned, you will receive an array of all the data from each implementor. In general, URSYS-based apps should be designed around logical message names and groups, not addresses and identities. 
