@@ -1,7 +1,7 @@
 The URSYS library includes the `net` addon, which implements a message subscriber/notifier system that allows web clients to talk to send data within an app instance or between each other. App instances just have to decide on the name of the message, and choose whether it's "local" to the instance or available to other apps on the network.
 
-> [!CAUTION]
-> The following examples refer to the ideal syntax that will be exposed through `@ursys/core` as the `UR` object; currently, `net` is implemented as an addon under development to finalize it before migrating it up into the core. For now, treat these examples as a reference for the _PATTERNS_ used in URSYS messaging; all versions of URSYS (including the earlier UNISYS system) use a pattern similar to these examples. What's evolving is our understanding of how the various invocations are best used in an app, so these examples are a capsule of our current "best practices" thinking
+> [!TIP] 
+> You can have as **many subscribers** in your app instance defined across **multiple modules**. If more than one message handler exists, all handlers receive the message; in the case of `UR.call()`, instead of a single data packet you'll get an array of them. The call is guaranteed to return only after all subscribers have responded (note: as a development prototype tool, not all error cases are handled should a network transport error occur). This works for both local and network message handlers.
 
 # Local Messages
 
@@ -17,8 +17,6 @@ UR.addMessageHandler('LOCAL_MESSAGE', data => {
   return { result: 'success' };
 });
 ```
-> [!TIP] 
-> You can have as **many subscribers** in your app instance defined across multiple modules. If more than one subscriber exists, all subscribers receive the message; in the case of `UR.call()`, instead of a single data packet you'll get an array of them. The call is guaranteed to return only after all subscribers have responded (note: as a development prototype tool, not all error cases are handled should a network transport error occur).
 
 ### Local Invocation of a Message
 
