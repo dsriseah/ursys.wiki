@@ -17,7 +17,8 @@ UR.addMessageHandler('LOCAL_MESSAGE', data => {
   return { result: 'success' };
 });
 ```
-You can have as **many subscribers** in your app instance defined across multiple modules. If more than one subscriber exists, all subscribers receive the message; in the case of `UR.call()`, instead of a single data packet you'll get an array of them. The call is guaranteed to return only after all subscribers have responded (note: as a development prototype tool, not all error cases are handled should a network transport error occur).
+> [!TIP] 
+> You can have as **many subscribers** in your app instance defined across multiple modules. If more than one subscriber exists, all subscribers receive the message; in the case of `UR.call()`, instead of a single data packet you'll get an array of them. The call is guaranteed to return only after all subscribers have responded (note: as a development prototype tool, not all error cases are handled should a network transport error occur).
 
 ### Local Invocation of a Message
 
