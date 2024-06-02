@@ -11,7 +11,7 @@ The URSYS library includes the `net` addon, which implements a message subscribe
 ```js
 import * as UR from '@ursys/core';
 
-UR.registerMessage('LOCAL_MESSAGE', data => {
+UR.addMessageHandler('LOCAL_MESSAGE', data => {
   console.log('got data',data);
   // optionally return data
   return { result: 'success' };
@@ -35,14 +35,19 @@ As with subscribers, you can have many calls defined across multiple modules wit
 In the local invocation scenario, URSYS messaging is like a custom event system that happens to look like a remote procedure call.
 There are four styles of URSYS message invocation:
 
-- `call(mesg_name, data_object).then()` is the **transaction** type of call, which returns a Promise. Subscriber functions return a value, which is wrapped in the Promise so you can use `.then()` to receive the data. Used for implementing RPC calls between different modules loaded by the local webapp instance.
-- `send(mesg_name, data_object)` is for one-way sends. It returns a Promise also, which resolves when a message is successfully routed but not executed. Used for making updates when you don't need confirmation that the data has been processed.
-- `signal(mesg_name, data_object)` is for one-way broadcasts. It returns immediately whether the message is successfully routed or not. Used for raising status changes that are of interest to multiple subscribers across different local subsystems.
+- `call(mesg_name, data_object).then()` implements a **local procedure call** so you call other code modules without including them as a direct dependency. It returns a Promise. 
+- `send(mesg_name, data_object)` is for **one-way sends** in the current app. It returns a Promise also, which resolves `true` when a message is successfully routed (but not executed). Used for making updates when you don't need confirmation that the data has been processed.
+- `signal(mesg_name, data_object)` is for **one-way broadcasts**. It returns immediately whether the message is successfully received or not. Used for raising status changes as a kind of custom event.
 - `ping(mesg_name)` is for testing for the existence of a message subscriber (CHECK: does this actually return anything for local invocations?)
+
+The above methods are for **local** invocation on the same endpoint. The syntax is extended to work across the network so you can call other webapp instances, with the server invisibly brokering the transaction for you.
 
 # Network Messages
 
-URSYS messages are comprised of a **channel** and a **message**. If the channel is not specified, it's assumed to be local. There are two network channels currently defined: `NET:` and `SRV:`
+URSYS messages are comprised of a **channel** and a **message**. If the channel is not specified, it's assumed to be local. There are two network channels currently defined: `NET:` and `SRV:`. If you leave out the channel, it's assumed to be a local invocation.
+* `MY_MESSAGE` is a locally-defined handler
+* `NET:MY_MESSAGE` is a network-wide handler
+* `SRV:MY_MESSAGE` is a network-wide handler that is defined only on net brokers, providing services.
 
 ### Network Message Subscribers
 
@@ -52,7 +57,7 @@ Similar to the local declaration, except with the addition of the `NET:` prefix 
 ```js
 import * as UR from '@ursys/core';
 
-UR.registerMessage('NET:NETWORK_MESSAGE', data => {
+UR.addMessageHandler('NET:NETWORK_MESSAGE', data => {
   console.log('got data',data);
   // optionally return data
   return { result: 'success' };
@@ -74,26 +79,28 @@ UR.netCall('NET:NETWORK_MESSAGE', { foo: 'bar' })
 ```
 The available methods for network messages mirror the local names:
 
-- `netCall(mesg_name, data_object).then()` returns a Promise, and is used for implementing services in webapps. Multiple webapp instances of different types that are on the same URNET can trade data with each other. It's guaranteed to return only when data from the remote subscribers return their data payloads.
-- `netSend(mesg_name, data_object)` is for one-way sends. It returns a Promise also, which resolves when a message is successfully routed by the dispatching server. This is often used to deploy dictionary updates from a module. In other bad cases, it's used to invoke an action when `netCall` would be more suitable. It does not route to the originating invoker (check if this is true)
-- `netSignal(mesg_name, data_object)` is for one-way broadcasts. These are used for signaling operational state changes that affect multiple apps, including the local It returns immediately whether the message is successfully routed or not. Used for raising status changes that are of interest to multiple subscribers across different local subsystems. Unlike `netSend`, the signal is also received by the local app instance if it implements a subscriber, though this is bad practice without a really clear message hierarchy (i.e. don't use it like this)
-- `netPing(mesg_name)` is for testing for the existence of a message subscriber, returning an array of URSYS address codes. Can be used to poll whether a particular application has come online on the URNET.
+- `netCall(mesg_name, data_object).then()` returns a Promise, and is used for implementing services like **remote procedure calls** between webapps. Multiple webapp instances of different types that are on the same URNET can trade data with each other. It's guaranteed to return only when data from the remote subscribers return their data payloads.
+- `netSend(mesg_name, data_object)` is for **one-way sends**. It returns a Promise also, which resolves when a message is successfully routed by the dispatching server. This is often used to deploy dictionary updates from a module. In other bad cases, it's used to invoke an action when `netCall` would be more suitable. It does not route to the originating invoker (check if this is true)
+- `netSignal(mesg_name, data_object)` is for **one-way broadcasts**. These are used for signaling operational state changes that affect multiple apps, including the local It returns immediately whether the message is successfully routed or not. Used for raising status changes that are of interest to multiple subscribers across different local subsystems. Unlike `netSend`, the signal is also received by the local app instance if it implements a subscriber/ 
+- `netPing(mesg_name)` is for **counting apps that implement a message**, returning an array of URSYS address codes. Can be used to poll whether a particular application has come online on the URNET.
 
 # Service Messages
 
-URNET is a "hub and spoke" message architecture. The hub is the "URNET Server" which accepts connections from "URSYS Clients". Since the server has access to a file system and other fancy stuff, it is often also used to home **system service** messages. It uses the message prefix `SRV:`, which can only be registered on the URNET server implementing the underlying network connectivity.
+URNET is a "hub and spoke" message architecture. The hub is the "URNET Server" which accepts connections from "URSYS Clients". Since the server has access to a file system and other fancy stuff, it is often also used to home **system service** messages. 
+
+System Service Handlers use the message prefix `SRV:`, which can only be registered on the URNET server implementing the underlying network connectivity.
 
 #### pseudocode
 ```js
 import * as UR from '@ursys/core';
 import * as DB from 'database';
 
-UR.registerMessage('SRV:DB_GET_ALL', async () => {
+UR.addMessageHandler('SRV:DB_GET_ALL', async () => {
   const { records } = await DB.getAllCollections();
   return { records };
 });
 
-UR.registerMessage('SRV:DB_SAVE', async (data) => {
+UR.addMessageHandler('SRV:DB_SAVE', async (data) => {
   const { collection, records } = data;
   const result = await DB.updateCollection(collection, records);
   const { err, changeSet } = result;
