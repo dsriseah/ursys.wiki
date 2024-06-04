@@ -45,7 +45,7 @@ Then, move on to authoring your pull request
 
 ## Pull Request Authoring
 
-A pull request is fairly comprehensive, being the documentation for all the decisions made, features added, and other context helpful for developers unfamiliar with the work to understand what it does and what it impacts in the project. 
+A pull request is fairly comprehensive, being the documentation for all the decisions made, features added, and other context helpful for developers unfamiliar with the work to understand what it does and what it impacts in the project. See our developing [pull request authoring guide](Guide: Authoring Pull Requests),
 
 First, create the pull request in github from your feature branch. Make sure you're picking the right origin (the fork, not the fork's origin, as github will default to it). 
 
@@ -66,10 +66,18 @@ After that, I put a divider line and add sections like:
 - TECHNICAL BACKGROUND INFO - an overview of the technical operation of the system, and how this codebase modifies or enhances it, with examples ideally.
 - API REFERENCE - a terse functional API that lists all the commands, methods, etc as needed
 
-## Testing the PR
+## Submitting the Pull Request
 
-- [ ] Ask another developer to test the PR and see if it works. The testing developer posts their bug reports in the comments of the PR. The standard bug report format is used. 
+- [ ] Use the `DRAFT:` or `WIP:` prefix in the PR's title. This is to prevent the PR from being accidentally merged for the title.
+- [ ] Double-check that you are merging against the correct repo and branch. Typically, you will be submitting it to a `dev` branch. If the repo you are working from is a fork, make sure that the repo target is your fork, not the upstream parent!!!
+- [ ] Ask another developer to test the PR and see if it works. Provide testing instructions. You can review the [Pull Request Authoring Guide](Guide: Authoring Pull Requests) for examples.
+- [ ] If there is a specific developer you want to notify that the PR is ready for review, **assign** that developer in the pull request so it appears in their queue.
+
+## Testing the Pull Request
+
+- [ ] The reviewer/tester posts their bug reports in the comments of the PR following our [bug reporting format guidelines](Guide: Reporting Bugs)
 - [ ] Make fixes until everything seems to pass, and the testing developer can then approve the PR for merging into the `dev` branch
+- [ ] If everything looks good, the reviewer/tester will apply the merge
 
 
 
