@@ -52,7 +52,7 @@ graph LR;
 - We have a working integration branch called **dev**. 
 - We use feature branches with the prefix `dev-[cc]/[feature-name]`, where `[cc]` are the initials for the feature lead/owner. For example,  my prefix is `dev-sri` or `dev-ds` depending on the project. The `[feature-name]` is a short lower snake-case name to provide some context. There should be at least one `-` in the name.
 
-Because we don't use CI/CD and wear multiple hats, this is usually sufficient. Our projects are "research prototype quality" and do not have a user base that requires uptime guarantees or service level agreements. That said, we do have some specific needs:
+Because we don't use CI/CD or have multiple QA/release/feature teams, this branch structure is usually sufficient for our needs. Our projects are "research prototype quality" and do not have a user base that requires uptime guarantees or service level agreements. That said, we do have some specific needs:
 
 - Tags are used to mark **releases** that are used by research groups for a particular field trial, typically in a classroom over several days. These tagged commits are expected to be "ready for field use".
 
