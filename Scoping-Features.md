@@ -1,10 +1,10 @@
 These are Sri's recommended considerations for scoping any feature- or project-level task. When conducted live, it takes about 30 minutes from first question to summary.
 
-## Provide the Full Context
- 
 > [!TIP]
 > Use **your domain language**, not our technical lingo. It's our job to translate your workplace context into technical systems.
 
+## Provide the Full Context
+ 
 * **Describe** - in your own words, get the idea off your chest in any way that works for you.
 
 After describing what you want to see, it's helpful to provide the following supporting insights to help us understand it more fully. I use this matrix of initial questions to extract the detail I need. 
