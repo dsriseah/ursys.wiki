@@ -26,7 +26,6 @@ Welcome to the URSYS Wiki! This is a work in progress, driven by questions from 
 * [[URSYS Addons Framework]]
 * [[URSYS Network Concepts]]
 * [[URSYS Glossary]]
-* `---`
 * [[Guide: Debugging Memory Usage]]
 * [[Guide: Securing URSYS]]
 * [[Guide: Ubuntu Server Administration]]
@@ -34,23 +33,15 @@ Welcome to the URSYS Wiki! This is a work in progress, driven by questions from 
 </details>
 
 <details>
-<summary>Developer Experience</summary>
-
-* [[Development Priorities]]
-* [[Development Environment]] - WIP
-* [[Development Roadmap]] - WIP
-
-</details>
-
-<details>
 <summary>Developer Guides</summary>
 
-* [[Using URSYS Messages]]
 * [[Using DataCore]]
 * [[Using AppCore]]
-* [[Using React with URSYS]]
 * [[Using AppStateMgr]]
 * [[Using PhaseMachine]]
+* [[Using URSYS Messages]]
+* [[Using React with URSYS]]
+
 
 </details>
 
@@ -60,6 +51,15 @@ Welcome to the URSYS Wiki! This is a work in progress, driven by questions from 
 * [[Guide: Codestyle]]
 * [[Guide: Reporting Bugs]]
 * [[Guide: Scoping Features]]
+
+</details>
+
+<details>
+<summary>Developer Experience</summary>
+
+* [[Development Priorities]]
+* [[Development Environment]] - WIP
+* [[Development Roadmap]] - WIP
 
 </details>
 
