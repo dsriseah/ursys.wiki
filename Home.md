@@ -30,7 +30,7 @@ Welcome to the URSYS Wiki! This is a work in progress, driven by questions from 
 </details>
 
 <details>
-<summary>Developer Experience
+<summary>Developer Experience</summary>
 
 * [[Development Priorities]]
 * [[Development Environment]] - WIP
