@@ -154,8 +154,9 @@ This includes images, videos, PDFs, other files. These asset types are often lar
 
 ## Multiple Packages
 
-Sometimes we 
+In some projects it's useful to have more than one package, providing a split between "server" and "client" code that share a "common library". Called a "monorepo", this kind of repo organization has a central `packages` directory that includes multiple subprojects. The main advantage we like is the ease of making changes across different subprojects to develop a feature, and this can be done as a single commit. By comparison, using Git Submodules or Subrepos requires multiple git commit operations that are easy to get out-of-sync. 
 
+We are currently using the built-in **workspaces** that's provided by current versions of Node's `npm` utility. While we're aware of the improvements in `yarn` regarding workspaces, we choose the most widespread technologies when possible in an attempt to have the greatest available pool of experts and public documentation. In the past, we've used `lerna` but it is deprecated. 
 
 
 
