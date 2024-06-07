@@ -20,12 +20,16 @@ Welcome to the URSYS Wiki! This is a work in progress, driven by questions from 
 </details>
 
 <details>
-<summary>Technical Overviews</summary>
+<summary>Technical Overviews and Guides</summary>
 
 * [[URSYS Core Build Framework]] 
 * [[URSYS Addons Framework]]
 * [[URSYS Network Concepts]]
 * [[URSYS Glossary]]
+* `---`
+* [[Guide: Debugging Memory Usage]]
+* [[Guide: Securing URSYS]]
+* [[Guide: Ubuntu Server Administration]]
 
 </details>
 
@@ -54,6 +58,8 @@ Welcome to the URSYS Wiki! This is a work in progress, driven by questions from 
 <summary>Practices</summary>
 
 * [[Guide: Codestyle]]
+* [[Guide: Reporting Bugs]]
+* [[Guide: Scoping Features]]
 
 </details>
 
