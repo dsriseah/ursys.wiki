@@ -11,7 +11,7 @@ Welcome to the URSYS Wiki! This is a work in progress, driven by questions from 
 </details>
 
 <details>
-<summary>Code Design</summary>
+<summary>Overall Code Design</summary>
 
 * [[Overview of URSYS Goals]]
 * [[Overview of URSYS Architecture]]
