@@ -48,18 +48,17 @@ graph LR;
     style D1 fill:#ccf,stroke:#333,stroke-width:2px
 ```
 
-- We have a 'main' branch that has "the current working public release". As this is the default branch that is set when the repo is cloned, it makes sense that this should be ready-to-run per our [[Development Priorities]]. However, to date this is more the ideal than theľpractice.
+- We have a 'main' branch that has "the current working public release". 
 - We have a working integration branch called `dev`. 
-- We use feature branches with `dev-initialuse directories named after the developer containing the feature reference. For example, for me the directory is `dev-sri`, anľ if I were making some updates to an SVG library I might call it `dev-sri/svg-updates`.
-- The deliveries to research groups coincide with their data gathering trials. The `CHANGELOG.md` file reflects the name and data of the data collection trial, and the version is **tagged** accordingly.
+- We use feature branches with the prefix `dev-[cc]/[feature-name]`, where `[cc]` are the initials for the feature lead/owner. For example,  my prefix is `dev-sri` or `dev-ds` depending on the project. The `[feature-name]` is a short lower snake-case name to provide some context. There should be at least one `-` in the name.
 
-There's sometimes a `dev-next` branch, as the `dev` branch tends to become the working branch for sharing work-in-progress with the research team. 
-- `main` (or `master`) - the public branch that is "pull and run", may not be the latest version but puts its best face forward
-- `dev` - the main integration branch for working with researchers as features are developed. Branched from `main`. Researchers will tend to use this branch in actual field testing, so...
-- `dev-next` - a second integration branch for upcoming features because `dev` gets used in the field instead of `main`
-- `dev-ds/feature-name` - feature branches use the pattern `dev`+dash+`initials/feature` as the naming convention
+Because we don't use CI/CD and wear multiple hats, this is usually sufficient. Our projects are "research prototype quality" and do not have a user base that requires uptime guarantees or service level agreements. That said, we do have some specific needs:
 
+- Tags are used to mark **releases** that are used by research groups for a particular field trial, typically in a classroom over several days. These tagged commits are expected to be "ready for field use".
 
+We sometimes need to run multiple `dev` branches. For example:
+- `dev-next` is used for developing volatile features that could disrupt `dev`, so it's a fork of `dev` and maintains sync with it. Features that are developed in `dev-next` are branched from it, and PRs are committed back to it in the same manner as `dev`
+- Likewise, when working with other development groups that have *write* access to our repo, they get their own `dev-[groupname]` branch that works similarly to `dev-next`, where `[groupname]` is a short orgname between 4-7 letters. Individual contributors to `dev-[groupname]` use the prefix convention of `dev-[cc]/[feature-name]` as described above.
 
 # PROCESSES
 
