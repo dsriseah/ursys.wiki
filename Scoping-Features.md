@@ -3,7 +3,7 @@ These are Sri's recommended considerations for scoping any feature- or project-l
 > [!TIP]
 > Use **your domain language**, not our technical lingo. It's our job to translate your workplace context into technical systems.
 
-## Provide the Full Context
+## 1. Provide Full Context
  
 * **Describe** - in your own words, get the idea off your chest in any way that works for you.
 
@@ -16,7 +16,7 @@ After describing what you want to see, it's helpful to provide the following sup
 
 When conducting the audit, I don't use the prompts as is but use them to make sure I get all the needed reasoning. 
 
-## List Strategic Concerns
+## 2. List Strategic Concerns
 
 After that, I ask about the more quantitative requirements:
 
@@ -25,7 +25,7 @@ After that, I ask about the more quantitative requirements:
 * **Risks** - what things could go wrong, or are worried about?
 * **Success metrics** - what is considered a passing grade?
 
-## Itemize Tactical Constraints
+## 3. Itemize Tactical Constraints
 
 Lastly, figuring out what we have to work with. These are estimates to get the client thinking about the production calendar and their own readiness to start.
 
