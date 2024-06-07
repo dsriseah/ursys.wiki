@@ -33,7 +33,7 @@ Welcome to the URSYS Wiki! This is a work in progress, driven by questions from 
 </details>
 
 <details>
-<summary>Developer Guides</summary>
+<summary>Developer Implementation Guides</summary>
 
 * [[Using DataCore]]
 * [[Using AppCore]]
