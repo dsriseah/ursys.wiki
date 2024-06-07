@@ -18,15 +18,15 @@ If you want to be an excellent bug reporter, **stick to the first three items**.
 
 If you want to be a super-awesome bug reporter, **create the issue yourself in the repo**. This is where they should go; the person who takes on the issue may rename or reformat it, but you have saved them the trouble of transcribing your verbal report or copy/pasting bits of text from another source. 
 
-## Stuff that Can Be Added as Commentary to Original Issue
+## Adding Comments to Original Issue
 
 The bug report itself should be the main text of the Github Issue you have filed, following the guidelines above. 
 
-For everything else, you can add it as a comment to the issue. I know it's exciting to be part of the forensic process and solve mysteries, so add these as a comment:
+I know it's exciting to be part of the forensic process and solve mysteries, so you can this kind of information as comments:
 
-1. **Adding unnecessary detail unrelated to the bug** - If you provide information that's NOT STRICTLY RELEVANT to reproducing the bug, _KEEP IT SEPARATE_ from the bug report itself. That way, we don't end up trying to relate that information to the debugging context as we try to understand the report when it has nothing to do with it.
+1. **Details unrelated to the actual bug** - If you provide information that's NOT STRICTLY RELEVANT to reproducing the bug, do keep it **separated** from the bug report itself. That way, we don't end up trying to relate that information to the debugging context as we try to understand the report when it has nothing to do with it. 
 
-2. **Speculating about causes of the bug** - Even if you are an experienced programmer, keep this speculation to yourself. Don't put it in the bug report. You are likely to be wrong and send people on a wild goose chase that wastes time. It's fine to put it in the comments, but again this takes time to address by developers. 
+2. **Speculating about causes of the bug** - Even if you are an experienced programmer, keep your speculation out of the actual bug report and add it as a comment. While inspired guesses are fun, **the truth emerges** from being about to reproduce the bug using your bug report. Unchecked armchair speculation can lead developers astray. This is particularly the case when the speculation is done by people who did not write the code in question, or are not deeply familiar with the details of its operation. It's fine to post your speculations as a comment though.
 
 ## Stuff That You Should Never Do
 
