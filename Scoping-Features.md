@@ -1,4 +1,6 @@
-These are Sri's recommended considerations for scoping any feature- or project-level task. When conducted live, it takes about 30 minutes from first question to summary.
+These are Sri's recommended considerations for scoping any feature- or project-level task. 
+
+When conducted live, it takes about **30 minutes** from first question to summary. It takes another 30 minutes to summarize it into a **brief**.
 
 > [!TIP]
 > Use **your domain language**, not our technical lingo. It's our job to translate your workplace context into technical systems.
