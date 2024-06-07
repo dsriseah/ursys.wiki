@@ -95,7 +95,7 @@ Then, move on to authoring your pull request.
 
 ## Pull Request Authoring
 
-A pull request is fairly comprehensive, being the documentation for all the decisions made, features added, and other context helpful for developers unfamiliar with the work to understand what it does and what it impacts in the project. See the [[Guide: Authoring Pull Requests]] WIKI page.
+A pull request is fairly comprehensive, being the documentation for all the decisions made, features added, and other context helpful for developers unfamiliar with the work to understand what it does and what it impacts in the project. For an idea of what Sri does for pull requests, see the [closed pull requests](https://github.com/dsriseah/ursys/pulls?q=is:pr+is:closed) page here in the repo.
 
 First, create the pull request in github from your feature branch. Make sure you're picking the right origin (the fork, not the fork's origin, as github will default to it). 
 
