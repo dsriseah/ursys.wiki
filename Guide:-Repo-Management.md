@@ -48,8 +48,8 @@ graph LR;
     style D1 fill:#ccf,stroke:#333,stroke-width:2px
 ```
 
-- We have a 'main' branch that has "the current working public release". 
-- We have a working integration branch called `dev`. 
+- We have a **main** branch that has "the current working public release". 
+- We have a working integration branch called **dev**. 
 - We use feature branches with the prefix `dev-[cc]/[feature-name]`, where `[cc]` are the initials for the feature lead/owner. For example,  my prefix is `dev-sri` or `dev-ds` depending on the project. The `[feature-name]` is a short lower snake-case name to provide some context. There should be at least one `-` in the name.
 
 Because we don't use CI/CD and wear multiple hats, this is usually sufficient. Our projects are "research prototype quality" and do not have a user base that requires uptime guarantees or service level agreements. That said, we do have some specific needs:
@@ -62,9 +62,9 @@ We sometimes need to run multiple `dev` branches. For example:
 
 # PROCESSES
 
-## Creating A Fork of the Original Repo
+## Updating an Old Codebase
 
-I want to make a fork of TheRaptLab/meme. By making a fork, we retain the link to the old repo but also have a fresh new wiki, issues, pull requests history rather than having it all cluttered with the old codebase.
+We **fork** the original repo and add a version to the name. For example, `TheRaptLab/meme` would be forked as `TheRaptLab/meme-2023` to create work for the 2023 grant. By making a fork, we retain the link to the old repo but also have a fresh new wiki, issues, pull requests history rather than having it all cluttered with the old codebase.
 
 STEPS
 - choose fork
@@ -74,24 +74,7 @@ STEPS
 PULL REQUESTS
 - As I recall, when you pull a forked version of meme, you have the option of issuing a pull request against the fork OR the upstream original repo. 
 
-NAMING
-- [ ] the old repo uses `master` instead of `main`, which we can fix
-
-## Branch Naming/Tagging Conventions
-
-In our projects, we have implemented our own version of Git Flow, sort of. 
-
-- We have a 'main' branch that has "the current working public release". As this is the default branch that is set when the repo is cloned, it makes sense that this should be ready-to-run per our [[Development Priorities]]. However, to date this is more the ideal than the practice.
-- We have a working branch called `dev`. Our feature branches use directories named after the developer containing the feature reference. For example, for me the directory is `dev-sri`, and if I were making some updates to an SVG library I might call it `dev-sri/svg-updates`.
-- The deliveries to research groups coincide with their data gathering trials. The `CHANGELOG.md` file reflects the name and data of the data collection trial, and the version is **tagged** accordingly.
-
-There's sometimes a `dev-next` branch, as the `dev` branch tends to become the working branch for sharing work-in-progress with the research team. 
-- `main` (or `master`) - the public branch that is "pull and run", may not be the latest version but puts its best face forward
-- `dev` - the main integration branch for working with researchers as features are developed. Branched from `main`. Researchers will tend to use this branch in actual field testing, so...
-- `dev-next` - a second integration branch for upcoming features because `dev` gets used in the field instead of `main`
-- `dev-ds/feature-name` - feature branches use the pattern `dev`+dash+`initials/feature` as the naming convention
-
-## Readme Conventions
+## README Conventions
 
 The top-level of the repo contains a README that points to the WIKI (if it exists) with a quick installation method to get going, along with any copyright or credit information related to the research group that is conducting the grant. 
 
@@ -101,7 +84,7 @@ The top-level of the repo contains a README that points to the WIKI (if it exist
 - [ ] As work is committed to the feature, each commit message has the name of the feature, either `dev-sri/add-controllers` or just `add-controllers` (we rely on the commit author to identify the developer)
 - [ ] When work on the feature seems ready for integration into the main `dev` branch, the latest `dev` should be **git merged** into your working branch (e.g. `dev-sri/add-controllers`) and test instructions should be written up for adding to the pull request
 
-Then, move on to authoring your pull request
+Then, move on to authoring your pull request.
 
 ## Pull Request Authoring
 
@@ -126,7 +109,11 @@ After that, I put a divider line and add sections like:
 - TECHNICAL BACKGROUND INFO - an overview of the technical operation of the system, and how this codebase modifies or enhances it, with examples ideally.
 - API REFERENCE - a terse functional API that lists all the commands, methods, etc as needed
 
-## Submitting the Pull Request
+## Pull Request (PR) Submission
+
+We use PRs when merging branches into an integration or main branch. In our simplified git flow, these are the `main` and `dev` branches. The order of PR merging starts with a feature-branch being PR'd into the `dev` integration branch. When `dev` has reached the "all features merged" state, it's then PR'd into `main` and tagged by the release manager (typically an empowered user) who is responsible for updating the installation and config docs, writing tag notes, and ensuring that repo is tested and running from a clean install.
+
+TIPS
 
 - [ ] Use the `DRAFT:` or `WIP:` prefix in the PR's title. This is to prevent the PR from being accidentally merged for the title.
 - [ ] Double-check that you are merging against the correct repo and branch. Typically, you will be submitting it to a `dev` branch. If the repo you are working from is a fork, make sure that the repo target is your fork, not the upstream parent!!!
@@ -138,6 +125,16 @@ After that, I put a divider line and add sections like:
 - [ ] The reviewer/tester posts their bug reports in the comments of the PR following [[Guide: Reporting Bugs]].
 - [ ] Make fixes until everything seems to pass, and the testing developer can then approve the PR for merging into the `dev` branch
 - [ ] If everything looks good, the reviewer/tester will apply the merge
+
+## Managing Feature Branches
+
+**Feature branches have a single owner**, designated by the branch name prefix `dev-[cc]/`, where `[cc]` is the 2- or 3-letter initials of a developers. The full feature branch is called `dev-[cc]/[feature-name]` as described above.
+
+Feature branches are **created from the latest authoritative `dev` branch**, which is assumed to have the latest stable code in it. Authors work on their feature, committing their progress with commit messages that use the `[feature-name]:` prefix for each. This helps keep track of what commits are associated with which feature branch in our commit history, as the original branch is deleted once it's merged into its parent `dev` branch.
+
+When requesting **help** with one's own feature branch, the helper can branch from the original and duplicate the name, adding their initials after it. For example, Sri might help Ben with his `dev-bl/ui-factor` work by branching `dev-bl/ui-factor-sri-review`, letting Ben know that their code suggestions are in that branch. Since this is work derived from `dev-bl`, the prefix is retained even though Sri is creating the branch. The logic behind this is to ensure that the **branches sort together**; by retaining the same prefix, it's easier to see that Sri's helper branch is related to the one above it. Sri would prefix her commit messages with `[feature-name]` as with any other feature branch. In this case, it would be something like "ui-refactor-sri-review: alternate way to write functional component for clarity". 
+
+Feature branches, being owned by a single person, can pushed/pulled freely _by the owner_. For contributed help, it is up to the owner to do the merging into their branch. For example, Ben would test-merge Sri's `dev-bl/ui-factor-sri-review` branch and decide whether to keep it or not. 
 
 
 
