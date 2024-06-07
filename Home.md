@@ -46,7 +46,7 @@ Welcome to the URSYS Wiki! This is a work in progress, driven by questions from 
 </details>
 
 <details>
-<summary>Practices</summary>
+<summary>Other Standards and Practice</summary>
 
 * [[Guide: Codestyle]]
 * [[Guide: Reporting Bugs]]
