@@ -148,7 +148,7 @@ TIPS
 
 - [ ] Use the `DRAFT:` or `WIP:` prefix in the PR's title. This is to prevent the PR from being accidentally merged for the title.
 - [ ] Double-check that you are merging against the correct repo and branch. Typically, you will be submitting it to a `dev` branch. If the repo you are working from is a fork, make sure that the repo target is your fork, not the upstream parent!!!
-- [ ] Ask another developer to test the PR and see if it works. Provide testing instructions. You can review the WIKI [[Guide: Authoring Pull Requests]] for examples.
+- [ ] Ask another developer to test the PR and see if it works. Provide testing instructions as described above.
 - [ ] If there is a specific developer you want to notify that the PR is ready for review, **assign** that developer in the pull request so it appears in their queue.
 
 ## Testing the Pull Request
