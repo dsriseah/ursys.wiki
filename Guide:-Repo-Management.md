@@ -97,20 +97,44 @@ Then, move on to authoring your pull request.
 
 A pull request is fairly comprehensive, being the documentation for all the decisions made, features added, and other context helpful for developers unfamiliar with the work to understand what it does and what it impacts in the project. For an idea of what Sri does for pull requests, see the [closed pull requests](https://github.com/dsriseah/ursys/pulls?q=is:pr+is:closed) page here in the repo.
 
+### Create the Pull Request
+
 First, create the pull request in github from your feature branch. Make sure you're picking the right origin (the fork, not the fork's origin, as github will default to it). 
 
 - A **pull request** is issued (e.g. on `dev` from `dev-sri/add-controllers`) on `dev`, with the title prefix `DRAFT:` or `WIP:` to prevent the PR from being inadvertently pulled. Provide a title that is succinct and unambiguous regarding the scope of the PR. 
 
-The first part of the PR text I use looks like this:
+### Add Pull Request Description
 
-- First sentence: what the PR accomplishes, referring any specific issues in the repo by link or past branches
-- Terse list of new things that you can see in the UI or program features
-- Terse list of breaking changes, referring to future section
-- Terse list of underlying technological things that are invisible, referring to future section
+There are several parts that I like to use, using the H2 `##` header to delineate each part after the first.
+
+#### Part 1: Concise Summary
+
+The idea is to orient people quickly to the context and purpose of the PR. This saves time and headache. 
+
+The first two items are written from the point of **what the user sees**:
+
+- First sentence: what the PR **accomplishes**, referring any specific issues in the repo by link or past branches
+- Terse list of **new things** that you can see in the UI or program features
+
+The second two items are for **what developers need to know**;
+
+- Terse list of **breaking changes**, referring to future section
+- Terse list of** underlying technological changes** that are invisible to users, referring to future section
 
 The second part is TESTING, and I provide step-by-step instructions for how to test each feature mentioned in part one.
 
-After that, I put a divider line and add sections like:
+> [!TIP]
+> For easier scanning, use a a divider `---` between each part.
+
+#### Part 2: Provide Testing Steps
+
+This section provides step-by-step instructions from `git pull` to running the app so the PR reviewers can _SEE_ the feature and confirm it works. 
+
+See [closed pull requests](https://github.com/dsriseah/ursys/pulls?q=is:pr+is:closed) for examples. 
+
+#### Part 3 and Onward: Technical Note(s)
+
+Here we can get into the weeds, providing the stuff that developers need to know about. Each of the following can be its own section. Here are three examples:
 
 - BREAKING CHANGES - including mitigations 
 - TECHNICAL BACKGROUND INFO - an overview of the technical operation of the system, and how this codebase modifies or enhances it, with examples ideally.
