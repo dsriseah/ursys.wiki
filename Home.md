@@ -3,31 +3,43 @@ Welcome to the URSYS Wiki! This is a work in progress, driven by questions from 
 > [!NOTE]
 > This repo is administrated by @dsriseah themself. The contents (code, documentation, issues) of this repo do not represent the views or policies of organizations that make use of this codebase. That said, I often use "we", which refers to these organizations.
 
-Configuration and Management
+<details>
+<summary>Configuration and Management</summary>
 
 * [[Installation]]
 
-Code Design
+</details>
+
+<details>
+<summary>Code Design</summary>
 
 * [[Overview of URSYS Goals]]
 * [[Overview of URSYS Architecture]]
 * [[Overview of URSYS WebApps]]
 
-Technical Overviews
+</details>
+
+<details>
+<summary>Technical Overviews</summary>
 
 * [[URSYS Core Build Framework]] 
 * [[URSYS Addons Framework]]
 * [[URSYS Network Concepts]]
 * [[URSYS Glossary]]
 
-Developer Experience
+</details>
+
+<details>
+<summary>Developer Experience
 
 * [[Development Priorities]]
-* [[Guide: Codestyle]]
 * [[Development Environment]] - WIP
 * [[Development Roadmap]] - WIP
 
-Developer Guides
+</details>
+
+<details>
+<summary>Developer Guides</summary>
 
 * [[Using URSYS Messages]]
 * [[Using DataCore]]
@@ -35,4 +47,13 @@ Developer Guides
 * [[Using React with URSYS]]
 * [[Using AppStateMgr]]
 * [[Using PhaseMachine]]
+
+</details>
+
+<details>
+<summary>Practices</summary>
+
+* [[Guide: Codestyle]]
+
+</details>
 
