@@ -136,8 +136,25 @@ When requesting **help** with one's own feature branch, the helper can branch fr
 
 Feature branches, being owned by a single person, can pushed/pulled freely _by the owner_. For contributed help, it is up to the owner to do the merging into their branch. For example, Ben would test-merge Sri's `dev-bl/ui-factor-sri-review` branch and decide whether to keep it or not. 
 
+# MANAGING NON-CODE DEPENDENCIES
 
+Many of our projects involve media assets or other repos that we don't want to include due to size or for ease of compartmentalization/ownership responsibility. This is a developing standard, but here is what we've done so far:
 
+## Binary Assets
+
+This includes images, videos, PDFs, other files. These asset types are often large and do not play nicely with Git's `diff` operations, and make the repo EXTREMELY LARGE. Here are the options we've explored: 
+
+- ✅ **Dedicated Media Folder That Is GitIgnored** - We like to use "easy to copy and paste" conventions to make content management more intuitive for our academic end users. These media folders can be archived using ZIP or similar compression and versioned on a cloud storage solution for distribution.
+
+- ✅ **Git Subrepo Cloned Inside Main Repo** - While we as developers don't like using Git to store binary files, we are fine if researchers prefer to manage their assets that way to coordinate contributions from all over. Instead of the Media Folder being a zip file, add instructions to `git clone` the asset repo as a certain name inside our repo.
+
+- 🚫 **Git Submodules** - Unlike the Subrepo approach, Submodules use the `git submodule` command to add it explicitly. This allows repo operations to be done as part of managing the main repo. However, we find it cumbersome to use. In practice, managing binary assets has a very different workflow, so this is not a suitable approach. 
+
+- 🚫 **Git Large File Storage** - GitLFS is useful on paper, but because this is often a paid options we avoid it, as we avoid including required **paid options** or **external servers** in our projects as outlined in [[Development Priorities]].
+
+## Multiple Packages
+
+Sometimes we 
 
 
 
