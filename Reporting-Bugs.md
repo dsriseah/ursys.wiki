@@ -1,4 +1,4 @@
-## Good Bug Report
+## Good Bug Reports Start As Issues
 
 Bug reports should be entered as a Github Issue with the title "BUG: [description]" and include just three elements:
 
