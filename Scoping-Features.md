@@ -16,12 +16,16 @@ After describing what you want to see, it's helpful to provide the following sup
 
 When conducting the audit, I don't use the prompts as is but use them to make sure I get all the needed reasoning. 
 
+## List Strategic Concerns
+
 After that, I ask about the more quantitative requirements:
 
 * **Dependencies** - who else is dependent on this work, and who are we dependent on?
 * **Stakeholders** - who else has a vested interested or review authority?
 * **Risks** - what things could go wrong, or are worried about?
 * **Success metrics** - what is considered a passing grade?
+
+## Itemize Tactical Constraints
 
 Lastly, figuring out what we have to work with. These are estimates to get the client thinking about the production calendar and their own readiness to start.
 
