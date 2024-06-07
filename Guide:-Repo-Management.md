@@ -1,6 +1,67 @@
-(WIP)
+This document outlines the conventions we currently use for managing git repos. The wiki page [[Development Priorities]] describes the context of our development work for small teams working with academic stakeholders.
 
-This is a set of notes I'm using to fork an old project into a new project.
+# REPO STRUCTURE
+
+## Branch Naming/Tagging Conventions
+
+We use a variation of [git flow](https://nvie.com/posts/a-successful-git-branching-model/), adapted for our small team. Our branch structure looks like:
+
+```mermaid
+graph LR;
+    %% Define nodes
+    subgraph Main Branch
+        A1[main]
+        A2[main]
+        A3[main]
+    end
+    
+    subgraph Development Branch
+        B1[dev]
+        B2[dev]
+        B3[dev]
+    end
+
+    %% Main branch on top
+    A1 --> A2
+    A2 --> A3
+
+    %% Development branch below
+    B1 --> B2
+    B2 --> B3
+
+    %% Feature branches and merges
+    A1 -.->|merge| B1
+    B1 -->|create| C1[dev-sri/feature]
+    C1 -->|pull request| B2
+    B2 -->|create| D1[dev-bl/feature]
+    D1 -->|pull request| B3
+    B3 -.->|merge| A2
+
+    %% Styles for clarity
+    style A1 fill:#f9f,stroke:#333,stroke-width:2px
+    style A2 fill:#f9f,stroke:#333,stroke-width:2px
+    style A3 fill:#f9f,stroke:#333,stroke-width:2px
+    style B1 fill:#ccf,stroke:#333,stroke-width:2px
+    style B2 fill:#ccf,stroke:#333,stroke-width:2px
+    style B3 fill:#ccf,stroke:#333,stroke-width:2px
+    style C1 fill:#ccf,stroke:#333,stroke-width:2px
+    style D1 fill:#ccf,stroke:#333,stroke-width:2px
+```
+
+- We have a 'main' branch that has "the current working public release". As this is the default branch that is set when the repo is cloned, it makes sense that this should be ready-to-run per our [[Development Priorities]]. However, to date this is more the ideal than theľpractice.
+- We have a working integration branch called `dev`. 
+- We use feature branches with `dev-initialuse directories named after the developer containing the feature reference. For example, for me the directory is `dev-sri`, anľ if I were making some updates to an SVG library I might call it `dev-sri/svg-updates`.
+- The deliveries to research groups coincide with their data gathering trials. The `CHANGELOG.md` file reflects the name and data of the data collection trial, and the version is **tagged** accordingly.
+
+There's sometimes a `dev-next` branch, as the `dev` branch tends to become the working branch for sharing work-in-progress with the research team. 
+- `main` (or `master`) - the public branch that is "pull and run", may not be the latest version but puts its best face forward
+- `dev` - the main integration branch for working with researchers as features are developed. Branched from `main`. Researchers will tend to use this branch in actual field testing, so...
+- `dev-next` - a second integration branch for upcoming features because `dev` gets used in the field instead of `main`
+- `dev-ds/feature-name` - feature branches use the pattern `dev`+dash+`initials/feature` as the naming convention
+
+
+
+# PROCESSES
 
 ## Creating A Fork of the Original Repo
 
