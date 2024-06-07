@@ -23,7 +23,7 @@ Technical Overviews
 Developer Experience
 
 * [[Development Priorities]]
-* [[Codestyle Reference]]
+* [[Guide: Codestyle]]
 * [[Development Environment]] - WIP
 * [[Development Roadmap]] - WIP
 

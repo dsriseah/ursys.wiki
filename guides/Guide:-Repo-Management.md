@@ -82,8 +82,8 @@ The top-level of the repo contains a README that points to the WIKI (if it exist
 
 We use Github Issues to track anything code-related that may require some kind of action. 
 
-- For bugs: create a new issue following the [[Reporting Bugs]] guidelines.
-- For feature requests: create a new issue describing the feature you'd like to see, and indicate how important it is. For a template, you can review the [[Scoping Features]] wiki page.
+- For bugs: create a new issue following the [[Guide: Reporting Bugs]] guidelines.
+- For feature requests: create a new issue describing the feature you'd like to see, and indicate how important it is. For a template, you can review the [[Guide: Scoping Features]] wiki page.
 
 ## Repo Updates and Pull Requests
 
@@ -153,7 +153,7 @@ TIPS
 
 ## Testing the Pull Request
 
-- [ ] The reviewer/tester posts their bug reports in the comments of the PR following [[Reporting Bugs]].
+- [ ] The reviewer/tester posts their bug reports in the comments of the PR following [[Guide: Reporting Bugs]].
 - [ ] Make fixes until everything seems to pass, and the testing developer can then approve the PR for merging into the `dev` branch
 - [ ] If everything looks good, the reviewer/tester will apply the merge
 
