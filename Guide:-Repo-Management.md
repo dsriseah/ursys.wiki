@@ -97,17 +97,17 @@ Then, move on to authoring your pull request.
 
 A pull request is fairly comprehensive, being the documentation for all the decisions made, features added, and other context helpful for developers unfamiliar with the work to understand what it does and what it impacts in the project. For an idea of what Sri does for pull requests, see the [closed pull requests](https://github.com/dsriseah/ursys/pulls?q=is:pr+is:closed) page here in the repo.
 
-### Create the Pull Request
+### 1. Create the Pull Request
 
 First, create the pull request in github from your feature branch. Make sure you're picking the right origin (the fork, not the fork's origin, as github will default to it). 
 
 - A **pull request** is issued (e.g. on `dev` from `dev-sri/add-controllers`) on `dev`, with the title prefix `DRAFT:` or `WIP:` to prevent the PR from being inadvertently pulled. Provide a title that is succinct and unambiguous regarding the scope of the PR. 
 
-### Add Pull Request Description
+### 2. Add Pull Request Description
 
 There are several parts that I like to use, using the H2 `##` header to delineate each part after the first.
 
-#### Part 1: Concise Summary
+#### Part A: Concise Summary
 
 The idea is to orient people quickly to the context and purpose of the PR. This saves time and headache. 
 
@@ -126,13 +126,13 @@ The second part is TESTING, and I provide step-by-step instructions for how to t
 > [!TIP]
 > For easier scanning, use a a divider `---` between each part.
 
-#### Part 2: Provide Testing Steps
+#### Part B: Provide Testing Steps
 
 This section provides step-by-step instructions from `git pull` to running the app so the PR reviewers can _SEE_ the feature and confirm it works. 
 
 See [closed pull requests](https://github.com/dsriseah/ursys/pulls?q=is:pr+is:closed) for examples. 
 
-#### Part 3 and Onward: Technical Note(s)
+#### Part C and Onward: Technical Note(s)
 
 Here we can get into the weeds, providing the stuff that developers need to know about. Each of the following can be its own section. Here are three examples:
 
