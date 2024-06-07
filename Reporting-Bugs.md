@@ -30,7 +30,7 @@ I know it's exciting to be part of the forensic process and solve mysteries, so 
 
 ## Stuff That You Should Never Do
 
-Do your best not to commit these bug reporting sins! Sri will think highly of you if you don't! ;-)
+Every time you post a good bug report, Sri is happy. Don't commit these bug reporting sins:
 
 1. **Describing the bug without providing any other information** - Telling us "there is a bug in the program" without any information doesn't help. You are the only one who can tell us **where it is**. 
 
