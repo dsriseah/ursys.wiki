@@ -78,6 +78,13 @@ PULL REQUESTS
 
 The top-level of the repo contains a README that points to the WIKI (if it exists) with a quick installation method to get going, along with any copyright or credit information related to the research group that is conducting the grant. 
 
+## Managing Issues
+
+We use Github Issues to track anything code-related that may require some kind of action. 
+
+- For bugs: create a new issue following the [[Reporting Bugs]] guidelines.
+- For feature requests: create a new issue describing the feature you'd like to see, and indicate how important it is. For a template, you can review the [[Scoping Features]] wiki page.
+
 ## Repo Updates and Pull Requests
 
 - [ ] Before working on a task, the developer creates a new feature branch under their name e.g. `dev-sri/add-controllers`. This branch will eventually become part of the pull request.
