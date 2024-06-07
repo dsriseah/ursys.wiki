@@ -129,7 +129,7 @@ TIPS
 
 ## Testing the Pull Request
 
-- [ ] The reviewer/tester posts their bug reports in the comments of the PR following [[Guide: Reporting Bugs]].
+- [ ] The reviewer/tester posts their bug reports in the comments of the PR following [[Reporting Bugs]].
 - [ ] Make fixes until everything seems to pass, and the testing developer can then approve the PR for merging into the `dev` branch
 - [ ] If everything looks good, the reviewer/tester will apply the merge
 
