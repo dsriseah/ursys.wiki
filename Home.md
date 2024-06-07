@@ -3,7 +3,7 @@ Welcome to the URSYS Wiki! This is a work in progress, driven by questions from 
 > [!NOTE]
 > This repo is administrated by @dsriseah themself. The contents (code, documentation, issues) of this repo do not represent the views or policies of organizations that make use of this codebase. That said, I often use "we", which refers to these organizations.
 
-## CURRENT SECTIONS
+## Available Topics
 
 <details>
 <summary>Configuration and Management</summary>
