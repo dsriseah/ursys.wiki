@@ -30,10 +30,10 @@ graph LR;
     B2 --> B3
 
     %% Feature branches and merges
-    A1 -.->|merge| B1
-    B1 -->|create| C1[dev-sri/feature]
+    A1 -.->|branch| B1
+    B1 -->|branch| C1[dev-sri/feature]
     C1 -->|pull request| B2
-    B2 -->|create| D1[dev-bl/feature]
+    B2 -->|branch| D1[dev-bl/feature]
     D1 -->|pull request| B3
     B3 -.->|merge| A2
 
