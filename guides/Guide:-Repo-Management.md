@@ -122,7 +122,7 @@ First, create the pull request in github from your feature branch. Make sure you
 
 There are several parts that I like to use, using the H2 `##` header to delineate each part after the first.
 
-#### Part A: Concise Summary
+#### Description Part A: Concise Summary
 
 The idea is to orient people quickly to the context and purpose of the PR. This saves time and headache. 
 
@@ -136,18 +136,16 @@ The second two items are for **what developers need to know**;
 - Terse list of **breaking changes**, referring to future section
 - Terse list of** underlying technological changes** that are invisible to users, referring to future section
 
-The second part is TESTING, and I provide step-by-step instructions for how to test each feature mentioned in part one.
-
 > [!TIP]
 > For easier scanning, use a a divider `---` between each part.
 
-#### Part B: Provide Testing Steps
+#### Description Part B: Provide Testing Steps
 
 This section provides step-by-step instructions from `git pull` to running the app so the PR reviewers can _SEE_ the feature and confirm it works. 
 
 See [closed pull requests](https://github.com/dsriseah/ursys/pulls?q=is:pr+is:closed) for examples. 
 
-#### Part C and Onward: Technical Note(s)
+#### Description Part C and Onward: Technical Note(s)
 
 Here we can get into the weeds, providing the stuff that developers need to know about. Each of the following can be its own section. Here are three examples:
 
