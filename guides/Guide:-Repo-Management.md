@@ -192,7 +192,7 @@ This includes images, videos, PDFs, other files. These asset types are often lar
 
 - ✅ **Git Subrepo Cloned Inside Main Repo** - While we as developers don't like using Git to store binary files, we are fine if researchers prefer to manage their assets that way to coordinate contributions from all over. Instead of the Media Folder being a zip file, add instructions to `git clone` the asset repo as a certain name inside our repo.
 
-- 💚 **Asset Server w/Manifest** - A future possibility is URSYS utility servers that can apply versioning to "sets" of files. The manifest listing these files can contain URIs pointing to to multiple sources as "stacks" of filesets that are combined into a single image. Not unlike the way Docker Compose works.
+- 💙 **Asset Server w/Manifest** - A future possibility is URSYS utility servers that can apply versioning to "sets" of files. The manifest listing these files can contain URIs pointing to to multiple sources as "stacks" of filesets that are combined into a single image. Not unlike the way Docker Compose works.
 
 - 🚫 **Git Submodules** - Unlike the Subrepo approach, Submodules use the `git submodule` command to add it explicitly. This allows repo operations to be done as part of managing the main repo. However, we find it cumbersome to use. In practice, managing binary assets has a very different workflow, so this is not a suitable approach. 
 
