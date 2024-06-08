@@ -31,11 +31,24 @@ graph LR;
 
     %% Feature branches and merges
     A1 -.->|branch| B1
-    B1 -->|branch| C1[dev-sri/feature]
-    C1 -->|pull request| B2
-    B2 -->|branch| D1[dev-bl/feature]
-    D1 -->|pull request| B3
-    B3 -.->|merge| A2
+    
+    subgraph dev-sri/feature
+        C1[commit1]
+        C2[commit2]
+    end
+    
+    subgraph dev-bl/feature
+        D1[commit1]
+        D2[commit2]
+    end
+
+    B1 -->|branch| C1
+    C1 --> C2
+    C2 -->|pull request| B2
+    B2 -->|branch| D1
+    D1 --> D2
+    D2 -->|pull request| B3
+    B3 -.->|admin merge| A2
 
     %% Styles for clarity
     style A1 fill:#f9f,stroke:#333,stroke-width:2px
@@ -44,8 +57,10 @@ graph LR;
     style B1 fill:#ccf,stroke:#333,stroke-width:2px
     style B2 fill:#ccf,stroke:#333,stroke-width:2px
     style B3 fill:#ccf,stroke:#333,stroke-width:2px
-    style C1 fill:#ccf,stroke:#333,stroke-width:2px
-    style D1 fill:#ccf,stroke:#333,stroke-width:2px
+    style C1 fill:#ffc,stroke:#333,stroke-width:2px
+    style C2 fill:#ffc,stroke:#333,stroke-width:2px
+    style D1 fill:#ffc,stroke:#333,stroke-width:2px
+    style D2 fill:#ffc,stroke:#333,stroke-width:2px
 ```
 
 - We have a **main** branch that has "the current working public release". 
