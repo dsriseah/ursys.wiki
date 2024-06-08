@@ -57,10 +57,10 @@ graph LR;
     style B1 fill:#ccf,stroke:#333,stroke-width:2px
     style B2 fill:#ccf,stroke:#333,stroke-width:2px
     style B3 fill:#ccf,stroke:#333,stroke-width:2px
-    style C1 fill:#ffc,stroke:#333,stroke-width:2px
-    style C2 fill:#ffc,stroke:#333,stroke-width:2px
-    style D1 fill:#ffc,stroke:#333,stroke-width:2px
-    style D2 fill:#ffc,stroke:#333,stroke-width:2px
+    style C1 fill:#eec,stroke-width:0px
+    style C2 fill:#eec,stroke-width:0px
+    style D1 fill:#eec,stroke-width:0px
+    style D2 fill:#eec,stroke-width:0px
 ```
 
 - We have a **main** branch that has "the current working public release". 
