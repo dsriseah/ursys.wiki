@@ -1,8 +1,5 @@
 Welcome to the URSYS Wiki! This is a work in progress, driven by questions from other developers as well as myself as I pull cool bits of code from our other open source NSF grant projects. If you have questions, just ask Sri!
 
-> [!NOTE]
-> This repo is administrated by @dsriseah themself. The contents (code, documentation, issues) of this repo do not represent the views or policies of organizations that make use of this codebase. That said, I often use "we", which refers to these organizations.
-
 ## Available Topics
 
 <details open>
@@ -64,4 +61,10 @@ Welcome to the URSYS Wiki! This is a work in progress, driven by questions from 
 * [[Development Roadmap]] - WIP
 
 </details>
+
+## About the Repo
+
+This repo is administrated by @dsriseah themself. The contents (code, documentation, issues) of this repo do not represent the views or policies of organizations that make use of this codebase. That said, I often use "we", which refers to these organizations.
+
+
 
