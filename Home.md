@@ -5,7 +5,7 @@ Welcome to the URSYS Wiki! This is a work in progress, driven by questions from 
 
 ## Available Topics
 
-<details>
+<details open>
 <summary>Configuration and Management</summary>
 
 * [[Installation]]
