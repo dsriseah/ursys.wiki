@@ -57,7 +57,7 @@ Host github-personal
 ```
 NOTE: I've already [copied my public key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account) into my personal Github account so I can use SSH.
 
-The instructions that Github provides:
+**Solution - Starting Fresh** - The instructions that Github provides:
 ```
 git remote add origin git@github.com:dsriseah/example.git
 ```
@@ -66,7 +66,7 @@ actually refer to the `github.com` Host in the SSH config file, not my personal 
 git remote add origin git@github-personal:dsriseah/example.git
 ```
 
-If you've already got a messed-up config, you can edit `~/.git/config` yourself by changing the `url` for the remote named "origin". For example, if you have something like this in the `config` file:
+**Solution - Correcting Afterwards** - If you've already got a messed-up config, you can edit `~/.git/config` yourself by changing the `url` for the remote named "origin". For example, if you have something like this in the `config` file:
 ```
 [remote "origin"]
   url = github-dsriseah:dsriseah/example.git
