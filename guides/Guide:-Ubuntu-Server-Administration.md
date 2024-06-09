@@ -173,7 +173,7 @@ Where `host` is one of the `Host` fields in your `.ssh/config` file.
 > [!NOTE]  
 > If there is an issue connecting with the server, it may be because an obsolete version of SHA1 is not allowed by MacOS. The workaround is not to use the default `ssh-keygen` command, but to use a different cipher system `-t ed25519` as shown above. See [this superuser comment](https://superuser.com/a/1749365)
 
-
+**TROUBLESHOOTING** - If you're having trouble pushing to Github, check out [[Guide: Github Identities]].
 
 ## 5. Configuring VSCode for Remote Editing
 
