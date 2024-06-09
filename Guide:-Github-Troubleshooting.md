@@ -70,6 +70,7 @@ git remote add origin git@github-personal:dsriseah/example.git
 ```
 git remote add origin git@github.com:dsriseah/example.git
 ```
+If you need to fix the settings for the repo itself, you can find the url in `.git/config` and edit it directly.
 
 ## Problem: Pushes Rejected due to Missing or Private Email Error
 
