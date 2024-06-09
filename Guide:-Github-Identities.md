@@ -38,5 +38,47 @@ Say you've created a new repo on one of your github accounts, and get this helpf
 
 ![image](https://github.com/dsriseah/ursys/assets/11952933/b17bb43f-a33e-432f-b099-b22b1c411d4c)
 
+The instructions to **push existing code to github** at the bottom read:
+```
+git remote add origin git@github.com:dsriseah/example.git
+git branch -M main
+git push -u origin main
+```
+Now, this has a big presumption that **you only have one github identity** in your `~/.ssh/config` that is named `github.com`. If you have multiple accounts, that's highly unlikely. For example, you might have two defined like this:
+```
+# --- Sourcetree Generated ---
+Host github.com
+  HostName github.com
+  User blah
+  ... credentials ...
 
+# --- created manually ---
+Host github-personal
+  HostName github.com
+  User git
+  ... credentials ...
+```
+Say I want to use my personal Github account, and I've already [copied my public key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account) into my personal Github account. 
 
+The instructions that Github provides:
+```
+git remote add origin git@github.com:dsriseah/example.git
+```
+actually refer to the `github.com` Host in the SSH config file, not my personal github account, so it has to be changed to:
+```
+git remote add origin git@github-personal:dsriseah/example.git
+```
+## Correcting Identity
+
+If you're getting stupid errors about repo access, you just have to change the remote config in the `.git/config` inside your repo folder. For example, if you have something like this...
+```
+[remote "origin"]
+  url = github-dsriseah:dsriseah/example.git
+  fetch = +refs/heads/*:refs/remotes/origin/*
+[user]
+  name = DSri Seah
+  email = someone@somewhere.com
+```
+...you would change the `url` field so the first part is the SSH Host identity (`github-dsriseah`, not `github.com` which is not a domain by another SSH Host identity that just looks like one)
+
+After that, things should start working. I don't think that the `[user]` fields are used at all for authentication, though Github might check the email to see if it matches what's in your profile. 
