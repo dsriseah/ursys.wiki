@@ -1,16 +1,22 @@
 This is an annoyance that will strike everyone who is relatively new to using `git` to pull and push to a repository when there are **multiple Github identities** involved. This is poorly documented, so here's my cheat sheet.
 
-A Github Identity can be your username/password or an SSH key pair. 
-1. username/password is used for **https** remote repo urls (e.g. `https://github.com/dsriseah/ursys.git`)
-2. SSH keys pairs are used for **github** remote repo urls (e.g. `git@github.com:dsriseah/ursys.git`)
+## The Scenario: Pushing Existing Code to New Repo
 
-## HTTPS PROTOCOL
+After creating the repo on Github, you can then push your existing code. 
+![image](https://github.com/dsriseah/ursys/assets/11952933/b17bb43f-a33e-432f-b099-b22b1c411d4c)
 
-In the first case, you can use [credential helpers](https://git-scm.com/doc/credential-helpers) to store your username/password pairs so you don't have to keep re-entering them every time you `push` or `pull`. You use the username/password that you use to login to Github.
+You've got two options for connecting the Github upstream repo to your local git repo. 
 
-## GITHUB PROTOCOL
+1. **HTTPS** username/password used for **https** remote repo urls (e.g. `https://github.com/dsriseah/ursys.git`)
+2. **SSH** used for **github** remote repo urls (e.g. `git@github.com:dsriseah/ursys.git`)
 
-The url `git@github.com:dsriseah/ursys.git` is not as it seems. If you're getting stupid errors about repo access, you just have to change the remote config in the `.git/config` inside your repo folder to use the correct SSH Host Key. 
+In the example above, I've chose **SSH**, so the instructions read:
+```
+git remote add origin git@github.com:dsriseah/example.git
+git branch -M main
+git push -u origin main
+```
+However, **this is probably wrong** if you are using multiple logins for Github.
 
 ### Explanation
 
@@ -33,14 +39,8 @@ The `host_ident` portion that looks like a URL is the SSH Host Key mentioned in 
 
 **Misdirection 1** - The instructions provided by GitHub to **push existing code** to a new repo assumes you only have one stupidly-named SSH Host labeled "github.com". 
 
-![image](https://github.com/dsriseah/ursys/assets/11952933/b17bb43f-a33e-432f-b099-b22b1c411d4c)
 
-The instructions read:
-```
-git remote add origin git@github.com:dsriseah/example.git
-git branch -M main
-git push -u origin main
-```
+
 Now say you have two SSH Host Keys defined
 ```
 # --- Sourcetree Generated ---
