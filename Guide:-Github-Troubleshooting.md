@@ -2,7 +2,7 @@ This is an annoyance that will strike everyone who is relatively new to using `g
 
 
 
-
+<br><br><br>
 ## Problem: Can't Push Code to New Repo with SSH
 
 After creating the repo on Github, you can then push your existing code. 
@@ -78,6 +78,7 @@ If you need to fix the settings for the repo itself, you can find the url in `.g
 
 
 
+<br><br><br>
 ## Problem: Can't Clone Repo via SSH
 
 This is the mirror to the above problem. The default clone instructions look like:
@@ -88,10 +89,11 @@ Which means it's using the identity `github.com` is defined in my `~/.ssh/config
 ```
 git clone git@github-dsriseah:dsriseah/ppmp-ssg.git
 ```
+Alternatively, if you are in a hurry you can use the **https** link instead, but you'll have to enter your username/password on any write operation to the repo. You can try to use git [credential helpers](https://docs.github.com/en/get-started/getting-started-with-git/caching-your-github-credentials-in-git) to cache that stuff for you.
 
 
 
-
+<br><br><br>
 ## Problem: Pushes Rejected due to Missing or Private Email Error
 
 If you bounce between Visual Studio Code's Git features and another Git client, you may see this error when **attempting to push**:
