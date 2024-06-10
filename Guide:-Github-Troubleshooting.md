@@ -1,5 +1,8 @@
 This is an annoyance that will strike everyone who is relatively new to using `git` to pull and push to a repository when there are **multiple Github identities** involved. This is poorly documented, so here's my cheat sheet.
 
+
+
+
 ## Problem: Can't Push Code to New Repo with SSH
 
 After creating the repo on Github, you can then push your existing code. 
@@ -71,6 +74,23 @@ git remote add origin git@github-personal:dsriseah/example.git
 git remote add origin git@github.com:dsriseah/example.git
 ```
 If you need to fix the settings for the repo itself, you can find the url in `.git/config` and edit it directly.
+
+
+
+
+## Problem: Can't Clone Repo via SSH
+
+This is the mirror to the above problem. The default clone instructions look like:
+```
+git clone git@github.com:dsriseah/example.git
+```
+Which means it's using the identity `github.com` is defined in my `~/.ssh/config` file as the identity for a completely different user. The identity that corresponds to my `github.com/dsriseah` account is defined as `github-dsriaseah`, so the correct url is:
+```
+git clone git@github-dsriseah:dsriseah/ppmp-ssg.git
+```
+
+
+
 
 ## Problem: Pushes Rejected due to Missing or Private Email Error
 
