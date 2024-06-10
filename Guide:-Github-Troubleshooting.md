@@ -89,7 +89,9 @@ Which means it's using the identity `github.com` is defined in my `~/.ssh/config
 ```
 git clone git@github-dsriseah:dsriseah/ppmp-ssg.git
 ```
-Alternatively, if you are in a hurry you can use the **https** link instead, but you'll have to enter your username/password on any write operation to the repo. You can try to use git [credential helpers](https://docs.github.com/en/get-started/getting-started-with-git/caching-your-github-credentials-in-git) to cache that stuff for you.
+HOWEVER:
+
+If you don't have a Github account, you have to use the **https** link instead. This is good for read-only access. You could also use this form if you do have a Github account, but you'll have to enter your username/password on any write operation to the repo. You can try to use git [credential helpers](https://docs.github.com/en/get-started/getting-started-with-git/caching-your-github-credentials-in-git) to cache that stuff for you.
 
 
 
