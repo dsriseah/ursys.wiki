@@ -100,17 +100,39 @@ We use Github Issues to track anything code-related that may require some kind o
 - For bugs: create a new issue following the [[Guide: Reporting Bugs]] guidelines.
 - For feature requests: create a new issue describing the feature you'd like to see, and indicate how important it is. For a template, you can review the [[Guide: Scoping Features]] wiki page.
 
-## Repo Updates and Pull Requests
+## Managing Feature Branches
+
+**Feature branches have a single owner**, designated by the branch name prefix `dev-[cc]/`, where `[cc]` is the 2- or 3-letter initials of a developers. The full feature branch is called `dev-[cc]/[feature-name]` as described above.
+
+>[!TIP]
+> **Feature Branch Names** can make use of these initial prefixes:
+> - `fix-` or `revert-` : fixes something that went wrong
+> - `hotfix-` : time-critical patch for a release branch
+> - `feature-` : implementation of a new feature
+> - `example-` or `ex-` : example of something to share
+> - `build-` or `update-` : related specifically to the build system
+> - `refactor-` or `cleanup-` : related to non-functional code formatting
+
+Feature branches are **created from the latest authoritative `dev` branch**, which is assumed to have the latest stable code in it. Authors work on their feature, committing their progress with commit messages that use the `[feature-name]:` prefix for each. This helps keep track of what commits are associated with which feature branch in our commit history, as the original branch is deleted once it's merged into its parent `dev` branch.
+
+When requesting **help** with one's own feature branch, the helper can branch from the original and duplicate the name, adding their initials after it. For example, Sri might help Ben with his `dev-bl/ui-factor` work by branching `dev-bl/ui-factor-sri-review`, letting Ben know that their code suggestions are in that branch. Since this is work derived from `dev-bl`, the prefix is retained even though Sri is creating the branch. The logic behind this is to ensure that the **branches sort together**; by retaining the same prefix, it's easier to see that Sri's helper branch is related to the one above it. Sri would prefix her commit messages with `[feature-name]` as with any other feature branch. In this case, it would be something like "ui-refactor-sri-review: alternate way to write functional component for clarity". 
+
+Feature branches, being owned by a single person, can pushed/pulled freely _by the owner_. For contributed help, it is up to the owner to do the merging into their branch. For example, Ben would test-merge Sri's `dev-bl/ui-factor-sri-review` branch and decide whether to keep it or not. 
+
+## Branch Updates as You Work
+
+Assuming you are working on some kind of feature branch of some kind:
 
 - [ ] Before working on a task, the developer creates a new feature branch under their name e.g. `dev-sri/add-controllers`. This branch will eventually become part of the pull request.
 - [ ] As work is committed to the feature, each commit message has the name of the feature, either `dev-sri/add-controllers` or just `add-controllers` (we rely on the commit author to identify the developer)
-- [ ] When work on the feature seems ready for integration into the main `dev` branch, the latest `dev` should be **git merged** into your working branch (e.g. `dev-sri/add-controllers`) and test instructions should be written up for adding to the pull request
 
-Then, move on to authoring your pull request.
+Continue as long as this needed, occasionally pushing your branch upstream to GitHub. If you need to start work on another unrelated feature, **branch from `dev`** and not from your current feature branch to avoid weird intertwined branches. If you can't, then you should finish your work on this branch first. 
 
 ## Pull Request Authoring
 
-A pull request is fairly comprehensive, being the documentation for all the decisions made, features added, and other context helpful for developers unfamiliar with the work to understand what it does and what it impacts in the project. For an idea of what Sri does for pull requests, see the [closed pull requests](https://github.com/dsriseah/ursys/pulls?q=is:pr+is:closed) page here in the repo.
+Once your feature (or whatever) branch is ready to merge, push it up to GitHub and start authoring the official Pull Request!
+
+For this repo, a PR includes documentation for key decisions made, key features added, and other context helpful for developers to understand what it does and what it impacts in the project. Ideally this is from both a user perspective (what can be seen) and from the developer perspective (underlying implementation). 
 
 ### 1. Create the Pull Request
 
@@ -153,6 +175,9 @@ Here we can get into the weeds, providing the stuff that developers need to know
 - TECHNICAL BACKGROUND INFO - an overview of the technical operation of the system, and how this codebase modifies or enhances it, with examples ideally.
 - API REFERENCE - a terse functional API that lists all the commands, methods, etc as needed
 
+> [!TIP]
+> For an idea of what Sri does for pull requests, see the [closed pull requests](https://github.com/dsriseah/ursys/pulls?q=is:pr+is:closed) page here in the repo. Here are the general steps:
+
 ## Pull Request (PR) Submission
 
 We use PRs when merging branches into an integration or main branch. In our simplified git flow, these are the `main` and `dev` branches. The order of PR merging starts with a feature-branch being PR'd into the `dev` integration branch. When `dev` has reached the "all features merged" state, it's then PR'd into `main` and tagged by the release manager (typically an empowered user) who is responsible for updating the installation and config docs, writing tag notes, and ensuring that repo is tested and running from a clean install.
@@ -170,15 +195,7 @@ TIPS
 - [ ] Make fixes until everything seems to pass, and the testing developer can then approve the PR for merging into the `dev` branch
 - [ ] If everything looks good, the reviewer/tester will apply the merge
 
-## Managing Feature Branches
 
-**Feature branches have a single owner**, designated by the branch name prefix `dev-[cc]/`, where `[cc]` is the 2- or 3-letter initials of a developers. The full feature branch is called `dev-[cc]/[feature-name]` as described above.
-
-Feature branches are **created from the latest authoritative `dev` branch**, which is assumed to have the latest stable code in it. Authors work on their feature, committing their progress with commit messages that use the `[feature-name]:` prefix for each. This helps keep track of what commits are associated with which feature branch in our commit history, as the original branch is deleted once it's merged into its parent `dev` branch.
-
-When requesting **help** with one's own feature branch, the helper can branch from the original and duplicate the name, adding their initials after it. For example, Sri might help Ben with his `dev-bl/ui-factor` work by branching `dev-bl/ui-factor-sri-review`, letting Ben know that their code suggestions are in that branch. Since this is work derived from `dev-bl`, the prefix is retained even though Sri is creating the branch. The logic behind this is to ensure that the **branches sort together**; by retaining the same prefix, it's easier to see that Sri's helper branch is related to the one above it. Sri would prefix her commit messages with `[feature-name]` as with any other feature branch. In this case, it would be something like "ui-refactor-sri-review: alternate way to write functional component for clarity". 
-
-Feature branches, being owned by a single person, can pushed/pulled freely _by the owner_. For contributed help, it is up to the owner to do the merging into their branch. For example, Ben would test-merge Sri's `dev-bl/ui-factor-sri-review` branch and decide whether to keep it or not. 
 
 # MANAGING NON-CODE DEPENDENCIES
 
