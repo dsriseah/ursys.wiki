@@ -1,9 +1,7 @@
-These are Sri's recommended considerations for scoping any feature- or project-level task. 
-
-When conducted live, it takes about **30 minutes** from first question to summary. It takes another 30 minutes to summarize it into a **brief**.
+These are Sri's recommended considerations for scoping any feature- or project-level task. The main goal is to capture all the concerns prior to writing a more detailed technical plan and contract. It is the precursor to performing any billed discovery work as well, since unknowns are revealed in this process.
 
 > [!TIP]
-> Use **your domain language**, not our technical lingo. It's our job to translate your workplace context into technical systems.
+> When talking to the prospective client, use the  **shared domain language**, not our technical lingo. Ask the prospect to use their own domain language (business, operations, etc); it's our job to ask questions and translate your workplace context into technical systems that meet your needs.
 
 ## 1. Provide Full Context
  
@@ -36,3 +34,21 @@ Lastly, figuring out what we have to work with. These are estimates to get the c
 * **Budget** - how much money is available for what?
 
 With this all gathered, we are in a good place to strategize our solution that meets your needs on your terms within known constraints. 
+
+## How Long Does this Take?
+
+For a project consisting of multiple requirements, it takes about **30 minutes** from first question to summary. It takes another 30 minutes to summarize it into a **brief** afterwards that is shared immediate with the prospective client while this is fresh in everyone's head. This is assuming face-to-face between the practitioner and the prospective client in a 1 to 1 setting; more people will lengthen the time, but you can ensure that all your questions are addressed.
+
+The process can go much faster for a task that exists within a project scope, because you already have a brief that outlines the expectations and outcomes for context. In this case, you use the project-level brief to **confirm** that what you're doing is meeting the needs and are within requirements. 
+
+## What Happens Next?
+
+The **brief** is the collection of constraints, used to guide work. How much additional planning you need is dependent on the scale of that work.
+
+PROJECT LEVEL
+
+You can now write more detailed planning documents, noting uncertainties and scheduling possibilities. When applied to a smaller context like implementing a code feature,  From this you can derive a scope of work or contract. In terms of development, you can start writing code
+
+CODE FEATURE LEVEL
+
+You can proceed to design, code, document as you go, referring to the feature-level brief as needed.
