@@ -123,10 +123,11 @@ Feature branches, being owned by a single person, can pushed/pulled freely _by t
 
 Assuming you are working on some kind of feature branch of some kind:
 
-- [ ] Before working on a task, the developer creates a new feature branch under their name e.g. `dev-sri/add-controllers`. This branch will eventually become part of the pull request.
-- [ ] As work is committed to the feature, each commit message has the name of the feature, either `dev-sri/add-controllers` or just `add-controllers` (we rely on the commit author to identify the developer)
+1. Before working on a task, the developer creates a new feature branch under their name e.g. `dev-sri/add-controllers`. This branch will eventually become part of the pull request.
+2. As work is committed to the feature, each commit message has the name of the feature, either `dev-sri/add-controllers` or just `add-controllers` (we rely on the commit author to identify the developer)
+3. Continue as long as this needed, occasionally pushing your branch upstream to GitHub. 
 
-Continue as long as this needed, occasionally pushing your branch upstream to GitHub. If you need to start work on another unrelated feature, **branch from `dev`** and not from your current feature branch to avoid weird intertwined branches. If you can't, then you should finish your work on this branch first. 
+If you need to start work on another unrelated feature, **branch from `dev`** and not from your current feature branch to avoid weird intertwined branches. If you can't, then you should submit your current branch as a PR to close the work, then start a new one to continue. I sometimes use a pattern like `feature-2` or `feature-stage2` when this case arises.
 
 ## Pull Request Authoring
 
