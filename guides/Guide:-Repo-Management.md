@@ -190,13 +190,16 @@ TIPS
 - [ ] Ask another developer to test the PR and see if it works. Provide testing instructions as described above.
 - [ ] If there is a specific developer you want to notify that the PR is ready for review, **assign** that developer in the pull request so it appears in their queue.
 
-## Testing the Pull Request
+## Testing and Accepting the Pull Request
 
-- [ ] The reviewer/tester posts their bug reports in the comments of the PR following [[Guide: Reporting Bugs]].
-- [ ] Make fixes until everything seems to pass, and the testing developer can then approve the PR for merging into the `dev` branch
-- [ ] If everything looks good, the reviewer/tester will apply the merge
+After submitting the PR and removing the `DRAFT` or `WIP` prefix, assign a reviewer in GitHub on the PR page. For our protected `main` and `dev` branches, we use this procedure:
 
+1. The reviewer posts their bug reports in the comments of the PR following [[Guide: Reporting Bugs]].
+2. The reviewer also uses GitHub PR Review to leave comments on files, add notes.
+3. The PR author makes fixes until everything seems to pass
+4. When everything looks good, the reviewer uses GitHub PR Review to **approve** the PR
 
+After the approval criterion is met, the pull request can be merged through the GitHub PR interface, and **its associated branch will be deleted.**
 
 # MANAGING NON-CODE DEPENDENCIES
 
