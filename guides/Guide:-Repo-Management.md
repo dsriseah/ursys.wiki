@@ -136,9 +136,11 @@ For this repo, a PR includes documentation for key decisions made, key features 
 
 ### 1. Create the Pull Request
 
-First, create the pull request in github from your feature branch. Make sure you're picking the right origin (the fork, not the fork's origin, as github will default to it). 
+A **pull request** is issued (e.g. on `dev` from `dev-sri/add-controllers`) on `dev`, with the title prefix `DRAFT:` or `WIP:` to prevent the PR from being inadvertently pulled. Provide a title that is succinct and unambiguous regarding the scope of the PR. 
 
-- A **pull request** is issued (e.g. on `dev` from `dev-sri/add-controllers`) on `dev`, with the title prefix `DRAFT:` or `WIP:` to prevent the PR from being inadvertently pulled. Provide a title that is succinct and unambiguous regarding the scope of the PR. 
+>[!WARNING]
+> Make sure you're picking the right origin (the fork, not the fork's origin; github sometimes will default to the wrong one). 
+
 
 ### 2. Add Pull Request Description
 
@@ -156,10 +158,8 @@ The first two items are written from the point of **what the user sees**:
 The second two items are for **what developers need to know**;
 
 - Terse list of **breaking changes**, referring to future section
-- Terse list of** underlying technological changes** that are invisible to users, referring to future section
+- Terse list of **underlying technological changes** that are invisible to users, referring to future section
 
-> [!TIP]
-> For easier scanning, use a a divider `---` between each part.
 
 #### Description Part B: Provide Testing Steps
 
