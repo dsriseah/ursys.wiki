@@ -131,6 +131,12 @@ UR.HookPhase('MACHINE', 'PHASE', (...args) => {
   // hooks are used to tap into the named lifecycle
   // see URSYS documentation for more info
 });
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+UR.HandleMessage('CHANNEL:MESSAGE', data => {
+  // message handlers receive async data from a named channel
+  // see URSYS documentation for more info
+  return { ...data, status: 'OK' };
+});
 
 /// INITIALIZATION ////////////////////////////////////////////////////////////
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
