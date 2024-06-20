@@ -12,150 +12,152 @@
 > Use CMD-SHIFT-P "Insert Snippet" to find it
 
 
-```js
+```ts
 /*///////////////////////////////// ABOUT \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*\
-  
-  Example of Sri's Module Style (2024)
-  Designed to be more like C# in its letter-casing conventions
 
-  note: included .editorconfig use two-space indents, LF line endings
-        included .prettierrc declares format rules
-        autoformat on save is generally turned on, which autoindents
-        and removes duplicate blank lines
-   
+    Example of URSYS Module Style (2024)
+    - Designed with C#-like lettercasing conventions, using comment formatting
+      chosen for appropriate typographic visual weight and hierarchy
+    - Assumes ES6 modules and Typescript (TS), but can be adapted for CJS
+    - Uses JSDoc. If TS, description only. If JS, use @param, @returns, etc.
+
+    See https://github.com/dsriseah/ursys/wiki/Guide:-Codestyle for more info.
+
 \*\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ * /////////////////////////////////////*/
 
-/** presuming es6 modules and/or typescript **/
+import * as UR from '@ursys/core'; // import UR module
+import * as MODULE from './my-module'; // import all exports
+import { SomeFunction } from './another-module'; // named export
+import SomeClass from './yet-another-module'; // default export
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+type TSomeUnion = 'A' | 'B'; // this will be an exported type, note prefix
 
-import * as MODULE from './module'; // uppercase name containing all exports
-import MyExternalClass from './class-external'; // when exported as default 
-import { a, b, c } from './module'; // individual non-default exports
-import type { TCustomType } from './typescript-module' // import type only
-/// special stuff
-import D_ASYNC from '../common/declare-async.js'; // import JS file into TS
-const { URDEX } = D_ASYNC.UR_EVENTS;              // requires this workaround
+/// TYPE DECLARATIONS /////////////////////////////////////////////////////////
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+import type {
+  TSomeObject, // exported types begin with T or I
+  ISomeInterface
+} from './file-with-exported-types.ts';
+type LocalDefinedType = any; // local types don't begin with T or I
+type AnotherLocalDefinedType = any;
 
 /// CONSTANTS & DECLARATIONS //////////////////////////////////////////////////
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-const TYPE_CONSTANT_A = 'A'; // module global constant are UPPER_SNAKE_CASE
-let m_collection = []; //    // module collection
+const TYPE_CONSTANT_A = 'A';
+let m_collection = [];
+const TYPE_CONSTANT_A = 'A'; // constants are uppercase with at least 1 underscore
+let m_index = 0; // module vars begin with m_ and are snake_case
+let m_instance: MyClass; // begin with m_ and are snake_case
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-const DBG = true; // use dividers for different groups of declarations
-const LOG = LOG.bind(console.log); // comment each one
-
-
-// u s e   a   s p a c e   b e f o r e   a l l   h e a d e r s ! ! ! //
-
-
-/// TYPE DECLARATIONS //////////////////////////////////////////////////////////
-/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-/// insert local typescript declarations here
-type TBanana = 'long' | 'short';
-
-/// UTILITY FUNCTIONS //////////////////////////////////////////////////////////
-/// These are short pure functions (no side effects), using the u_UtilityName()
-/// syntax
-/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-function u_DateString() {
- return new Date().toISOString();
-}
+/// module-wide collections example
+const FOO_MAP: Map<any, any> = new Map(); // uppercase with at least 1 underscore
 
 /// MODULE HELPERS /////////////////////////////////////////////////////////////
-/// optional group description (recommended) 
-/// These are functions that implement operations that are private to the
-/// module using the m_ prefix
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-/** jsdoc comment
+/** helper: jsdoc short description
  *  indent to align with top
- *  initial m_ prefix followed by UpperCaseMethodName
  */
 function m_Method() {
   // helper functions for the module begin with m_PascalCase within module
   m_collection.push('hello');
   return 'hello';
 }
+
+/// UTILITY FUNCTIONS /////////////////////////////////////////////////////////
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-/** pack helper functions together!!! */
-function m_AnotherMethod( anArray ) {
-  const u_utility = item => {}; // local utility function used multiple times
-  anArray.forEach(u_utility);
+/** utility: jsdoc short description
+ *  indent to align with top
+ */
+function u_Random() {
+  // utilities use the u_ prefix + PascalCase
+  // they are used for general-purpose functions, usually pure with no
+  // side effects.
+
+  // local arrow functions begin with u_ and are snake_case
+  const u_random = () => Math.random();
+  const arr = Array.from({ length: 10 }, u_random);
 }
 
-/** An Extended Comment Block *************************************************\
+/** An Extended Callout Block ************************************************|
 
-    For in-line documentation or longer explanations of key classes
-    No need to add/remove comment prefixes for each line. JUST WRITE.
-    VSCODE "rewrap" extension is helpful for formatting
+   For in-line documentation or longer explanations of key classes
+   Just write stuff. See the codestyle guide for alternatives.
 
-\*****************************************************************************/
+|*****************************************************************************/
 
 /// CLASS DECLARATION /////////////////////////////////////////////////////////
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 /** jsdoc comment
- *  indent
+ *  indent additional lines
  */
-class MyClass {
-  /* for declaring classes, one per file */
-  /* remove if you're making a module (see below) */
+class MyClass implements ISomeInterface {
+  /* class fields declaration */
+  propertyZ: string; // class instance prop declaration
 
   constructor() {
     this.propertyZ = 'Z'; // class instance prop declaration
   }
 
-  /** GROUPED DESCRIPTION HEADER **/
-  /// ALTERNATE GROUPED DESCRIPTION HEADER ///
-
-  /** short jsdoc comment allowed */
-  myClassMethod() {
-    m_collection.push(this.propertyZ);
+  MyClassMethod() {
+    /* _NOT_ following lowercase method conventions because C# */
+    FOO_MAP.clear(); // access module-wide collection
   }
 
-  /** short jsdoc comment allowed */
-  anotherClassMethod() {
-  }
+  /* static methods and properties */
 
-  /** subheader for static methods with Typescript **/
-
-  /** jsdoc comment */
-  static StaticMethod() { ... }
-} // end of MyClass
+  static StaticMethod() {}
+  static STATIC_CONSTANT = 'foo';
+  static staticProperty = 'bar';
+}
 
 /// PUBLIC METHODS ////////////////////////////////////////////////////////////
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-/** jsdoc comment
- *  indent
+/** API: jsdoc short description
+ *  indented additional line(s)
  */
 function PublicA() {}
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-/** jsdoc comment
- *  indent
+/** API: jsdoc short description
+ *  indented additional line(s)
  */
 function PublicB() {}
-
-/// PHASE MACHINE DIRECT INTERFACE ////////////////////////////////////////////
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-UR.HookPhase('MACHINE','PHASE',(...args)=>{
-  /* optionally return Promise to hold phase (e.g. asset loading) */
-})
+/** API: funcs that return promises use async prefix */
+async function AwaitPublicC() {}
+
+/// URSYS INTERFACES //////////////////////////////////////////////////////////
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+UR.HookPhase('MACHINE', 'PHASE', (...args) => {
+  // hooks are used to tap into the named lifecycle
+  // see URSYS documentation for more info
+});
 
 /// INITIALIZATION ////////////////////////////////////////////////////////////
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 /// any code that runs when module is loaded
-(function(){
-  /* use immediately-invoked function express (IIFE) for scope safety */
-  /* though you probably don't need to */
+(function () {
+  // use immediately-invoked function express (IIFE) for scope safety
+  m_instance = new MyClass(); // instantiate class
+  MyClass.StaticMethod(); // call static method
+})();
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+/// asynchroneous initialization version
+(async function () {
+  await AwaitPublicC(); // call async method
 })();
 
 /// EXPORTS ///////////////////////////////////////////////////////////////////
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-export default MODULE_or_ClassName; // default export 
-export { MyExternalClass }; // forwarded import
-export { 
-  // API group description 
-  PublicA,  // each export briefly described
-  PublicB   // do not use `export function` so all exports are in one place
-}; 
-export type { TBanana }; // make types available
+export default MyClass; // one class per file as default export
+export {
+  // group separate exports by type
+  PublicA, // terse description of exported API method
+  PublicB
+};
+export type {
+  TSomeUnion // terse description of exported type
+};
+
 ```
 <br><br><br>
 ## React Functional Components
