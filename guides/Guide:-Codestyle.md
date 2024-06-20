@@ -38,6 +38,7 @@ import type {
   TSomeObject, // exported types begin with T or I
   ISomeInterface
 } from './file-with-exported-types.ts';
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 type LocalDefinedType = any; // local types don't begin with T or I
 type AnotherLocalDefinedType = any;
 
