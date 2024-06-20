@@ -15,13 +15,13 @@
 ```ts
 /*///////////////////////////////// ABOUT \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*\
 
-    Example of URSYS Module Style (2024)
-    - Designed with C#-like lettercasing conventions, using comment formatting
-      chosen for appropriate typographic visual weight and hierarchy
-    - Assumes ES6 modules and Typescript (TS), but can be adapted for CJS
-    - Uses JSDoc. If TS, description only. If JS, use @param, @returns, etc.
+  Example of URSYS Module Style (2024)
+  - Designed with C#-like lettercasing conventions, using comment formatting
+    chosen for appropriate typographic visual weight and hierarchy
+  - Assumes ES6 modules and Typescript (TS), but can be adapted for CJS
+  - Uses JSDoc. If TS, description only. If JS, use @param, @returns, etc.
 
-    See https://github.com/dsriseah/ursys/wiki/Guide:-Codestyle for more info.
+  See https://github.com/dsriseah/ursys/wiki/Guide:-Codestyle for more info.
 
 \*\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ * /////////////////////////////////////*/
 
