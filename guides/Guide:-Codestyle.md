@@ -53,11 +53,11 @@ const FOO_MAP: Map<any, any> = new Map(); // uppercase with at least 1 underscor
 
 /// MODULE HELPERS /////////////////////////////////////////////////////////////
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-/** helper: jsdoc short description
+/** HELPER: jsdoc short description
  *  indent to align with top
  */
 function m_Method() {
-  // utilities use the m_ prefix + PascalCase
+  // helpers use the m_ prefix + PascalCase
   // they are general-purpose local functions that may have side effects
   // to implement logic that is shared across multiple functions
   return `hello ${m_index++}`;
@@ -65,25 +65,50 @@ function m_Method() {
 
 /// UTILITY FUNCTIONS /////////////////////////////////////////////////////////
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-/** utility: jsdoc short description
+/** UTILITY: jsdoc short description
  *  indent to align with top
  */
- function u_Random() {
+function u_Random() {
   // utilities use the u_ prefix + PascalCase
   // they are short functions, usually pure with no side effects.
 
   // local arrow functions begin with u_ and are snake_case
   const u_random = () => Math.random();
 
+  // calling the local utility function in a loop
   const arr = Array.from({ length: 10 }, u_random);
 }
 
 /** An Extended Callout Block ************************************************|
 
-   For in-line documentation or longer explanations of key classes
-   Just write stuff. See the codestyle guide for alternatives.
+  For in-line documentation or longer explanations of key classes
+  Just write stuff. See the codestyle guide for alternatives.
 
 |*****************************************************************************/
+
+/// PUBLIC METHODS ////////////////////////////////////////////////////////////
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+/** API: jsdoc short description
+ *  indented additional line(s)
+ */
+function PublicA() {
+  // public methods use PascalCase
+  // they are the main API entry points for the module
+}
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+/** API: jsdoc short description
+ *  indented additional line(s)
+ */
+function PublicB() {}
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+/** API: funcs that return promises use async prefix */
+async function AwaitPublicC() {}
+
+/*- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -*:
+  NOTE: Class declarations are usually in their own file, but they can be
+  included in the same file as the module if there is only one class to
+  create a hybrid module + manager class pattern
+:*- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -*/
 
 /// CLASS DECLARATION /////////////////////////////////////////////////////////
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -97,33 +122,23 @@ class MyClass implements ISomeInterface {
   constructor() {
     this.propertyZ = 'Z'; // class instance prop declaration
   }
+  /** API: jsdoc short description */
+  classMethod() {
+    // use Javascript camelCase convention for class method names
+    FOO_MAP.clear();
+  }
 
-  MyClassMethod() {
-    /* _NOT_ following lowercase method conventions because C# */
-    FOO_MAP.clear(); // access module-wide collection
+  /** HELPER: jsdoc short description */
+  _privateMethod() {
+    // use underscore prefix for "private" methods that aren't
+    // intended to be called from outside the class
   }
 
   /* static methods and properties */
-
   static StaticMethod() {}
   static STATIC_CONSTANT = 'foo';
   static staticProperty = 'bar';
 }
-
-/// PUBLIC METHODS ////////////////////////////////////////////////////////////
-/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-/** API: jsdoc short description
- *  indented additional line(s)
- */
-function PublicA() {}
-/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-/** API: jsdoc short description
- *  indented additional line(s)
- */
-function PublicB() {}
-/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-/** API: funcs that return promises use async prefix */
-async function AwaitPublicC() {}
 
 /// URSYS INTERFACES //////////////////////////////////////////////////////////
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -141,7 +156,7 @@ UR.HandleMessage('CHANNEL:MESSAGE', data => {
 /// INITIALIZATION ////////////////////////////////////////////////////////////
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 /// any code that runs when module is loaded
-(function(){
+(function () {
   // use immediately-invoked function express (IIFE) for scope safety
   m_instance = new MyClass(); // instantiate class
   MyClass.StaticMethod(); // call static method
@@ -163,6 +178,7 @@ export {
 export type {
   TSomeUnion // terse description of exported type
 };
+
 ```
 <br><br><br>
 ## React Functional Components
