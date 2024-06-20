@@ -43,8 +43,6 @@ type AnotherLocalDefinedType = any;
 
 /// CONSTANTS & DECLARATIONS //////////////////////////////////////////////////
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-const TYPE_CONSTANT_A = 'A';
-let m_collection = [];
 const TYPE_CONSTANT_A = 'A'; // constants are uppercase with at least 1 underscore
 let m_index = 0; // module vars begin with m_ and are snake_case
 let m_instance: MyClass; // begin with m_ and are snake_case
@@ -58,9 +56,10 @@ const FOO_MAP: Map<any, any> = new Map(); // uppercase with at least 1 underscor
  *  indent to align with top
  */
 function m_Method() {
-  // helper functions for the module begin with m_PascalCase within module
-  m_collection.push('hello');
-  return 'hello';
+  // utilities use the m_ prefix + PascalCase
+  // they are general-purpose local functions that may have side effects
+  // to implement logic that is shared across multiple functions
+  return `hello ${m_index++}`;
 }
 
 /// UTILITY FUNCTIONS /////////////////////////////////////////////////////////
@@ -68,13 +67,13 @@ function m_Method() {
 /** utility: jsdoc short description
  *  indent to align with top
  */
-function u_Random() {
+ function u_Random() {
   // utilities use the u_ prefix + PascalCase
-  // they are used for general-purpose functions, usually pure with no
-  // side effects.
+  // they are short functions, usually pure with no side effects.
 
   // local arrow functions begin with u_ and are snake_case
   const u_random = () => Math.random();
+
   const arr = Array.from({ length: 10 }, u_random);
 }
 
@@ -141,7 +140,7 @@ UR.HandleMessage('CHANNEL:MESSAGE', data => {
 /// INITIALIZATION ////////////////////////////////////////////////////////////
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 /// any code that runs when module is loaded
-(function () {
+(function(){
   // use immediately-invoked function express (IIFE) for scope safety
   m_instance = new MyClass(); // instantiate class
   MyClass.StaticMethod(); // call static method
@@ -163,7 +162,6 @@ export {
 export type {
   TSomeUnion // terse description of exported type
 };
-
 ```
 <br><br><br>
 ## React Functional Components
