@@ -25,7 +25,7 @@ SendControlFrame(cFrame)
 
 **USE A DEVICE**
 ```ts
-const subscriptionSpec = {}; // receive 
+const subscriptionSpec = {...}; // receive 
 const controller = SubscribeDeviceSpec(subscriptionSpec)
 const pieces = controller.getInputs()
 // contains { markers:[{x:0, y:0}, {x:10,y:10} ] }
