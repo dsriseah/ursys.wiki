@@ -1,17 +1,33 @@
 PORT IN PROGRESS from GEMSTEP
 
-The URSYS Device system is built on top of the [[Message Framework | Using URSYS Message]]. The device system allows any URSYS application to define any number of devices with named properties and send data. The data is received by clients who have subscribed devices that meet their conditions, creating a controller object. The controller object maintains a buffer of all inputs that is refreshed whenever data is received asynchronously. 
+The URSYS Device system is built on top of the [[message system | Using URSYS Messages]]. The device system allows any URSYS application to define any number of devices with named properties and send data. The data is received by clients who have subscribed devices that meet their conditions, creating a controller object. The controller object maintains a buffer of all inputs that is refreshed whenever data is received asynchronously. 
 
-CREATE A DEVICE
-- const device = NewDevice(deviceSpec)
-- RegisterDevice(device)
+## Basic API Usage
 
-SEND DEVICE OUTPUT
-- SendControlFrame()
+The old GEMSTEP API has different semantics, but this is the general shape of how you send data
 
-USE A DEVICE
-- const controller = SubscribeDeviceSpec(subscriptionSpec)
-- const pieces = controller.getInputs('device name')
+**CREATE A DEVICE**
+```ts
+const deviceSpec = {...}
+const device = NewDevice(deviceSpec)
+RegisterDevice(device)
+```
+
+**SEND DEVICE OUTPUT**
+```ts
+// using device declaration from above
+const cData = { markers:[{x:0, y:0}, {x:10,y:10} ] };
+const cFrame = device.createFrame(cData)
+SendControlFrame(cFrame)
+```
+
+**USE A DEVICE**
+```ts
+const subscriptionSpec = {}; // receive 
+const controller = SubscribeDeviceSpec(subscriptionSpec)
+const pieces = controller.getInputs()
+// contains { markers:[{x:0, y:0}, {x:10,y:10} ] }
+```
 
 ## Device Specification
 
