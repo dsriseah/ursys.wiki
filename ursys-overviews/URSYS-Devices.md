@@ -84,6 +84,7 @@ The device server is based on URSYS messaging with these reserved messages.
 'NET:SRV_CONTROL_ON' -> PKT_ControlFrameIn
 
 # events from server to clients
+
 device directory change -> 'NET:UR_DEVICES' 
 control frame broadcast -> 'NET:UR_CFRAME'
 ```
