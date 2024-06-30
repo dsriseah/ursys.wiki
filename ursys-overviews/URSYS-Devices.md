@@ -1,6 +1,8 @@
 PORT IN PROGRESS from GEMSTEP
 
-The URSYS Device system is built on top of the [[message system | Using URSYS Messages]]. The device system allows any URSYS application to define any number of devices with named properties and send data. The data is received by clients who have subscribed devices that meet their conditions, creating a controller object. The controller object maintains a buffer of all inputs that is refreshed whenever data is received asynchronously. 
+The URSYS Device system is built on top of the [[message system | Using URSYS Messages]]. The device system allows any URSYS application to define any number of **remote controller devices** with named properties and send data. The data is received by clients who have subscribed devices that meet their conditions, creating a controller object. The controller object maintains a buffer of all inputs that is refreshed whenever data is received asynchronously. 
+
+NOTE: this is not a local controller object as for a single-user game. It's designed to allow specialized apps to act as groups of "controllers" that provide input into a game loop during its READ_INPUTS phase.
 
 ## Basic API Usage
 
@@ -103,8 +105,9 @@ const ControlFrameMaker = device.getControlFramer('markers');
 // send data as a controller
 const markerData = [ { id, x, y }, ... ];
 const cFrame = ControlFrameMaker(markerData);
-SendControLFrame(cFrame)
+SendControlFrame(cFrame)
 ```
+A controller app can send data whenever it feels like it, and the system will buffer it for clients.
 
 ## Device Clients
 
@@ -143,3 +146,4 @@ NOTE: Devices are designed to also be written-to, but this isn't implemented in 
 - The Basic and Advanced encoding types are not currently enforced; it's up to the client to interpret them correctly
 - The system includes **entity aging**, which is useful for tracker systems with ids that aren't persistent and must be removed.
 - The system is designed for remote controllers being read by the subscribing apps; there is not yet a "local controller" model thought that should be easy enough to add.
+- 
