@@ -74,12 +74,17 @@ type UDeviceClass = {
 ## Device Instrastructure Services
 
 The device server is based on URSYS messaging with these reserved messages. 
+```
+# requests from clients to server
 
-- 'NET:SRV_DEVICE_DIR' -> PKT_DeviceDirectory
-- 'NET:SRV_DEVICE_REG' -> PKT_RegisterDevice
-- 'NET:SRV_CONTROL_ON' -> PKT_ControlFrameIn
-- device directory change -> 'NET:UR_DEVICES' 
-- control frame broadcast -> 'NET:UR_CFRAME'
+'NET:SRV_DEVICE_DIR' -> PKT_DeviceDirectory
+'NET:SRV_DEVICE_REG' -> PKT_RegisterDevice
+'NET:SRV_CONTROL_ON' -> PKT_ControlFrameIn
+
+# events from server to clients
+device directory change -> 'NET:UR_DEVICES' 
+control frame broadcast -> 'NET:UR_CFRAME'
+```
 
 ## Device Definitions
 
@@ -133,6 +138,8 @@ There are two main ways to read inputs:
 NOTE: Devices are designed to also be written-to, but this isn't implemented in any version of URSYS.
 
 ## Notes
+
+- The client code does a lot of housekeeping to ensure that users of a device just have to use `getInputs()` or `getChanges()` and be sure that everything is up to date **at the time of invocation**; the control frames are buffered asynchronously so you don't have to worry about partial updates, etc. This is designed to work with a typical game loop where inputs are read at the beginning of a frame.
 
 - The Basic and Advanced encoding types are not currently enforced; it's up to the client to interpret them correctly
 - The system includes **entity aging**, which is useful for tracker systems with ids that aren't persistent and must be removed.
