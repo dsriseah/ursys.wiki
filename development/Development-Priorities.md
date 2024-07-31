@@ -12,6 +12,16 @@ The developer experience goal is to provide **immediate gratification and feedba
 
 ## Directives
 
+Overall, we are meeting the needs of **our researcher clients**.
+
+- Software is designed for use in (1) customizable LAN-based classroom deployments in different institutions and (2) online demo. In 2024 our researcher clients added (3) ease of deploying from servers on the Internet that are accessible from school networks.
+- Our target users are academic researchers in Learning Sciences conducting trials in classrooms with teachers and student from the K-12 through undergraduate college level. The software operators have a sophisticated grasp of data collection, media preparation, analytic software, and conducting live trials with teachers and students. They are not generally experienced programmers or system administrators, and are not usually experienced with developer concepts like source control, installing servers, or managing processes. We provide recipes for doing daily operations in the accompanying software Wiki for each project, and hide as much of that detail from them as possible.
+- Software servers can run on Macbook Pros running Macos. Web clients can run on Chromebooks and tablets. In 2024 we added Linux (specifically Digital Ocean) support after unofficially maintaining compaatibility.
+- Easy file-based data management: this includes databases, templates, location-specific configuration, app runtime settings, session datasets across multiple days, and runtime activity logging. Saving and restoring state can be done through ZIP archives.
+- Minimal installation needs: Requirements are Git and Node Version Manager, then `git clone` followed by `npm ci && npm start`. Our software is generally command-line based, which requires some training. 
+- As needed, classroom and student login and session administration tools are provided alongside the software. 
+- Installation and runtime operational "guardrails" to help non-technical users figure out what's wrong. 
+
 These directives list metrics that match our **developer experience goals**.
 
 - Projects are standalone, one-command install and startup without additional configuration needed to “just see something happen” immediately.
