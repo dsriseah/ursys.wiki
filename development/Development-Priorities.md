@@ -10,9 +10,9 @@ The developer experience goal is to provide **immediate gratification and feedba
 - "I can modify the source code as the program runs results in instant feedback"
 - "I can understand data structures and infer how the program works without 10 years of programming experience or a CS degree"
 
-## Development Directives
+## Overall Context
 
-Our **primary goal** is to meet the needs of our **researcher clients** and **graduate students**. 
+In the context of supporting **researcher clients** and **graduate students** for grant work, the following have been constant considerations over the development of what is now the URSYS framework:
 
 - Software is designed for use in (1) customizable LAN-based classroom deployments in different institutions and (2) online demo. In 2024 our researcher clients added (3) ease of deploying from servers on the Internet that are accessible from school networks.
 - Our target users are academic researchers in Learning Sciences conducting trials in classrooms with teachers and student from the K-12 through undergraduate college level. The software operators have a sophisticated grasp of data collection, media preparation, analytic software, and conducting live trials with teachers and students. They are not generally experienced programmers or system administrators, and are not usually experienced with developer concepts like source control, installing servers, or managing processes. We provide recipes for doing daily operations in the accompanying software Wiki for each project, and hide as much of that detail from them as possible.
@@ -24,7 +24,10 @@ Our **primary goal** is to meet the needs of our **researcher clients** and **gr
 - Software "polish" is not a strict requirement as we are not selling this software; it is all open source due to the nature of grants. We therefore choose libraries that have permissive licenses like MIT, and release our source code under the same license. 
 - Due to the fast pace of development to reach "usable prototype stage" quickly so the researchers can design their trial curriculum around available features, much of the code remains "prototype level". The metric for delivery is that researchers report that they can work around it. Adding feature needs as they emerge through the process is very common. 
 
-These directives list metrics that match our **developer experience goals**.
+
+## Developer Context
+
+As a standalone framework and library, I have multiple development priorities and directives. Let's start with our **developer experience goals** for using URSYS:
 
 - Projects are standalone, one-command install and startup without additional configuration needed to “just see something happen” immediately.
 - Projects can be built on a Macbook with our minimum installation requirements (`xcodeselect` to add `git` and `nvm` to provide node version control)
