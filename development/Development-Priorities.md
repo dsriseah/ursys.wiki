@@ -12,7 +12,7 @@ The developer experience goal is to provide **immediate gratification and feedba
 
 ## Working Constraints
 
-URSYS grew out of development done to fulfill the needs of Learning Sciences research grants, which impose conditions that have affected its design. For example, the tools and commands are frequently used by by **research primary investigators** and **graduate students** in live sessions with study participants. 
+URSYS grew out of meeting the software needs of **Learning Sciences research grants** which affects many of its operational decisions. For example, the tools and commands are frequently used by by **research primary investigators** and **graduate students** in live sessions with study participants, and it's important that the tools can be used without special knowledge of server administration or software development beyond the absolutely minimum. 
 
 Here's the list of considerations that have shaped the development of URSYS and continue to be a priority support constraint:
 
@@ -25,6 +25,7 @@ Here's the list of considerations that have shaped the development of URSYS and 
 - Installation and runtime operational "guardrails" to help non-technical users figure out what's wrong.
 - Software "polish" is not a strict requirement as we are not selling this software; it is all open source due to the nature of grants. We therefore choose libraries that have permissive licenses like MIT, and release our source code under the same license. 
 - Due to the fast pace of development to reach "usable prototype stage" quickly so the researchers can design their trial curriculum around available features, much of the code remains "prototype level". The metric for delivery is that researchers report that they can work around it. Adding feature needs as they emerge through the process is very common. 
+- The software codebase is accessible by the research teams at all phases of development via Github or equivalent repo, and the technically-inclined are encouraged to modify the code to try things out. We therefore err on the side of code readability over performance for modules that they are likely to be interested in.
 
 
 ## Developer Context
