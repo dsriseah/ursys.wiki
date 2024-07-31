@@ -8,7 +8,7 @@ The developer experience goal is to provide **immediate gratification and feedba
 
 - "I can clone the source code from git, do a one-line install, and it runs immediately without other setup". 
 - "I can modify the source code as the program runs results in instant feedback"
-- "I can understand data structures and infer how the program works without 10 years of programming experience or a CS degree"
+- "I can understand data structures and infer how the program works without 10 years of programming experience plus a CS degree"
 
 ## Working Constraints
 
