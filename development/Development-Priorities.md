@@ -10,9 +10,11 @@ The developer experience goal is to provide **immediate gratification and feedba
 - "I can modify the source code as the program runs results in instant feedback"
 - "I can understand data structures and infer how the program works without 10 years of programming experience or a CS degree"
 
-## Overall Context
+## Working Constraints
 
-In the context of supporting **researcher clients** and **graduate students** for grant work, the following have been constant considerations over the development of what is now the URSYS framework:
+URSYS grew out of development done to fulfill the needs of Learning Sciences research grants, which impose conditions that have affected its design. For example, the tools and commands are frequently used by by **research primary investigators** and **graduate students** in live sessions with study participants. 
+
+Here's the list of considerations that have shaped the development of URSYS and continue to be a priority support constraint:
 
 - Software is designed for use in (1) customizable LAN-based classroom deployments in different institutions and (2) online demo. In 2024 our researcher clients added (3) ease of deploying from servers on the Internet that are accessible from school networks.
 - Our target users are academic researchers in Learning Sciences conducting trials in classrooms with teachers and student from the K-12 through undergraduate college level. The software operators have a sophisticated grasp of data collection, media preparation, analytic software, and conducting live trials with teachers and students. They are not generally experienced programmers or system administrators, and are not usually experienced with developer concepts like source control, installing servers, or managing processes. We provide recipes for doing daily operations in the accompanying software Wiki for each project, and hide as much of that detail from them as possible.
