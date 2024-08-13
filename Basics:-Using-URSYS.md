@@ -22,7 +22,7 @@ SIMPLE TESTS
 * `ur graph` - test suite for parsing graphs using peggy.js
 * `ur sqlite` - test suite for using sqlite3
 
-CLIENT SERVER TESSTS
+CLIENT SERVER TESTS
 * `ur midi` - spins up a web server that provides a simple MIDI piano keyboard.
 * `ur net` - test apps for URSYS Messaging
 
