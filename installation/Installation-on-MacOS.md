@@ -17,7 +17,7 @@ You'll want to next **make a copy** of the `ursys.code-workspace-example` as fol
 * `cp ursys.code-workspace-example myworkspace.code-workspace`
 
 > [!IMPORTANT]
-> **Make sure you reopen the project using the **workspace file** instead of opening the folder, as the workspace file has important settings in it that are not saved anywhere else (see note below on what it does).
+> Make sure you reopen the project using the **workspace file** instead of opening the folder, as the workspace file has important settings in it that are not saved anywhere else (see note below on what it does).
 
 
 After you've opened the workspace file, install the package dependencies with:
