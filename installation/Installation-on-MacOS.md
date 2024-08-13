@@ -10,7 +10,7 @@ To install the URSYS Build Framework, you'll need to have `git` and `nvm` alread
 * `cat .nvmrc` to see what version of NodeJS is required by ursys; for this example it will be `v18.18.2`.
 * Install required node version with nvm (e.g. `nvm install v18.18.2`)
 * Set the correct node version in-use (e.g. `nvm use v18.18.2`)
-* **Do a QUIT and RESTART of VSCode.
+* **Do a QUIT and RESTART of VSCode**
 
 You'll want to next **make a copy** of the `ursys.code-workspace-example` as follows:
 
