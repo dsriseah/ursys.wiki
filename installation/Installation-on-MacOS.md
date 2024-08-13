@@ -1,6 +1,6 @@
 To install the URSYS Build Framework, you'll need to have `git` and `nvm` already installed as per the [[Installation]] docs.
 
-### 1. Clone Repo and Initial Setup
+### 1. Clone Repo and Prepare Project
 
 1. Open a terminal window, then  `cd` to your developer directory, then `clone git@github.com:dsriseah/ursys.git`.
 2. In the terminal `mv ursys.code-workspace-example ursys.code-workspace`
