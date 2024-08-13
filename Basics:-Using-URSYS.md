@@ -32,8 +32,8 @@ CODE PLAYGROUNDS
 * `ur jsplay` - Dynamically finds and runs NodeJS scripts, rerunning them on save. Useful for trying out stuff.
 * `ur webplay` - Dynamically finds and runs NodeJS and Web Browser scripts, implementing 'live reload' in the browser.
 
-NODEJS RUN SCRIPTS
-* Additionally, URSYS is built on NodeJS and implements **run scripts** wherever you see a **package.json** file. As a user, though, you will use run scripts on from the root directory's package.json or within the NodeJS applications you develop yourself. 
+Additionally, URSYS is built on NodeJS and implements **run scripts** wherever you see a **package.json** file. As a user, though, you will use run scripts on from the root directory's package.json or within the NodeJS applications you develop yourself.
+* `npm run example` compiles a webapp and serves it
 
 ### Developing Code
 
