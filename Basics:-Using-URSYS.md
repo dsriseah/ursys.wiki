@@ -14,9 +14,7 @@ There are two **built-in commands**:
 * **`ur build`** compiles and packages the code in the `_ur` and `_ur_addons`
 * **`ur test`** runs the test modules defined anywhere within the root
 
-The rest of the commands are implemented in the folders within `_ur_addons` that defined a command line interface. Here's a list of what's currently in the repo:
-
-loki net webplay midi comment parse graph sqlite jsplay
+The rest of the commands are implemented in the folders within `_ur_addons` that defined a command line interface. Here's a list of what's currently in the repo.
 
 SIMPLE TESTS
 * `ur loki` - test implementation of a LokiJS command line tool
@@ -31,6 +29,9 @@ CLIENT SERVER TESSTS
 CODE PLAYGROUNDS
 * `ur jsplay` - Dynamically finds and runs NodeJS scripts, rerunning them on save. Useful for trying out stuff.
 * `ur webplay` - Dynamically finds and runs NodeJS and Web Browser scripts, implementing 'live reload' in the browser.
+
+> [!IMPORTANT]
+> The `ur` command runs _only_ when you are running it from inside the `_ur` directory.
 
 Additionally, URSYS is built on NodeJS and implements **run scripts** wherever you see a **package.json** file. As a user, though, you will use run scripts on from the root directory's package.json or within the NodeJS applications you develop yourself.
 * `npm run example` compiles a webapp and serves it
