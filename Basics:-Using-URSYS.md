@@ -18,25 +18,29 @@ The rest of the commands are implemented in the folders within `_ur_addons` that
 
 loki net webplay midi comment parse graph sqlite jsplay
 
-#### SIMPLE TESTS
+SIMPLE TESTS
 * `ur loki` - test implementation of a LokiJS command line tool
 * `ur parse` - test suite for parsing using peggy.js
 * `ur graph` - test suite for parsing graphs using peggy.js
 * `ur sqlite` - test suite for using sqlite3
 
-#### CLIENT SERVER TESSTS
+CLIENT SERVER TESSTS
 * `ur midi` - spins up a web server that provides a simple MIDI piano keyboard.
 * `ur net` - test apps for URSYS Messaging
 
-#### CODE PLAYGROUNDS
+CODE PLAYGROUNDS
 * `ur jsplay` - Dynamically finds and runs NodeJS scripts, rerunning them on save. Useful for trying out stuff.
 * `ur webplay` - Dynamically finds and runs NodeJS and Web Browser scripts, implementing 'live reload' in the browser.
 
-#### NODEJS RUN SCRIPTS
-Additionally, URSYS is built on NodeJS and implements **run scripts** wherever you see a **package.json** file. As a user, though, you will use run scripts on from the root directory's package.json or within the NodeJS applications you develop yourself. 
+NODEJS RUN SCRIPTS
+* Additionally, URSYS is built on NodeJS and implements **run scripts** wherever you see a **package.json** file. As a user, though, you will use run scripts on from the root directory's package.json or within the NodeJS applications you develop yourself. 
 
+### Developing Code
 
-### Directory Structure
+tbd
+
+---
+### Reference: Directory Structure
 
 The root directory contains:
 
