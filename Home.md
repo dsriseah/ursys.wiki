@@ -9,7 +9,7 @@ Welcome to the URSYS Wiki! This is a work in progress, driven by questions from 
 
 </details>
 
-<details>
+<details open>
 <summary>Overall Code Design</summary>
 
 * [[Overview of URSYS Goals]]
@@ -18,7 +18,7 @@ Welcome to the URSYS Wiki! This is a work in progress, driven by questions from 
 
 </details>
 
-<details>
+<details open>
 <summary>Technical Overviews and Guides</summary>
 
 * [[URSYS Core Build Framework]] 
