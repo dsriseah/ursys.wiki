@@ -1,6 +1,6 @@
 To install the URSYS Build Framework, you'll need to have `git` and `nvm` already installed as per the [[Installation]] docs.
 
-### 1. Clone Repo and Initial Setup
+### 1. Clone Repo and Prepare Project
 
 1. Open a terminal window, then  `cd` to your developer directory, then `clone git@github.com:dsriseah/ursys.git`.
 2. In the terminal `mv ursys.code-workspace-example ursys.code-workspace`
@@ -46,7 +46,9 @@ You can also try the URSYS command runner `ur`, which you can get to from the `_
 > [!TIP]
 > If it doesn't work, check that you opened the project via the .code-workspace file you copied in step 1. 
 
-There are several URSYS "addons" that live in the `_ur_addons` directory. Try running `ur midi` for an example MIDI piano browser app.
+There are several URSYS "addons" that live in the `_ur_addons` directory. 
+* Try running `ur midi` for an example MIDI piano browser app.
+* Try running `ur net start` in one terminal window, make another terminal window and run `ur net hosts` then `ur net stop`.
 
 
 > [!Note]
