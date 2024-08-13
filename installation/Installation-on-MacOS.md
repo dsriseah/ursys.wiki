@@ -46,7 +46,9 @@ You can also try the URSYS command runner `ur`, which you can get to from the `_
 > [!TIP]
 > If it doesn't work, check that you opened the project via the .code-workspace file you copied in step 1. 
 
-There are several URSYS "addons" that live in the `_ur_addons` directory. Try running `ur midi` for an example MIDI piano browser app.
+There are several URSYS "addons" that live in the `_ur_addons` directory. 
+* Try running `ur midi` for an example MIDI piano browser app.
+* Try running `ur net start` in one terminal window, make another terminal window and run `ur net hosts` then `ur net stop`.
 
 
 > [!Note]
