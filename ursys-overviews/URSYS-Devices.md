@@ -115,7 +115,7 @@ A controller app can send data whenever it feels like it, and the system will bu
 A client that wants to receive control data from a device creates a **device subscription** by providing three functions that **select**, **quantify** and optionally **notify** of changes. This allows you to logically define the conditions that you require for a controller to be considered **active** as well as be informed with the condition is no longer met.
 
 After you create the subscription, you receive a **controller object** that allows you to read/write the device as well as unsubscribe.
-```ts
+``` ts
 // define filters
 const selectify = device => device.meta.uclass = "Sim";
 const quantify = selectedDeviceList => selectedDeviceList
@@ -133,7 +133,7 @@ const controller = getController();
 // expose controller methods
 const { getInputs, putOutputs, getChanges } = controller;
 // read inputs every 500 ms
-setInterval(()=>console.log(getInputs()),500);
+setInterval( () => console.log(getInputs()),500);
 ```
 There are two main ways to read inputs:
 - `getInputs()` reads the complete list of control objects
