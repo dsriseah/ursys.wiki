@@ -41,7 +41,7 @@ curl -4 icanhazip.com          # shows me my public IPv4 address (e.g. 165.22.37
 
 > [!TIP]
 > Here's the list of **systemctl** commands:
-> `stop` `start` `restart` `reload` `disable` `enable`
+> `stop` `start` `restart` `reload` `disable` `enable` `reboot`
 
 Here the host files will be in 'ursys_dsri_xyz/html', with permissions set correctly. Make sure who are logged in at the superuser, not root (use `whoami` to see). Also not that `chown` is on `/html` and `chmod` is not below!
 ```
@@ -192,7 +192,7 @@ Now, you can open the folder! If there's a workspace select that!
 
 ## Appendix: Enabling the Firewall
 
-TBD or moved to [[Guide: Securing URSYS]]
+Moved to [[Guide: Securing URSYS]]
 
 
 
