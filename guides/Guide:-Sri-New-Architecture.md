@@ -165,3 +165,12 @@ There are the application-specific modules that fall into five general classes. 
 
 - **ViewCore** modules implement the **user interface** using a "thin client" approach working on sets of data received from AppCore modules. They may also draw on the AppState module to figure out what to draw or how to draw it. ViewCore modules maintain their own UI-specific state, which is derived from other data sources independently because UI frameworks convert data into technology-dependent values (e.g. data is a number, but the UI uses strings to display and receive input). To do its work, ViewCore (1) subscribes itself to updates from either DataCore or AppCore modules to know when to **render** and (2) converts user events into data that is dispatched as an **operation** to AppCore, which talks to relevant DataCore and state modules that fire a notification that triggers (1). A ViewCore is largely code that intercepts events and converts them into operations..that's all. 
 
+---
+
+## Further Reading
+
+* [[Using DataCore]]
+* [[Using AppCore]]
+* [[Using PhaseMachine]]
+* [[Using URSYS Messages]]
+* [[Using React with URSYS]]
