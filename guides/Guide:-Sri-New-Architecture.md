@@ -172,5 +172,6 @@ There are the application-specific modules that fall into five general classes. 
 * [[Using DataCore]]
 * [[Using AppCore]]
 * [[Using PhaseMachine]]
+* [[Using EventMachine]]
 * [[Using URSYS Messages]]
 * [[Using React with URSYS]]
