@@ -161,7 +161,7 @@ There are the application-specific modules that fall into five general classes. 
 
 - **AppCore** modules implement code that can be triggered by user actions, implementing and managing **operations**. This is where application state and application logic live. An AppCore can import multiple Datacore and Feature modules to control them. The SNA naming convention is to prefix with `ac` as in `ac-agents.ts`. Writing an AppCore module is not easy, because you must design the API such that it doesn't conflict with other AppCores. 
 
-#### LAYER 5 - VIEWMODEL and VIEW PATTERNS
+#### LAYER 4 - VIEWMODEL and VIEW PATTERNS
 
 Introducing **ViewCore**! Previously, only AppCore modules were allowed to talk to both View components (e.g. React) and DataCore. However, this made them too unwieldy. ViewCore replaces this. The main reason for this separation is to allow the SNA app to **run headless**; up to AppCore, everything is pure data and data manipulation. Different ViewCore and View modules can implement different rendering approaches without changing previous layers.
 
