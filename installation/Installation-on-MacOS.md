@@ -50,8 +50,4 @@ There are several URSYS "addons" that live in the `_ur_addons` directory.
 * Try running `ur midi` for an example MIDI piano browser app.
 * Try running `ur net start` in one terminal window, make another terminal window and run `ur net hosts` then `ur net stop`.
 
-
-> [!Note]
-> **What does the code-workspace do when you open an integrated terminal?**
-> The provided `.code-workspace` has custom terminal profiles that are helpful for forcing MacOS into x86 compatibility mode. It also runs a script in `.vscode/vsenv` that detects your current architecture and node version and temporarily adds the `./` path to the end of your shell `PATH` environment variable, so you can type `ur` instead of `./ur` while inside the `_ur` directory. This **only affects integrated terminals**; your non-VSCode terminal will not be affected.
-> The origin of this system is from helping less technical users know what their environment is for help in reporting bugs.
+For more introductory detail, see [[Basics: Using URSYS]]
