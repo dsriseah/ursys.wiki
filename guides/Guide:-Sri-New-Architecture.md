@@ -1,9 +1,12 @@
-> [!INFO]
-> [XNA](https://en.wikipedia.org/wiki/Microsoft_XNA) was a modular realtime game architecture that was available on Microsoft Windows for the C# programming language. In honor of this, URSYS-based apps can follow a similar pattern are labeled as **SNA** which stands for _Sri's New Architecture_ or _SNA is Not an Acronym_.  This is a pattern and code style.
+BACKGROUND
 
-## ABSTRACT STUFF
+[XNA](https://en.wikipedia.org/wiki/Microsoft_XNA) was a modular realtime game architecture that was available on Microsoft Windows for the C# programming language. In honor of this, URSYS-based apps can follow a similar pattern are labeled as **SNA** which stands for _Sri's New Architecture_ or _SNA is Not an Acronym_.  This is a pattern and code style.
 
-In general, SNA-style apps are a subset of URSYS; not all apps that make use of URSYS are SNA. An SNA app is generally on that has the following qualities:
+## What is the Purpose of SNA?
+
+In general, SNA-style apps are a subset of URSYS; not all apps that make use of URSYS are SNA. 
+
+An SNA app has the following criteria to help create organized yet flexible codebase:
 
 - **realtime**, with steps measured in frame times (16ms to 67ms per frame) using a game loop.
 - **modularity** along game- and app-related fault lines, using industry-standard terms and nomenclature as much as possible, to maintain separation of concerns between data, state, operations, and view.
@@ -14,8 +17,8 @@ In general, SNA-style apps are a subset of URSYS; not all apps that make use of 
 
 URSYS is intended to provide support modules of the lower layers to help implement control and dataflow in the form of classes and utility modules. 
 
-## IMPLEMENTING A MAIN GAME LOOP
-_control, realtime_
+## SNA Game Loops
+_criteria: control, realtime, pluggable_
 
 URSYS provides the **PhaseMachine** class to implement game loops that have named "phases" that correspond to typical operations. For example, a simple game loop looks like this:
 
@@ -29,10 +32,10 @@ graph LR
   F --> G[RENDER UI]
   G --> A
 ```
-You can define arbitrary phases that can be "hooked" by your components as the game loop is executed, and you can be assured that each phase completes its computation before the next one is run. This allows you to assume that game state is updated in a predictable fashion. 
+You can define arbitrary phases that can be "hooked" by your components as the game loop is executed, and you can be assured that each phase completes its computation before the next one is run. This allows you to assume that game state is updated in a predictable fashion. See the [PhaseMachine](#pattern-4-using-pubsub-notifications-with-eventmachine) description below for more detail.
 
-## USING DIFFERENT INVOCATION PATTERNS
-_control, modularity_
+## SNA Invocation Patterns
+_criteria: control, modularity_
 
 URSYS supports four kinds of **programmatic invocation**:
 
@@ -41,7 +44,10 @@ URSYS supports four kinds of **programmatic invocation**:
 - URSYS EventMachine class for pub/sub notification events
 - URSYS PhaseMachine class for synchronize execution of groups of related functions
 
+> [!Note]
 > A special case is the **command-line invocation** that is provided by URSYS AddOns. An AddOn can both probide the programmatic invocation methods as a module so it can be used like that, but AddOns can also include a CLI interface to provide related utilities. 
+
+#### Pattern 1: Using Javascript Modules
 
 You're likely already familiar with **importing modules** using the `import` syntax, which couples code modules together in a direct dependency. This is how you implement a library API.
 ```ts
@@ -56,6 +62,8 @@ export {
   Render, // draw all renderpasses
 }
 ```
+
+#### Pattern 2: Using Messages through `Endpoint`
 
 To get around direct dependencies, the **Endpoint** class allows you to define sets of messages for convenient communication without needing to import a module directly. While not as fast as a direct invocation of code using direct imports, it's useful for signaling more infrequent user-triggered updates. This is supported both for local calls and for network-wide calls, using _channels_.
 
@@ -73,6 +81,8 @@ EP.netCall('NET:SOME_MESSAGE', { foo: 'bar' }).then( data => {
   console.log('My message call returned',data);
 });
 ```
+
+#### Pattern 3: Using Lifecycle Hooks with `PhaseMachine`
 
 If you want to control the order of operations, the **PhaseMachine** class allows you to define "PhaseGroups" of "Phases", which are defined as soon as the program starts up. A method is provided to "hook" into a particular machine and phase name, so _any_ module in an SNA app can be guaranteed that a chunk of code is run after previous operations has completed. This is useful not only for initialization, but also for repetitive game loops. This code is pretty fast which makes it suitable for tight realtime game loops.
 
@@ -93,6 +103,8 @@ function StartGameLoop() {
 }
 ```
 
+#### Pattern 4: Using Pub/Sub Notifications with `EventMachine`
+
 If you want better performance or prefer to couple dataflow between modules, the **EventMachine** class implements a basic pub/sub. It's loosely modeled on the NodeJS `EventEmitter class`. Note that this is not the same as a UI event, which contains UI-related context that is not necessary. 
 
 ```ts
@@ -112,8 +124,8 @@ export {
 }
 ```
 
-## TYPES OF MODULES
-_modularity, hierarchical, _predictabilty_
+## SNA Module Hierarchical Patterns
+_criteria: modularity, hierarchical, predictability, pluggable_
 
 In an SNA app, dependencies between modules are carefully controlled, generally starting with the most primitive to more specialized. The general rule of thumb is **import from lower levels, never from peer or higher levels**. 
 
