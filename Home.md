@@ -47,6 +47,7 @@ Welcome to the URSYS Wiki! This is a work in progress, driven by questions from 
 <details>
 <summary>Other Standards and Practice</summary>
 
+* [[Guide: Sri New Architecture]]
 * [[Guide: Codestyle]]
 * [[Guide: Reporting Bugs]]
 * [[Guide: Scoping Features]]
