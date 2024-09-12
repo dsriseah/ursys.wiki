@@ -125,7 +125,7 @@ _criteria: modularity, hierarchical, predictability, pluggable_
 
 In an SNA app, dependencies between modules are carefully controlled, generally starting with the most primitive to more specialized. The general rule of thumb is **import from lower levels, never from peer or higher levels**. 
 
-A subtler requirement is that higher-level modules should **use the semantics of lower-level modules** instead of expecting them to directly understand them. For example, a user interface that sends a DOM HTMLElement or EventTarget object to a lower level manager is creating unintended coupling and complexit. It's the responsibility of the higher-level module translate its data _downward_. As lower-level modules never directly call higher-level modules except through URMessage or EventMachine
+A subtler requirement is that higher-level modules should **use the semantics of lower-level modules** instead of expecting them to directly understand them. For example, a user interface that sends a DOM HTMLElement or EventTarget object to a lower level manager is creating unintended coupling and complexity. It's the responsibility of the higher-level module translate its data _downward_. As lower-level modules never directly call higher-level modules except through URMessage or EventMachine
 
 #### LAYER 0 - OPERATING SYSTEM MODULES
 
