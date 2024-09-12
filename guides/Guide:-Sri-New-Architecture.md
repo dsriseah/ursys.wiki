@@ -13,8 +13,6 @@ An SNA app has the following criteria to help create organized yet flexible code
 - **hierarchical** in declaration module dependencies, with distinct primitive layers supporting higher level layers to avoid cross talk.
 - **predictable** by using URSYS modules and style conventions to infer what's happening when. URSYS also uses distinct naming patterns to make it easy to find specific aspects of a SNA program's operation. 
 
-URSYS is intended to provide support modules of the lower layers to help implement control and dataflow in the form of classes and utility modules. 
-
 ## SNA Game Loops
 _criteria: control, realtime, pluggable_
 
