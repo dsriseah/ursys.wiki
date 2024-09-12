@@ -45,7 +45,7 @@ URSYS supports four kinds of **programmatic invocation**:
 
 #### Pattern 1: Using Javascript Modules
 
-You're likely already familiar with **importing modules** using the `import` syntax, which couples code modules together in a direct dependency. This is how you implement a library API.
+You're likely already familiar with **importing modules** using the `import` syntax, which couples code modules together in a direct dependency. You then `export` your API for use by other ES modules. 
 ```ts
 // non-working example demonstrating syntax
 import { RenderPass } from 'class-renderpass.ts';
@@ -58,6 +58,7 @@ export {
   Render, // draw all renderpasses
 }
 ```
+See [[Guide: Codestyle]] for conventions that SNA-style apps currently use.
 
 #### Pattern 2: Using Messages through `Endpoint`
 
