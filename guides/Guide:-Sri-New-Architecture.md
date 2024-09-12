@@ -11,7 +11,7 @@ An SNA app has the following criteria to help create organized yet flexible code
 - **control** in terms of **dataflow** (using one of three URSYS data conventions), and in **execution order** (controlled by URSYS lifecycle conventions) to implement a typical gameloop
 - **pluggable** in terms of freely adding/removing feature that configure themselves based on the existing data and lifecycle conventions. 
 - **hierarchical** in declaration module dependencies, with distinct primitive layers supporting higher level layers to avoid cross talk.
-- **predictable** by using URSYS modules and style conventions to infer what's happening when. URSYS also uses distinct naming patterns to make it easy to find specific aspects of a SNA program's operation. 
+- **predictable** by using URSYS modules and style conventions to infer what's happening when. SNA defines naming patterns to make it easy to understand a conforming codebase's organization.
 
 ## SNA Game Loops
 _criteria: control, realtime, pluggable_
