@@ -1,21 +1,20 @@
-> [!INFO]
-> [XNA](https://en.wikipedia.org/wiki/Microsoft_XNA) was a modular realtime game architecture that was available on Microsoft Windows for the C# programming language. In honor of this, URSYS-based apps can follow a similar pattern are labeled as **SNA** which stands for _Sri's New Architecture_ or _SNA is Not an Acronym_.  This is a pattern and code style.
+[XNA](https://en.wikipedia.org/wiki/Microsoft_XNA) was a modular realtime game architecture that was available on Microsoft Windows for the C# programming language. **SNA** stands for _Sri's New Architecture_ or _SNA is Not an Acronym_, in homage to the original.
 
-## ABSTRACT STUFF
+## What is the Purpose of SNA?
 
-In general, SNA-style apps are a subset of URSYS; not all apps that make use of URSYS are SNA. An SNA app is generally on that has the following qualities:
+In general, SNA-style apps are a subset of URSYS; not all apps that make use of URSYS are SNA. 
+
+An SNA app has the following criteria to help create organized yet flexible codebase:
 
 - **realtime**, with steps measured in frame times (16ms to 67ms per frame) using a game loop.
 - **modularity** along game- and app-related fault lines, using industry-standard terms and nomenclature as much as possible, to maintain separation of concerns between data, state, operations, and view.
 - **control** in terms of **dataflow** (using one of three URSYS data conventions), and in **execution order** (controlled by URSYS lifecycle conventions) to implement a typical gameloop
 - **pluggable** in terms of freely adding/removing feature that configure themselves based on the existing data and lifecycle conventions. 
-- **hierarchical** in declaration module dependencies, with distinct primitive layers supporting higher level layers to avoid cross talk.
-- **predictable** by using URSYS modules and style conventions to infer what's happening when. URSYS also uses distinct naming patterns to make it easy to find specific aspects of a SNA program's operation. 
+- **hierarchical** in structuring module dependencies, with distinct primitive layers supporting higher level layers to avoid cross talk.
+- **predictable** by using URSYS modules and style conventions to infer what's happening when. SNA defines naming patterns to make it easy to understand a conforming codebase's organization.
 
-URSYS is intended to provide support modules of the lower layers to help implement control and dataflow in the form of classes and utility modules. 
-
-## IMPLEMENTING A MAIN GAME LOOP
-_control, realtime_
+## SNA Game Loops
+_criteria: control, realtime, pluggable_
 
 URSYS provides the **PhaseMachine** class to implement game loops that have named "phases" that correspond to typical operations. For example, a simple game loop looks like this:
 
@@ -29,10 +28,10 @@ graph LR
   F --> G[RENDER UI]
   G --> A
 ```
-You can define arbitrary phases that can be "hooked" by your components as the game loop is executed, and you can be assured that each phase completes its computation before the next one is run. This allows you to assume that game state is updated in a predictable fashion. 
+You can define arbitrary phases that can be "hooked" by your components as the game loop is executed, and you can be assured that each phase completes its computation before the next one is run. This allows you to assume that game state is updated in a predictable fashion. See the [PhaseMachine](#pattern-4-using-pubsub-notifications-with-eventmachine) description below for more detail.
 
-## USING DIFFERENT INVOCATION PATTERNS
-_control, modularity_
+## SNA Invocation Patterns
+_criteria: control, modularity_
 
 URSYS supports four kinds of **programmatic invocation**:
 
@@ -41,9 +40,12 @@ URSYS supports four kinds of **programmatic invocation**:
 - URSYS EventMachine class for pub/sub notification events
 - URSYS PhaseMachine class for synchronize execution of groups of related functions
 
+> [!Note]
 > A special case is the **command-line invocation** that is provided by URSYS AddOns. An AddOn can both probide the programmatic invocation methods as a module so it can be used like that, but AddOns can also include a CLI interface to provide related utilities. 
 
-You're likely already familiar with **importing modules** using the `import` syntax, which couples code modules together in a direct dependency. This is how you implement a library API.
+#### Pattern 1: Using Javascript Modules
+
+You're likely already familiar with **importing modules** using the `import` syntax, which couples code modules together in a direct dependency. You then `export` your API for use by other ES modules. 
 ```ts
 // non-working example demonstrating syntax
 import { RenderPass } from 'class-renderpass.ts';
@@ -56,6 +58,9 @@ export {
   Render, // draw all renderpasses
 }
 ```
+See [[Guide: Codestyle]] for conventions that SNA-style apps currently use.
+
+#### Pattern 2: Using Messages through `Endpoint`
 
 To get around direct dependencies, the **Endpoint** class allows you to define sets of messages for convenient communication without needing to import a module directly. While not as fast as a direct invocation of code using direct imports, it's useful for signaling more infrequent user-triggered updates. This is supported both for local calls and for network-wide calls, using _channels_.
 
@@ -73,6 +78,8 @@ EP.netCall('NET:SOME_MESSAGE', { foo: 'bar' }).then( data => {
   console.log('My message call returned',data);
 });
 ```
+
+#### Pattern 3: Using Lifecycle Hooks with `PhaseMachine`
 
 If you want to control the order of operations, the **PhaseMachine** class allows you to define "PhaseGroups" of "Phases", which are defined as soon as the program starts up. A method is provided to "hook" into a particular machine and phase name, so _any_ module in an SNA app can be guaranteed that a chunk of code is run after previous operations has completed. This is useful not only for initialization, but also for repetitive game loops. This code is pretty fast which makes it suitable for tight realtime game loops.
 
@@ -93,6 +100,8 @@ function StartGameLoop() {
 }
 ```
 
+#### Pattern 4: Using Pub/Sub Notifications with `EventMachine`
+
 If you want better performance or prefer to couple dataflow between modules, the **EventMachine** class implements a basic pub/sub. It's loosely modeled on the NodeJS `EventEmitter class`. Note that this is not the same as a UI event, which contains UI-related context that is not necessary. 
 
 ```ts
@@ -112,12 +121,12 @@ export {
 }
 ```
 
-## TYPES OF MODULES
-_modularity, hierarchical, _predictabilty_
+## SNA Module Hierarchical Patterns
+_criteria: modularity, hierarchical, predictability, pluggable_
 
 In an SNA app, dependencies between modules are carefully controlled, generally starting with the most primitive to more specialized. The general rule of thumb is **import from lower levels, never from peer or higher levels**. 
 
-A subtler requirement is that higher-level modules should **use the semantics of lower-level modules** instead of expecting them to directly understand them. For example, a user interface that sends a DOM HTMLElement or EventTarget object to a lower level manager is creating unintended coupling and complexit. It's the responsibility of the higher-level module translate its data _downward_. As lower-level modules never directly call higher-level modules except through URMessage or EventMachine
+A subtler requirement is that higher-level modules should **use the semantics of lower-level modules** instead of expecting them to directly understand them. For example, a user interface that sends a DOM HTMLElement or EventTarget object to a lower level manager is creating unintended coupling and complexity. It's the responsibility of the higher-level module translate its data _downward_. As lower-level modules never directly call higher-level modules except through URMessage or EventMachine
 
 #### LAYER 0 - OPERATING SYSTEM MODULES
 
@@ -147,11 +156,27 @@ There are the application-specific modules that fall into five general classes. 
 
 - **AppState** modules are used for **sequencing** application operations, display and control modes, and centralizing state that is related to how the application looks and behaves. This is more primal that DataCore or AppCore modules. This is typically a global module or entry-point for related modules. This centralizes the logic for broad control of the SNA application for (1) what screen is being shown, (2) what input is allowed, (3) providing management feature for sequences of operations that take time or require error handling and (4) handling sets of selections, highlighted items, focus, etc. Some AppState might be persisted (e.g. 'last loaded file') so it's available on restart of the SNA app. Note that AppState should not use UI-specific data structures to maintain adherence to _hierarchy_ and _modularity_ concerns as UI (through ViewCore) is a much higher-level module.
 
-- **DataCore** modules are the lowest-level module, managing **runtime data collections**. They are intended to be universally importable by subsequent modules in this list. They handle model data and directly-derived model data (e.g lookup tables). Most critically, they are the "single source of truth" and are therefor the only source of **notifications** related to data updates through URSYS Messaging or an EventMachine. Datacores are also are responsible for implementing data persistence, making use of LAYER 2 services. The SNA module naming convention is to use the prefix `dc` as in `dc-agents.ts`. 
+- **DataCore** modules are the lowest-level module, managing **runtime data collections**. They are intended to be universally importable by subsequent modules in this list. They handle model data and directly-derived model data (e.g lookup tables). Most critically, they are the "single source of truth" and are therefor the only source of **notifications** related to data updates through URSYS Messaging or an EventMachine. Datacores are also are responsible for implementing data persistence, making use of LAYER 2 services. The SNA module naming convention is to use the prefix `dc` as in `dc-agents.ts`. It's similar to the "Model" of the MVC or MVVM pattern.
 
 - **Feature** modules implement **application subsystems** in as standalone a manner as possible. They are generally data-driven and have specific datacore modules associated with them. The SNA convention is to give the module a unique system-level noun (e.g. `renderer`, `screen`) with the optional suffix `-manager` or `-mgr` depending on whether the module represents an Object or manages sets of Objects of the same class.
 
-- **AppCore** modules implement code that can be triggered by **user actions** and manage **operations** purely with application logic with its own state. This is where the operational logic is centralized, allowed to control all lower levels in the SNA module hierarchy. An AppCore can import multiple Datacore and Feature modules to control them. The SNA naming convention is to prefix with `ac` as in `ac-agents.ts`. Writing an AppCore module is not easy, because you must design the API such that it doesn't conflict with other Appcores. AppCore modules are also the most tightly-coupled with **user interface** because the set of operations are user driven; for general application control the Features are the appropriate place to put that API. **AppCore is the only module allowed to talk to both DataCore and ViewCore**; it's the bridge module.
+- **AppCore** modules implement code that can be triggered by user actions, implementing and managing **operations**. This is where application state and application logic live. An AppCore can import multiple Datacore and Feature modules to control them. The SNA naming convention is to prefix with `ac` as in `ac-agents.ts`. Writing an AppCore module is not easy, because you must design the API such that it doesn't conflict with other AppCores. 
 
-- **ViewCore** modules implement the **user interface** using a "thin client" approach working on sets of data received from AppCore modules. They may also draw on the AppState module to figure out what to draw or how to draw it. ViewCore modules maintain their own UI-specific state, which is derived from other data sources independently because UI frameworks convert data into technology-dependent values (e.g. data is a number, but the UI uses strings to display and receive input). To do its work, ViewCore (1) subscribes itself to updates from either DataCore or AppCore modules to know when to **render** and (2) converts user events into data that is dispatched as an **operation** to AppCore, which talks to relevant DataCore and state modules that fire a notification that triggers (1). A ViewCore is largely code that intercepts events and converts them into operations..that's all. 
+#### LAYER 4 - VIEWMODEL and VIEW PATTERNS
 
+Introducing **ViewCore**! Previously, only AppCore modules were allowed to talk to both View components (e.g. React) and DataCore. However, this made them too unwieldy. ViewCore replaces this. The main reason for this separation is to allow the SNA app to **run headless**; up to AppCore, everything is pure data and data manipulation. Different ViewCore and View modules can implement different rendering approaches without changing previous layers.
+
+- **ViewCore** helper modules implement the **user interface glue code** that mediates UI-initiated actions with AppCore modules. ViewCore modules are the **only** modules that can talk **up and down** as a "bridge" between (1) AppCore and (2) View. It's similar to the "Controller" in the MVC pattern. ViewCore modules maintain their own UI-specific states and hook into View, so complex state changes can be **centrally managed** outside of the View components. which is derived from other data sources independently because UI frameworks convert data into technology-dependent values (e.g. data is a number, but the UI uses strings to display and receive input). To do its work, ViewCore (1) subscribes itself to updates from either DataCore or AppCore modules to know when to **render** and (2) converts user events into data that is dispatched as an **operation** to AppCore, which talks to relevant DataCore and state modules that fire a notification that triggers (1). The SNA naming convention is to use the `vc-` prefix. 
+
+- **View** modules are the **UI- or platform-specific** modules. They interface only with their ViewCore helper modules for data-related input and rendering, and AppState for state-related conditional input and rendering. In the ideal case, a View (e.g. UI component like React) imports a ViewCore to augment all its operations as a "helper" so the component code is as **uncluttered** as possible (e.g. a thin client). A single ViewCore module can serve multiple components. There is no SNA naming convention for View modules, as UI frameworks tend to have their own. 
+
+---
+
+## Further Reading
+
+* [[Using DataCore]]
+* [[Using AppCore]]
+* [[Using PhaseMachine]]
+* [[Using EventMachine]]
+* [[Using URSYS Messages]]
+* [[Using React with URSYS]]
