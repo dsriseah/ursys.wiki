@@ -1,8 +1,5 @@
-This document describes the philosophy behind the design of URSYS to support a particular target audience of developers.
 
-URSYS is a build framework for web applications of medium complexity and speed, primarily used by people for whom programming is not their main job. Our target developers tend to be teachers, researchers, designers, and experimenters who **do not have** a support team CI/CD, separate quality assurance, or release management. 
-
-We also try to accommodate developers who are not interested in the deep guts of computer programming theory by relying on simple data structures and concepts that map well to "one program" rather than a constellation of servers and services to manage. 
+URSYS is a "build framework" for web applications for individuals unfamiliar with program development as part of their job. Instead of pursuing a "no-code" approach, though, the URSYS framework instead tries to **introduce programming concepts** using a so-called "literate" or "fluent" approach that is more like learning how to write a good essay than memorizing the mechanics of programming; the URSYS doctrine is at heart **human-centered** and **principles-first**. 
 
 The developer experience goal is to provide **immediate gratification and feedback in the development cycle**:
 
@@ -10,7 +7,9 @@ The developer experience goal is to provide **immediate gratification and feedba
 - "I can modify the source code as the program runs results in instant feedback"
 - "I can understand data structures and infer how the program works without 10 years of programming experience plus a CS degree"
 
-## Working Constraints
+I try our best to provide solid patterns that are easy to read and reason about, with full access to the source code within a single monorepo. This is a codebase that is intended to be the common framework for sharing code with others, and learning how it works. 
+
+## Historical Working Constraints
 
 URSYS grew out of meeting the software needs of **Learning Sciences research grants** which affects many of its operational decisions. For example, the tools and commands are frequently used by by **research primary investigators** and **graduate students** in live sessions with study participants, and it's important that the tools can be used without special knowledge of server administration or software development beyond the absolutely minimum. 
 
