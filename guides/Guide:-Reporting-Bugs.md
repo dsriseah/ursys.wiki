@@ -1,4 +1,19 @@
-## Good Bug Reports Start As Github Issues
+#### Text for Github Issue Template
+```
+Please answer these questions:
+
+1. What you tried to DO.
+2. What you EXPECTED to see.
+3. What you saw INSTEAD with screenshot, camera phone pic, exact error message
+4. The verified BRANCH NAME you are using (screenshot of 'git status' output)
+
+Optionally, the following is also helpful:
+
+5. Any WORKAROUND you discovered to get around the problem
+6. How the bug PREVENTS you from in your current TASK
+```
+
+## Bug Reporting Guidelines 
 
 Bug reports should be entered as a Github Issue with the title "BUG: [description]" and include just three elements:
 
