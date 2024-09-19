@@ -9,12 +9,12 @@ Bug reports should be entered as a Github Issue with the title "BUG: [descriptio
 Additionally, you can provide:
 
 4. a **workaround** you found to get around the bug
-5. how **critical** the bug is to your workflow
+5. how it **prevents** you from doing something with the software
 
 >[!TIP]
 > It is most important to provide (3) **detailed steps** to **reproduce the bug**. Secondarily, the **screen shot** of the bug (**camera phone pictures** is OK too) along with any **error messages** seen. 
 
-If you want to be an excellent bug reporter, **stick to the first three items**. It is enough to provide the steps to reproduce the bug and describe what you expected to happen instead. 
+**Stick to the first three items**. It is enough to provide the steps to reproduce the bug and describe what you expected to happen instead. 
 
 If you want to be a super-awesome bug reporter, **create the issue yourself in the repo**. This is where they should go; the person who takes on the issue may rename or reformat it, but you have saved them the trouble of transcribing your verbal report or copy/pasting bits of text from another source. 
 
