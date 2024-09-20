@@ -1,4 +1,4 @@
-[XNA](https://en.wikipedia.org/wiki/Microsoft_XNA) was a modular realtime game architecture that was available on Microsoft Windows for the C# programming language. **SNA** stands for _Sri's New Architecture_ or _SNA is Not an Acronym_, in homage to the original.
+[XNA](https://en.wikipedia.org/wiki/Microsoft_XNA) was a modular realtime game architecture that was available on Microsoft Windows for the C# programming language. **SNA** stands for _Sri's New Architecture_ or _SNA is Not an Acronym_, in homage to the original. For more conservative spaces, it can also be referred to as the URSYS _Simple New Architecture_.
 
 ## What is the Purpose of SNA?
 
