@@ -64,6 +64,6 @@ Welcome to the URSYS Wiki! This is a work in progress, driven by questions from 
 </details>
 
 ## Questions?
-
-- [@dsri Mastodon](https://opalstack.social/@dsri).
-- [@dsri Bluesky](https://bsky.app/profile/dsri.bsky.social)
+- Post in [Discussions](https://github.com/dsriseah/ursys/discussions)
+- DM on [@dsri Mastodon](https://opalstack.social/@dsri).
+- DM [@dsri Bluesky](https://bsky.app/profile/dsri.bsky.social)
