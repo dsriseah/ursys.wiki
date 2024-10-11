@@ -17,7 +17,7 @@ We have standardized on **Visual Studio Code** (VSCODE) because it is free at th
 
 The Build Framework's target developer is an intermediate-level programmer who develops their code as they think-through their challenges, so our VSCODE build system implements "live linting", "format on save", and "hot module reloading" as much as possible. We generally do not implement CI/CD features or employ a rigorous regression testing workflow at this time. 
 
-The Live environment is dependent on configuration files that are tailored for day-to-day use, but you must **open the `.code-workspace` project file** to ensure runtime checks are working.
+The Live environment is dependent on configuration files that are tailored for day-to-day use when using Visual Studio Code. It's recommended that you use VSCode's **File -> Open Workspace** menu to load the `.code-workspace` project file for default configuration of the IDE.
 
 ## URSYS Build Framework Installation Instructions
 
