@@ -6,7 +6,7 @@ The URSYS Build Framework is the tooling that surround URSYS feature development
 
 There are two basic packages you need to have installed before using the URSYS Build Framework:
 
-- **Git** - For MacOS, this is done by executing the command `xcode-select --install` and accepting the dialogs. For Linux, see your distro's development package.
+- **Git** - For MacOS, this is done by executing the command `xcode-select --install` and accepting the dialogs. For Linux, see your distro's development tools package (e.g. `sudo apt-get install build-essential` for Ubuntu).
 - **Node Version Manager** - installed via script from official repo at https://github.com/nvm-sh/nvm by following the _Install & Update Script_ instructions in the README
 
 To run the server, it's recommended that the host computer has a minimum of 2GB free memory for development. On Linux systems, use the `free -m` command to check. If you are using remote editing with Visual Studio Code, you will need a minimum of 4GB for the remote server to be responsive.
