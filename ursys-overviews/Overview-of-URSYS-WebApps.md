@@ -90,6 +90,18 @@ function Dropdown() {
 }
 ```
 
+## AppCore (AC) Modules
 
-* **App State** - runtime data structure that model the current state of the application's operation, such as global selections, current display mode, etc that affect operations. Handles operations relating to changing state and keeping track of affected systems.
-* **App Core** - runtime data structures that model the operation of the application itself, independent of other kinds of data, in support of user operations and sequencing of multi-step operations. An App Core module exposes "action level" operations as a set of API methods and multi-step invocations, using App State to manage them. App Core modules are the only ones allowed to bridge Data and View.
+AppCore modules implement application-level operations. These kinds of operations are distinct from data operations and view manipulations. An AppCore module manages a specific application-level feature, maintaining the runtime data structures that model the operation of the application itself. Another was of thinking of this is that AppCore is like the "Controller" in MVC implementing business logic. In URSYS, the design is perhaps more similar to the "ViewModel" in MVVVM, as it is aware of the kind of **user operations** that are made accessible through a visual interface that can be clicked and manipulated at will. 
+
+AppCore modules exposes "action level" operations as a set of API methods, and provide the means to manage multi-step invocations. It essentially translates between user inputs (as captured by the View system in-use, like React) and converts them into either Data Operations (through DataCore) or changes that affect how the application looks and behaves. 
+
+Of all the *Core modules, only AppCore is allowed to bridge the divide been DataCore, ViewCore, and the UI system in use.
+
+Conceptually, there are two parts to an AppCore but the distinction is somewhat blurry:
+
+* **App Data** - runtime data structures that hold the "working data" needed to coordinate actions and customize the user experience. This data may be persisted to disk. For example, the "current loaded file", "hidden fields", "game clock" and other information are part of the parameters that are fed as input to various other modules.
+
+* **App State** - lower-level runtime data structures that control the appearance and available actions for application's operation, such as global selections, current display mode, etc. Handles operations relating to changing state and keeping track of affected systems.
+
+
