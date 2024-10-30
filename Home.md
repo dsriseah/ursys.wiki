@@ -14,7 +14,7 @@ Welcome to the URSYS Wiki! This is a work in progress, driven by questions from 
 
 * [[Overview of URSYS Goals]]
 * [[Overview of URSYS Architecture]]
-* [[Overview of URSYS WebApps]]
+* [[Overview of URSYS Separation of Concerns]]
 
 </details>
 
