@@ -16,12 +16,18 @@ A challenge for programmers is having a common set of concepts and principles wi
 
 Main Article: [[Overview of URSYS Separation of Concerns]].
 
-## Module Coordination
+## Module Hierarchy
 
 To make this all work seamlessly, there's a particular way that each type of module is declared as a dependency. 
 
 ```mermaid
 ```
 
-Main Article: [[Guide: Sri New Architecture (SNA)]]
+Main Article: [[Guide: Sri New Architecture (SNA)]] under [SNA Module Hierarchical Patterns](https://github.com/dsriseah/ursys/wiki/Guide:-Sri-New-Architecture-(SNA)#sna-module-hierarchical-patterns)
 
+## Module Calling Conventions
+
+```mermaid
+```
+
+Main Article: [[Guide: Sri New Architecture (SNA)]] under [SNA Invocation Patterns](https://github.com/dsriseah/ursys/wiki/Guide:-Sri-New-Architecture-(SNA)#sna-invocation-patterns)
