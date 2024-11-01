@@ -22,7 +22,7 @@ location /app/ {
   proxy_read_timeout 7200;  # 2 hours
 }
 ```
-3. **Restart nginx** by first testing the config with `nginx -t` then `systemctl nginx restart`
+3. **Restart nginx** by first testing the config with `nginx -t` then `systemctl restart nginx`
 
 ## Modifying the Express App for the Proxy
 
