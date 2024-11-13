@@ -34,13 +34,10 @@ Welcome to the URSYS Wiki! This is a work in progress, driven by questions from 
 <details>
 <summary>Developer Implementation Guides</summary>
 
-* [[Using DataCore]]
-* [[Using AppCore]]
-* [[Using AppStateMgr]]
+* [[Using Datasets]] 
 * [[Using PhaseMachine]]
 * [[Using URSYS Messages]]
 * [[Using React with URSYS]]
-
 
 </details>
 
