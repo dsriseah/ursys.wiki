@@ -6,13 +6,23 @@ The API for Datasets is exposed through the modules **sna-dataclient.ts** and **
 
 ## TODO LIST
 
-#### example-sna server.mts
-- [ ] loads sna-dataserver as SNA_MOD
-- [ ] invokes SNA_Start() 
 
-#### sna-dataserver.mts
-- [ ] exports SNA_MOD PreConfig and PreHook
-- [ ] enables 'SYNC:SRV_DATA' and 'SYNC:SRV_DSET'
+#### @run-sna.mts
+- [X] uses SNA to build a project directory
+- [X] SNA.Build() scans for .mts files for server
+- [X] SNA.Build() scans for .ts files for web client
+
+#### server.mts
+- [X] loads SNA server module
+- [X] invokes SNA.Start() 
+
+#### sna-node.mts
+- [X] registers sna-dataserver SNA_MOD
+- [X] implements SNA_Start() export as Start()
+
+#### sna-dataserver
+- [X] exports SNA_MOD PreHook for 'EXPRESS_READY'
+- [X] handles 'SYNC:SRV_DATA' and 'SYNC:SRV_DSET'
 - [ ] receives dataURI from configured project info
 - [ ] can load or generate manifest from dataURI
 - [ ] can initialize dataset from manifest
@@ -22,27 +32,34 @@ The API for Datasets is exposed through the modules **sna-dataclient.ts** and **
 - [ ] implements DATASET and DATA operations through protocol
 
 #### app.ts
+- [X] imports SNA client module
 - [ ] prompts for login creds
 - [ ] successfully authenticates websocket
 - [ ] receives dataURI, authToken from appserver
 - [ ] saves session dataURI, authToken, userID
-- [ ] loads sna-dataclient as an SNA_MOD
-- [ ] loads dc-comments as an SNA_MOD
-- [ ] invokes SNA_Start() to kick stuff off
+- [X] registers dc-comments as an SNA_MOD
+- [X] invokes SNA.Start() to kick stuff off
 
-#### sna-dataclient.ts
-- [ ] exports SNA_MOD PreHook 'NET:DATASET'
+#### sna-web.ts
+- [X] registers sna-dataclient as an SNA_MOD
+- [X] hook DOM_READY for SNA_NetConnect()
+- [X] hook NET_CONNECT for hot module reloading
+- [X] implements SNA_Start() export as Start()
+
+#### sna-dataclient
+- [X] exports SNA_MOD PreHook for 'NET_DATASET'
 - [ ] can get session dataURI
 - [ ] can submit session authToken to request dataset
-- [ ] can determine sync mode from response
+- [ ] can determine syncmode from response
 - [ ] can initialize dataset instance from getDataset()
-- [ ] sets SYNC:CLI_DATA sync protocl depending on sync mode
+- [ ] handle SYNC:CLI_DATA protocol conditionally syncmode
 - [ ] provides means to select dataset by dataURI
 - [ ] provides CRUDQ interface for dataset and its databins
 - [ ] provides eventmachine notify pubsub 
 
-#### dc-comments.ts
-- [ ] exports SNA_MOD PreHook 'LOAD_DATA'
+#### dc-comments
+- [X] exports SNA_MOD PreHook for 'LOAD_DATA'
+- [X] exports SNA_MOD PreConfig to receive GlobalConfig
 - [ ] select dataURI and open 'comments' ItemList 
 - [ ] provide methods for performing comment data manipulation
 - [ ] provide eventmachine notify pubsub
