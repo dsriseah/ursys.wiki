@@ -35,7 +35,7 @@ render the game world. There are several coordinate systems to manage.
   (up). This is a right-handed coordinate system, used for mapping a 2D X-Y
   plane and a Z-depth axis (negative Z is away from the viewer).
 
-CAMERAS - Viewport uses two kinds of cameras: Orthographic and Perspective.
+**CAMERAS** - Viewport uses two kinds of cameras: Orthographic and Perspective.
 
 * The **OrthographicCamera** defines `left`, `right`, `top`, `bottom`, `near`, and
   `far`clipping planes. The near and far planes define the range of distances. It
