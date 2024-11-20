@@ -45,6 +45,7 @@ Welcome to the URSYS Wiki! This is a work in progress, driven by questions from 
 <summary>Other Standards and Practice</summary>
 
 * [[Guide: Sri New Architecture (SNA)]]
+* [[Guide: CGI Coordinate Systems]]
 * [[Guide: Codestyle]]
 * [[Guide: Reporting Bugs]]
 * [[Guide: Scoping Features]]
