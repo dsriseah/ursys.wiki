@@ -2,13 +2,20 @@
 
 SNA is a **modular realtime webapp system** built on top of the **URSYS** core classes and build system. Its name is inspired by [XNA](https://en.wikipedia.org/wiki/Microsoft_XNA), a modular realtime game architecture that was available on Microsoft Windows for the C# programming language. 
 
-The goal of SNA is to simplify the deployment of webapps being developed within the root directory of a containing URSYS installation. URSYS is a monorepo that gitignores directories within its root directory that begin with `sna-`, `app-`, or `example-`. You can put your own npm project into a suitably-named **subrepo directory** (e.g. `sna-my-cool-game`) and develop it independently of URSYS. At the same time, you can also have access to the full source code of URSYS and expand it as you develop your applications, keeping all codebases relatively independent but also integrated together.
+So what's the big idea?
+- URSYS implements the core build tool and utility modules, while SNA builds a more opinionated structure on top of it.
+- The big win of SNA is that it becomes a much easier way to start up my opinionated message-based client-server web app architecture.
+- The second win of SNA is that it's designed for flexible event-driven development that is suitable for game-like applications.
+
+The goal of SNA is to simplify the deployment of webapps being developed within the root directory of a containing URSYS installation. 
 
 > [!NOTE]
 >
 > See [[SNA Module Patterns]] and [[FAQ: SNA]] pages for additional information.
 
 ## Structure of an SNA Application
+
+An SNA App lives in an URSYS monorepo in a directory that begins with `sna-`, for example `sna-myproject`. URSYS ignores these directories in its source control setup. You develop it independently of URSYS, or from within URSYS so you can access the full source control.
 
 The SNA build system requires your source files conform to this directory structure:
 
