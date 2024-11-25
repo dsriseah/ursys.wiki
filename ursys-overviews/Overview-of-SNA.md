@@ -330,8 +330,8 @@ The basic premise of SNA is to let system modules **configure themselves** by in
 To start, here's the directory structure of a hypothetical SNA-based game. Execution starts with **game-boot.ts**, which is the entrypoint for the bundler.
 
 ```
-app-GAMEsource/
-  game-boot.ts      webapp entry point
+app-source/
+  @game-boot.ts      webapp entry point
                     imports game-launch.ts
                     registfolloweders game-launch as SNA module
   client/
