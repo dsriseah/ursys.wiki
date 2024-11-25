@@ -228,16 +228,16 @@ The main entry point usually is limited to selecting **which modules to load** w
 Typically there is a **control module** and several independent **state modules**. For example, this SNA-based game uses `game-boot.ts` for its main app which loads several control+state modules locaed in a `client` subdirectory.
 
 ```
-game-boot.ts
+@game-boot.ts
 client/
   game-launch.ts
   game-mcp.ts
-  game.state.ts
+  game-state.ts
 ```
 
 #### GAME BOOT (main entrypoint)
 
-The `game-boot.ts` file is the entrypoint and looks like this:
+The `@game-boot.ts` file is the entry point and looks like this:
 
 ```ts
 import { SNA } from '@ursys/core';
@@ -356,7 +356,7 @@ app-GAMEsource/
 
 When this game is first loaded into a web browser, the HTML index file loads the bundle.js file which uses **game-boot.ts** as its entry file, as this is the only `.ts` file in the `app-source` directory.
 
-1. **game-boot.ts** loads **game-launch.ts** and registers it as an SNA_Module before calling `SNA.Start()`. 
+1. **@game-boot.ts** loads **game-launch.ts** and registers it as an SNA_Module before calling `SNA.Start()`. 
 2. When **game-launch.ts** is registered, it hooks into the overall SNA Lifecycle system so it can then **load game system modules** for the game. Like `game-boot.ts`, it is hooking into the app lifecycle at `SNA/APP_CONFIG` and `SNA/APP_RUN`.
 3. The game-launch module calls the game **master control program** (MCP) defined in `game-mcp.ts`. This is the system that implements the second lifecycle `SNA_GAME`, and provides its own method to hook into it `HookGamePhase()`. 
 
@@ -367,7 +367,7 @@ At this point, `MCP.Start()` launches its own lifecycle, and the various system 
 
 To summarize:
 
-- `game-boot.ts` handles the main app's lifecycle `SNA`
+- `@game-boot.ts` handles the main app's lifecycle `SNA`
 - `game-launch.ts` loads all the dependency system modules for the game before initializing and starting the game through `game-mcp.ts`
 - `game-mcp.ts` implementsthe secondary lifecycle `SNA_GAME`, through which dependency system modules can hook into directly
 
