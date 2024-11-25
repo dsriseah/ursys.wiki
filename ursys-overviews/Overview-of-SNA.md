@@ -4,6 +4,9 @@ SNA is a **modular realtime webapp system** built on top of the **URSYS** core c
 
 The goal of SNA is to simplify the deployment of webapps being developed within the root directory of a containing URSYS installation. URSYS is a monorepo that gitignores directories within its root directory that begin with `sna-`, `app-`, or `example-`. You can put your own npm project into a suitably-named **subrepo directory** (e.g. `sna-my-cool-game`) and develop it independently of URSYS. At the same time, you can also have access to the full source code of URSYS and expand it as you develop your applications, keeping all codebases relatively independent but also integrated together.
 
+> [!NOTE]
+> See [[SNA Module Patterns]] for additional information about the SNA conventions.
+
 ## Structure of an SNA Application
 
 The SNA build system requires your source files conform to this directory structure:
