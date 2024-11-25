@@ -1,11 +1,12 @@
-## What is SNA?
+##  What is SNA?
 
 SNA is a **modular realtime webapp system** built on top of the **URSYS** core classes and build system. Its name is inspired by [XNA](https://en.wikipedia.org/wiki/Microsoft_XNA), a modular realtime game architecture that was available on Microsoft Windows for the C# programming language. 
 
 The goal of SNA is to simplify the deployment of webapps being developed within the root directory of a containing URSYS installation. URSYS is a monorepo that gitignores directories within its root directory that begin with `sna-`, `app-`, or `example-`. You can put your own npm project into a suitably-named **subrepo directory** (e.g. `sna-my-cool-game`) and develop it independently of URSYS. At the same time, you can also have access to the full source code of URSYS and expand it as you develop your applications, keeping all codebases relatively independent but also integrated together.
 
 > [!NOTE]
-> See [[SNA Module Patterns]] for additional information about the SNA conventions.
+>
+> See [[SNA Module Patterns]] and [[FAQ: SNA]] pages for additional information.
 
 ## Structure of an SNA Application
 
@@ -324,13 +325,15 @@ Note that the name of this phasemachine/lifecycle is **SNA_GAME** to distinguish
 
 ### Chaining Lifecycle Initialization
 
-Here's the directory structure of a hypothetical SNA-based game. Execution starts with **game-boot.ts**, which is the entrypoint for the bundler.
+The basic premise of SNA is to let system modules **configure themselves** by inserting themselves at the right place in a second lifecycle phase controller SNA_GAME (defined above). This requires that the second phase controller is initialized at the right point of the first lifecycle. The following example will try to show this.
+
+To start, here's the directory structure of a hypothetical SNA-based game. Execution starts with **game-boot.ts**, which is the entrypoint for the bundler.
 
 ```
-app-source/
+app-GAMEsource/
   game-boot.ts      webapp entry point
                     imports game-launch.ts
-                    registers game-launch as SNA module
+                    registfolloweders game-launch as SNA module
   client/
     game-launch.ts  imports game-01.ts, render.ts, 
                     texture.ts, visual.ts
@@ -350,19 +353,51 @@ app-source/
     game-01.ts      game setup (hooks 'SNA_GAME/CONSTRUCT', 
                     'SNA_GAME/START', 'SNA_GAME/UPDATE')
 ```
-Here's what happens when this game is first loaded into a web browser:
+
+When this game is first loaded into a web browser, the HTML index file loads the bundle.js file which uses **game-boot.ts** as its entry file, as this is the only `.ts` file in the `app-source` directory.
 
 1. **game-boot.ts** loads **game-launch.ts** and registers it as an SNA_Module before calling `SNA.Start()`. 
 2. When **game-launch.ts** is registered, it hooks into the overall SNA Lifecycle system so it can then **load game system modules** for the game. Like `game-boot.ts`, it is hooking into the app lifecycle at `SNA/APP_CONFIG` and `SNA/APP_RUN`.
 3. The game-launch module calls the game **master control program** (MCP) defined in `game-mcp.ts`. This is the system that implements the second lifecycle `SNA_GAME`, and provides its own method to hook into it `HookGamePhase()`. 
-    - in app lifecycle `SNA/APP_CONFIG`, game-launch invokes `MCP.Init()`
-    - in app lifecycle `SNA/APP_RUN`, game-launch invokes `MCP.Start()`
+
+   - in app lifecycle `SNA/APP_CONFIG`, game-launch invokes `MCP.Init()`
+   - in app lifecycle `SNA/APP_RUN`, game-launch invokes `MCP.Start()`
 
 At this point, `MCP.Start()` launches its own lifecycle, and the various system modules that were loaded by `game-launch.ts` have already hooked their own routines into the various LOAD_ASSETS, CONFIG, DRAW, and UPDATE methods that are defined in the lifecycle. 
+
+To summarize:
+
+- `game-boot.ts` handles the main app's lifecycle `SNA`
+- `game-launch.ts` loads all the dependency system modules for the game before initializing and starting the game through `game-mcp.ts`
+- `game-mcp.ts` implementsthe secondary lifecycle `SNA_GAME`, through which dependency system modules can hook into directly
 
 #### NUANCES
 
 - To share state, any modules can import `game-state.ts` (dependency-free) to access global state like frame rate information, important string constants, etc.
 - The main system modules `render`, `texture`, and `visual` are also top level components that export a variety of methods (e.g. `MakeSprite()` from the visual module). 
 - The `game-01` module is the "stage manager" that creates the specific elements (e.g. ship sprites, background) and keeps them up-to-date. It interacts with the system modules to configure and create various assets related to the gameplay and presentation.
+
+## Runtime Operation
+
+After everything has been set up, the  **sna-mcp** module initializes the game by first executing the phase group **`SNA_GAME/INIT`**, followed by running the game loop-related phase groups `SNA_GAME/LOOP_BEGIN` through `SNA_GAME/LOOP_RENDER`. Here's an example of what the sna-mcp's `Start()` function looks like:
+
+```ts
+import * as GSTATE from './game-state.ts';
+
+async function Start() {
+  // first run the INIT phase group
+  await RunPhaseGroup('SNA_GAME/INIT');
+
+  // set up game timer
+  const { frameRate, framDurMS } = GSTATE.GetTimeState();
+  GAME_TIMER = setInterval(async () => {
+    if (frameRate > 0) {
+      await RunPhaseGroup('SNA_GAME/LOOP_BEGIN');
+      await RunPhaseGroup('SNA_GAME/LOOP_CALC');
+      await RunPhaseGroup('SNA_GAME/LOOP_THINK');
+      await RunPhaseGroup('SNA_GAME/LOOP_RENDER');
+    }
+  }, framDurMS);
+}
+```
 
