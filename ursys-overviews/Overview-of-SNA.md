@@ -225,14 +225,15 @@ Once a module has exported a default SNA definition, it can participate in the S
 
 The main entry point usually is limited to selecting **which modules to load** with what global config. The application-specific logic runs through **hooks to the lifecycle**, typically the `DOM_READY`, `LOAD_ASSETS`, and `APP_CONFIG` phases before `APP_START` is invoked. This ensures that by the time a phase finishes, _all modules hooked to that phase have completed_. For example, as `APP_CONFIG` occurs later than `LOAD_ASSETS`, you can be assured that any code that runs in `APP_CONFIG` can count on all assets being loaded. You can also be sure that by the time `APP_START` is invoked, `APP_CONFIG` has already completed for all other modules so the system as a whole is ready to run.
 
-Typically there is a **control module** and several independent **state modules**. For example, this SNA-based game uses `game-boot.ts` for its main app which loads several control+state modules locaed in a `client` subdirectory.
+Typically there is a **control module** and several independent **state modules**. For example, this SNA-based game uses `game-boot.ts` for its main app which loads several control+state modules located in a `client` subdirectory.
 
 ```
-@game-boot.ts
-client/
-  game-launch.ts
-  game-mcp.ts
-  game-state.ts
+app-source/
+  @game-boot.ts
+  client/
+    game-launch.ts
+    game-mcp.ts
+    game-state.ts
 ```
 
 #### GAME BOOT (main entrypoint)
@@ -389,7 +390,7 @@ async function Start() {
   await RunPhaseGroup('SNA_GAME/INIT');
 
   // set up game timer
-  const { frameRate, framDurMS } = GSTATE.GetTimeState();
+  const { frameRate, frameDurMS } = GSTATE.GetTimeState();
   GAME_TIMER = setInterval(async () => {
     if (frameRate > 0) {
       await RunPhaseGroup('SNA_GAME/LOOP_BEGIN');
@@ -397,7 +398,7 @@ async function Start() {
       await RunPhaseGroup('SNA_GAME/LOOP_THINK');
       await RunPhaseGroup('SNA_GAME/LOOP_RENDER');
     }
-  }, framDurMS);
+  }, frameDurMS);
 }
 ```
 
