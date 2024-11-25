@@ -14,6 +14,7 @@ Welcome to the URSYS Wiki! This is a work in progress, driven by questions from 
 
 * [[Overview of URSYS Goals]]
 * [[Overview of URSYS Architecture]]
+* [[Overview of SNA]]
 * [[Overview of URSYS Separation of Concerns]]
 
 </details>
@@ -44,7 +45,6 @@ Welcome to the URSYS Wiki! This is a work in progress, driven by questions from 
 <details>
 <summary>Other Standards and Practice</summary>
 
-* [[Guide: Sri New Architecture (SNA)]]
 * [[Guide: CGI Coordinate Systems]]
 * [[Guide: Codestyle]]
 * [[Guide: Reporting Bugs]]
