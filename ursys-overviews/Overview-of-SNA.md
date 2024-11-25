@@ -17,7 +17,7 @@ sna-underworld/              - project directory in URSYS root
   @build-underworld.mts      - CLI: node build
   _public/                   - built web app directory
   app-source/                - browser and server source
-    app-main.ts              - entrypoint for the web app
+    @app-main.ts              - entrypoint for the web app
     server-main.mts          - entry point for support server
   app-static/                - asset directory copied "as-is" into _public
     _datapack/               - dataset binary assets (not kept in repo)
@@ -81,12 +81,12 @@ Typescript source files are all located in the `app-source` directory. Files tha
       dom-utils.ts
       game-loop.ts
       store.ts
-    app-main.ts              - entrypoint for the web app
+    @app-main.ts              - entrypoint for the web app
 ```
 
 The SNA AppBuilder considers any `.ts` file in the `app-source` root to be an entry point to pass onto `esbuild`. It **does not scan** subdirectories; this is where you can put your dependent modules for import into the main entry point.
 
-Here's an example of what might go into `app-main.ts`, the entry point for a web application. 
+Here's an example of what might go into `@app-main.ts`, the entry point for a web application. 
 
 ```ts
 import { SNA } from '@ursys/core';
