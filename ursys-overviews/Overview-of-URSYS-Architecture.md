@@ -23,7 +23,7 @@ To make this all work seamlessly, there's a particular way that each type of mod
 ```mermaid
 ```
 
-Main Article: [[Guide: Sri New Architecture (SNA)]] under [SNA Module Hierarchical Patterns](https://github.com/dsriseah/ursys/wiki/Guide:-Sri-New-Architecture-(SNA)#sna-module-hierarchical-patterns)
+Main Article: [[Guide: Sri New Architecture (SNA)]] under [SNA Module Patterns](https://github.com/dsriseah/ursys/wiki/Overview-of-SNA-Modules)
 
 ## Module Calling Conventions
 
