@@ -82,7 +82,7 @@ The SNA dataset client/server is a **default implementation** built on top of a 
 - the `abstract-class-databin` class is the ancestor providing the common set of CRUD+QUERY operations across multiple collection types
 - the Dataset designated by a dataURI has an associated **manifest** object maps dataBins by name to their **platform-dependent storage locations**
 
-While the default protocol is [[Using URSYS Messages | URSYS messaging]], the actual implementation of the above protocol is up to the developer. In our case,  `sna-dataserver.mts` and `sna-dataclient.ts` is our **default implementation** of the dataset concept, and we've approached it as follows:
+While the default protocol is [[URSYS messaging | Using URSYS Messages]], the actual implementation of the above protocol is up to the developer. In our case,  `sna-dataserver.mts` and `sna-dataclient.ts` is our **default implementation** of the dataset concept, and we've approached it as follows:
 
 - the dataset and data operations are conducted over URSYS with the `SYNC:SRV_DSET`, `SYNC:SRV_DATA`, and `SYNC:CLI_DATA` messages
 - the dataURI is **mapped to a directory** on the server's filesystem
