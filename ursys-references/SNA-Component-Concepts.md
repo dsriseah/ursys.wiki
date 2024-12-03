@@ -94,6 +94,6 @@ Briefly, here is what the hook functions do:
 
 Additionally:
 
-- **Subscribe**(evt, callback) - Declared by components that are **subscribable** using the [[EventMachine|EventMachine Concepts]] interface.
+- **Subscribe**(evt, callback) - Declared by components that are **subscribable** using the [[EventMachine Concepts | EventMachine]] interface.
 - **Unsubscribe**(evet, callback) - The mirror function for Subscribe().
 
