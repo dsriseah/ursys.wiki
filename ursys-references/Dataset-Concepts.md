@@ -7,7 +7,7 @@ The API for Datasets is exposed through the modules **sna-dataclient.ts** and **
 ## Component: Dataserver
 _source: sna-dataserver.mts_
 
-The **dataserver** is a [[SNA Component Concepts | SNA Cmponent]] that receives URSYS `SYNC` messages for "whole dataset" and "data CRUD+Query" operations from multiple **dataclients** on the web. The dataserver is the single source of truth for data; client-based data operations are synchronized to and from the dataserver in normal `sync` mode. 
+The **dataserver** is a [[SNA Component | SNA Component Concepts ]] that receives URSYS `SYNC` messages for "whole dataset" and "data CRUD+Query" operations from multiple **dataclients** on the web. The dataserver is the single source of truth for data; client-based data operations are synchronized to and from the dataserver in normal `sync` mode. 
 
 #### Dataserver Configuration
 
@@ -35,7 +35,7 @@ The `SYNC:SRV_DSET` and `SYNC:SRV_DATA` protocols are designed to be independent
 ## Component: Dataclient
 _source: sna-dataclient.ts_
 
-The **dataclient** is a [[SNA Component Concepts | SNA Cmponent]] that sends URSYS `SYNC` messages to select datasets to use and perform "data CRUD+QUERY" operations on the various databins in the dataset. It also receives update messages when the dataserver updates. 
+The **dataclient** is a [[SNA Component | SNA Component Concepts]] that sends URSYS `SYNC` messages to select datasets to use and perform "data CRUD+QUERY" operations on the various databins in the dataset. It also receives update messages when the dataserver updates. 
 
 #### Dataclient Configuration
 
