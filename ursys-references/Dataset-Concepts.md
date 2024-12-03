@@ -20,7 +20,7 @@ The **dataserver** is a [[SNA Component | SNA Component Concepts ]] that receive
 - `SYNC:SRV_DATA` handles "databin CRUDQ" operations declared in `DataSyncOp` on a provided optional `dataURI`; data operations default to the "selected dataset". Current operations are `CLEAR`, `GET`, `ADD`, `UPDATE`, `WRITE`, `DELETE`, `REPLACE`, `FIND` and `QUERY`.
 
 #### Dataserver Direct API
-In addition to the message-based API, DataSet provides direct API methods. These are currently unused as the dataclient interface doesn't use them, but mentioning it as a possible way to expand operations in the future.
+In addition to the message-based API, DataSet provides direct API methods. These are currently unused, but are provided for future server-side dataset access.
 
 - LoadDataset()
 - CloseDataset()
