@@ -178,8 +178,8 @@ Introducing **ViewCore**! Previously, only AppCore modules were allowed to talk 
 ## Further Reading
 
 - [[Using DataCore]]
-- [[Using AppCore]]
-- [[Using PhaseMachine]]
+- [[AppCore Concept]]
+- [[PhaseMachine Concepts]]
 - [[Using EventMachine]]
 - [[Using URSYS Messages]]
 - [[Using React with URSYS]]

@@ -7,7 +7,7 @@ An object that exposes read-only status properties and methods to control them. 
 In URSYS, a DataCore module implement single source of truth access to a set of "core data" that is persisted across user sessions. See [[Using DataCore]].
 
 #### AppCore or AC-Module
-In URSYS, AppCore modules are similar ViewModels in the MVVM pattern, providing a "bridge" between the View components (e.g. React) and Model (e.g. DataCore) concerns to centralize operation and action. See [[Using AppCore]]
+In URSYS, AppCore modules are similar ViewModels in the MVVM pattern, providing a "bridge" between the View components (e.g. React) and Model (e.g. DataCore) concerns to centralize operation and action. See [[AppCore Concept]]
 
 #### Method
 A named block of code (e.g. a named function) that is accessed as a property on an object or interface. 
@@ -38,5 +38,5 @@ There is also State, which is data that is used to support runtime operation of 
 
 #### State / ViewState
 Loosely, State is the other stuff that helps control the **runtime operations** of an application. In URSYS, we try to make the distinction between different kinds of State.
-* **Current Lists** and **Dictionaries** - URSYS Collection Managers (e.g. the PIECES manager in GEMSTEP) provide a guaranteed up-to-date list of everything, anytime you request it. This ensured through the use of [[URSYS LifeCycle via PhaseMachine|Using PhaseMachine]], which dictates the order of operations.
+* **Current Lists** and **Dictionaries** - URSYS Collection Managers (e.g. the PIECES manager in GEMSTEP) provide a guaranteed up-to-date list of everything, anytime you request it. This ensured through the use of [[URSYS LifeCycle via PhaseMachine|PhaseMachine Concepts]], which dictates the order of operations.
 * **ViewState** is data that is implementation-specific to the rendering system in use. For a user interface implemented with React, it corresponds to `props` and `state` and any local variables required to maintain it. For a step-based simulation, ViewState might correspond to the displaylists that drive renderpasses by WebGL. In URSYS, we tend to use a transformation step to batch these operations separately in a compute-efficient manner, and also to not pollute our data with junk that makes it hard to port to other systems. 

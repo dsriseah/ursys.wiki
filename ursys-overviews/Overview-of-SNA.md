@@ -118,8 +118,8 @@ import { SNA } from '@ursys/core';
 This example sets the "global configuration" object and then registers a built-in component called `MOD_DataClient` before calling `SNA.Start()`. The Start method does several things:
 
 1. hooks itself to the APP Lifecycle
-2. calls `PreConfig` on all registered SNA Modules, which gives each module access to the GlobalConfig set earlier.
-3. calls `PreHook` on all registered SNA Modules, which gives each module a chance to add themselves to the APP Lifecycle.
+2. calls `PreConfig` on all registered SNA Components, which gives each module access to the GlobalConfig set earlier.
+3. calls `PreHook` on all registered SNA Components, which gives each module a chance to add themselves to the APP Lifecycle.
 4. runs all the defined phases in the APP Lifecycle, one after the other
 
 After this, the application is running.
@@ -217,7 +217,7 @@ In the above example, `SNA_AddModule(f:Function), SNA_PreConfig(void)` and `SNA_
 Here's the complete interface for declaring an SNA Module:
 
 ```ts
-interface I_SNA_Module {
+interface SNA_ComponentProps {
   AddModule: addModule => void,        // needs to register additional modules
   PreConfig: () => void,     // during app init, get global config obj
   PreHook: () => void,       // needs to register lifecycle hooks,

@@ -77,7 +77,7 @@ In React class components, the constructor is used for first initialization of s
     this.state = WIZCORE.State();
   }
 ```
-The `WIZCORE` appcore is using [[AppStateMgr|Using AppStateMgr]] to initialize state with this code:
+The `WIZCORE` appcore is using [[AppStateMgr|AppState Concepts]] to initialize state with this code:
 ```ts
 // ac-wizcore.ts
 
@@ -389,7 +389,7 @@ export default URComment;
 
 ## Appendix: Lifecycle Notes
 
-URSYS controls its lifecycle from application load to start with [[Phase Hooks|Using PhaseMachine]]. One of the most used ones in any module is to tap into a `LOAD_ASSETS` that happens very early in system initialization, even before React renders anything. 
+URSYS controls its lifecycle from application load to start with [[Phase Hooks|PhaseMachine Concepts]]. One of the most used ones in any module is to tap into a `LOAD_ASSETS` that happens very early in system initialization, even before React renders anything. 
 ```ts
 /** lifecycle hook **/
 
