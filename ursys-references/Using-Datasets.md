@@ -4,8 +4,15 @@ A **Dataset** consists of several **DataBins** that have a unique `binID` name a
 
 The API for Datasets is exposed through the modules **sna-dataclient.ts** and **sna-dataserver.mts**. Synchronization is maintained from the server's instance of the loaded dataset with the client's copy. From the client's perspective, data mutations use a **write followed by notify** pattern that is accessible through an URSYS `EventMachine` pub/sub interface. Data reads, by comparison, use **read from cached dataset** which is guaranteed to be "up to date" at time of request. 
 
-## TODO LIST
 
+
+
+---
+<details>
+<summary>
+
+## TODO LIST
+</summary>
 
 #### @run-sna.mts
 - [X] uses SNA to build a project directory
@@ -23,13 +30,13 @@ The API for Datasets is exposed through the modules **sna-dataclient.ts** and **
 #### sna-dataserver
 - [X] exports SNA_MOD PreHook for 'EXPRESS_READY'
 - [X] handles 'SYNC:SRV_DATA' and 'SYNC:SRV_DSET'
-- [ ] receives dataURI from configured project info
-- [ ] can load or generate manifest from dataURI
-- [ ] can initialize dataset from manifest
-- [ ] can manage multiple datasets loaded
-- [ ] can load dataset object from disk
-- [ ] can serialize dataset object to disk
-- [ ] implements DATASET and DATA operations through protocol
+- [X] receives dataURI from configured project info
+- [X] can load or generate manifest from dataURI
+- [X] can initialize dataset from manifest
+- [X] can manage multiple datasets loaded
+- [X] can load dataset object from disk
+- [X] can serialize dataset object to disk
+- [X] implements DATASET and DATA operations through protocol
 
 #### app.ts
 - [X] imports SNA client module
@@ -41,25 +48,29 @@ The API for Datasets is exposed through the modules **sna-dataclient.ts** and **
 - [X] invokes SNA.Start() to kick stuff off
 
 #### sna-web.ts
+
 - [X] registers sna-dataclient as an SNA_MOD
 - [X] hook DOM_READY for SNA_NetConnect()
 - [X] hook NET_CONNECT for hot module reloading
 - [X] implements SNA_Start() export as Start()
 
 #### sna-dataclient
+
 - [X] exports SNA_MOD PreHook for 'NET_DATASET'
 - [ ] can get session dataURI
 - [ ] can submit session authToken to request dataset
 - [ ] can determine syncmode from response
-- [ ] can initialize dataset instance from getDataset()
+- [X] can initialize dataset instance from getDataset()
 - [ ] handle SYNC:CLI_DATA protocol conditionally syncmode
-- [ ] provides means to select dataset by dataURI
-- [ ] provides CRUDQ interface for dataset and its databins
+- [X] provides means to select dataset by dataURI
+- [X] provides CRUDQ interface for dataset and its databins
 - [ ] provides eventmachine notify pubsub 
 
 #### dc-comments
 - [X] exports SNA_MOD PreHook for 'LOAD_DATA'
 - [X] exports SNA_MOD PreConfig to receive GlobalConfig
-- [ ] select dataURI and open 'comments' ItemList 
+- [X] select dataURI and open 'comments' ItemList 
 - [ ] provide methods for performing comment data manipulation
 - [ ] provide eventmachine notify pubsub
+
+</details>
