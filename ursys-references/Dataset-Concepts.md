@@ -49,7 +49,7 @@ The `SYNC:SRV_DSET` and `SYNC:SRV_DATA` protocols for data operations will rely 
 
 #### Dataclient Direct API
 
-There is no message API that is exposed for users, as the direct API is suitable. Behind the scenes, however, the dataclient makes use of the `SYNC:DSET` and `SYNC:DATA` protocols to talk to the dataserver.
+There is no message API that is exposed for users, as the direct API is suitable. Behind the scenes, however, the dataclient sends `SYNC:SRV_DSET` and `SYNC:SRV_DATA` messages to talk to the dataserver and receives `SYNC:CLI_DATA` messages to synchronize its dataset instance.
 
 The following methods assume that the selected dataset was set through `PreConfig` as `dataURI`
 
@@ -66,7 +66,17 @@ The following methods assume that the selected dataset was set through `PreConfi
 - Subscribe(evt, callback)
 - Unsubscribe(evt, callback)
 
-In the default case syncMode==`sync`, these calls are routed to the **dataserver** but changes are not applied locally until the server sends a `SYNC:CLI_DATA` message. As all web apps using the dataclient module implement this message, this ensure that everyone receives the same change.
+In the default case `syncMode=='sync'`, these calls are routed to the **dataserver** but changes are not applied locally until the server sends a `SYNC:CLI_DATA` message. As all web apps using the dataclient module implement this message, this ensure that everyone receives the same change.
+
+#### (TBD) Accessing Other Datasets through DataClient
+
+In the future it will be possible to access read-only datasets by specifying `syncMode=='sync-ro'`, but in the meantime it's possible to use `DatasetAdapter.getDataObj(dataURI)` to request the dataset object associated with the dataURI, subject to (TBD) access control.
+
+The DataClient also specifies two implemented methods:
+- `async DS_RemoteFind(dataURI, binID, matchCrit?)` to **find** matching items in specified dataURI/binID
+- `async function DS_RemoteQuery( dataURI, binID, query?)` to **query** matching items and return them in a **RecordSet**. 
+
+The latter is intended to be used for accessing **read-only** shared data across the dataset server, subject to (TBD) access controls.
 
 ## Dataset Portability
 
