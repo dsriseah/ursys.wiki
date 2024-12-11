@@ -12,7 +12,7 @@ By comparison, SNA is an opionated set of application structures that builds on 
 2. SNA coordinates order-sensitive operations through prefined **lifecycles** through PhaseMachine, which improves **separation of concerns** when writing a self-contained "feature" module.
 3. SNA provides a **defined directory structure**, which you pass as a path to `SNA_Build( path )` and the entire server+app+messaging system starts without additional configuration.
 4. SNA provides **hot module reloading** on change to assets in the server, client, or assets folder.
-5. SNA defines a **chained module initialization mechanism** through its `SNA_Module` definition, helping avoid circular dependencies.
+5. SNA defines a **chained module initialization mechanism** through its `SNA_Component` definition, helping avoid circular dependencies.
 6. SNA defines a standard **module-level pub/sub** interface through EventMachine as well as normal `export`.
 
 Additionally, SNA leverages existing URSYS capabilities

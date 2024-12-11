@@ -13,6 +13,9 @@ The goal of SNA is to simplify the deployment of webapps being developed within 
 >
 > See [[SNA Module Patterns]] and [[FAQ: SNA]] pages for additional information.
 
+> [!TIP]
+> A **SNA Component** is a special module that knows how to participate in the SNA lifecycle. Any code module that does `export default SNA.NewComponent(...)` at the end of a SNA Component. If this is not present, then it's a regular javascript module. At times module and component may be used interchangeably; future versions of the library will likely change the name to avoid confusion.
+
 ## Structure of an SNA Application
 
 An SNA App lives in an URSYS monorepo in a directory that begins with `sna-`, for example `sna-myproject`. URSYS ignores these directories in its source control setup. You develop it independently of URSYS, or from within URSYS so you can access the full source control.
@@ -202,23 +205,24 @@ SNA provides the `HookPhase(hookSelector, callback)` method. The `hookSelector` 
 
 ### 5. Declaring Modules
 
-To participate in the SNA Lifecycle, a module must **export** an instance of the `SNA_Module` support class. For example, the game launcher is an SNA_Module that declares itself as follows. 
+To participate in the SNA Lifecycle, a module must **export** an instance of the `SNA_Component` support class. For example, the game launcher is an SNA_Component that declares itself as follows. 
 
 ```ts
-export default SNA.DeclareModule('Launcher', {
+export default SNA.NewComponent('my_component_module', {
   AddModule: SNA_AddModule,  // needs to register additional modules
   PreConfig: SNA_PreConfig,  // during app init, get global config obj
   PreHook: SNA_PreHook       // needs to register lifecycle hooks
 });
 ```
 
-In the above example, `SNA_AddModule(f:Function), SNA_PreConfig(void)` and `SNA_Prehook(void)` are all function callbacks. 
+> [!NOTE]
+> In the above example, `SNA_AddComponent(f:Function), SNA_PreConfig(void)` and `SNA_Prehook(void)` are all function callbacks that you provide.
 
-Here's the complete interface for declaring an SNA Module:
+Here's the complete interface for declaring an SNA Component:
 
 ```ts
 interface SNA_ComponentProps {
-  AddModule: addModule => void,        // needs to register additional modules
+  AddComponent: addFunction => void,        // needs to register additional modules
   PreConfig: () => void,     // during app init, get global config obj
   PreHook: () => void,       // needs to register lifecycle hooks,
   Subscribe:  (evt, notifyCB) => void, // subscribe to module events
@@ -230,7 +234,7 @@ Once a module has exported a default SNA definition, it can participate in the S
 
 ### 6. Bootstrapping an SNA App
 
-The main entry point usually is limited to selecting **which modules to load** with what global config. The application-specific logic runs through **hooks to the lifecycle**, typically the `DOM_READY`, `LOAD_ASSETS`, and `APP_CONFIG` phases before `APP_START` is invoked. This ensures that by the time a phase finishes, _all modules hooked to that phase have completed_. For example, as `APP_CONFIG` occurs later than `LOAD_ASSETS`, you can be assured that any code that runs in `APP_CONFIG` can count on all assets being loaded. You can also be sure that by the time `APP_START` is invoked, `APP_CONFIG` has already completed for all other modules so the system as a whole is ready to run.
+The main entry point usually is limited to selecting **which components to load** with what global config. The application-specific logic runs through **hooks to the lifecycle**, typically the `DOM_READY`, `LOAD_ASSETS`, and `APP_CONFIG` phases before `APP_START` is invoked. This ensures that by the time a phase finishes, _all modules hooked to that phase have completed_. For example, as `APP_CONFIG` occurs later than `LOAD_ASSETS`, you can be assured that any code that runs in `APP_CONFIG` can count on all assets being loaded. You can also be sure that by the time `APP_START` is invoked, `APP_CONFIG` has already completed for all other modules so the system as a whole is ready to run.
 
 Typically there is a **control module** and several independent **state modules**. For example, this SNA-based game uses `game-boot.ts` for its main app which loads several control+state modules located in a `client` subdirectory.
 
@@ -259,7 +263,7 @@ import * as MOD_Launcher from './client/game-launch';
 
 #### GAME LAUNCH
 
-The `game-launch.ts` file is what loads all the components needed to run the game. It is itself an SNA_Module, as are `render-mgr`, `texture-mgr`, `visual-mgr`, and `games/05-test-controls` imports.
+The `game-launch.ts` file is what loads all the components needed to run the game. It is itself an SNA_Component, as are `render-mgr`, `texture-mgr`, `visual-mgr`, and `games/05-test-controls` imports.
 
 ```ts
 import { SNA } from '@ursys/core';
@@ -293,7 +297,7 @@ export default SNA.DeclareModule('Launcher', {
 });
 ```
 
-In the **GAME BOOT** section prior, the `game-boot.ts` file is registering `game-launch.ts` as an SNA_Module. After the `SNA.Start()` method is called, `game-launch.ts` has its AddModule, PreConfig, PreHook methods called so it too can add its own modules and participate in the lifecycle.
+In the **GAME BOOT** section prior, the `game-boot.ts` file is registering `game-launch.ts` as an SNA_Component. After the `SNA.Start()` method is called, `game-launch.ts` has its AddModule, PreConfig, PreHook methods called so it too can add its own modules and participate in the lifecycle.
 
 ## Using Multiple Lifecycles
 
@@ -364,7 +368,7 @@ app-source/
 
 When this game is first loaded into a web browser, the HTML index file loads the bundle.js file which uses **game-boot.ts** as its entry file, as this is the only `.ts` file in the `app-source` directory.
 
-1. **@game-boot.ts** loads **game-launch.ts** and registers it as an SNA_Module before calling `SNA.Start()`. 
+1. **@game-boot.ts** loads **game-launch.ts** and registers it as an SNA_Component before calling `SNA.Start()`. 
 2. When **game-launch.ts** is registered, it hooks into the overall SNA Lifecycle system so it can then **load game system modules** for the game. Like `game-boot.ts`, it is hooking into the app lifecycle at `SNA/APP_CONFIG` and `SNA/APP_RUN`.
 3. The game-launch module calls the game **master control program** (MCP) defined in `game-mcp.ts`. This is the system that implements the second lifecycle `SNA_GAME`, and provides its own method to hook into it `HookGamePhase()`. 
 
