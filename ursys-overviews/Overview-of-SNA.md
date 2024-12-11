@@ -203,7 +203,7 @@ The **PhaseMachine** executes each of these "phases" in order, waiting for each 
 
 SNA provides the `HookPhase(hookSelector, callback)` method. The `hookSelector` is a string formatted as `machine/phase`. The `machine` parameter is the name of the PhaseMachine you want to hook into, and `phase` is either a phasegroup or phaseid defined in that particular PhaseMachine.  For example, a web client module will call `SNA.HookPhase('SNA/LOAD_ASSETS', MyHookFunction)` in its `PreHook()` function. 
 
-### 5. Declaring Modules
+### 5. Declaring SNA Component Modules
 
 To participate in the SNA Lifecycle, a module must **export** an instance of the `SNA_Component` support class. For example, the game launcher is an SNA_Component that declares itself as follows. 
 
