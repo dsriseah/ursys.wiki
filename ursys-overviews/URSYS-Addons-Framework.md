@@ -1,3 +1,6 @@
+> [!TIP]
+> For a quickstart developing your own addons, see [ursys-x-sna-addon](https://github.com/dsriseah/ursys-x-sna-addon)
+
 ## Concept
 
 Addons live in the `_ur_addons` directory as "mini projects" that can import the `@ursys/core` library and build more specialized features. They're designed for both command line and browser use. 
