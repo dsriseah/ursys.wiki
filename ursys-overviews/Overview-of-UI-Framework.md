@@ -38,7 +38,7 @@ In an SNA App, there are two runtime entry points: the `<script>` tag in the `in
       index.html         .. copied from index.html as-is
 ```
 
-#### Minimal `index.html`
+#### minimal `index.html`
 
 ``` html
 <!DOCTYPE html>
@@ -56,7 +56,7 @@ In an SNA App, there are two runtime entry points: the `<script>` tag in the `in
 </html>
 ```
 
-#### Minimal `app.ts`
+#### minimal `app.ts`
 
 This is transpiled by esbuild to `js/app.js` and loaded by `index.html` using a deferred script. Deferred scripts are parsed asynchronously as fast as possible, but invoked only after the DOM has completed rendered. This is important for both ensuring non-blocking asset loads and ensuring that our application has a stable DOM before any dependent code runs.
 ```ts
@@ -90,6 +90,7 @@ See the source in `app-source/ur-view/router.ts` to see how it uses the `data-*`
 ## Views
 
 Views are html fragments that have a **root div** with optional **data attributes** that the router uses to sideload additional assets. Here is an example:
+#### minimal `netcreate.html` view
 ``` html
 <!-- #netcreate view -->
 <div id="netcreate" data-viewcss="netcreate" data-viewjs="nc-bundle">
@@ -124,6 +125,7 @@ The scripting environment in the html fragments is used for attaching runtime pr
 
 This is an example implementation of the `<nc-login>` component used in the `#netcreate` html fragment above.
 
+#### minimal `nc-login.ts` webcomponent
 ```ts
 class NCLoginControl extends HTMLElement {
   validator: Validator;
@@ -177,3 +179,4 @@ class NCLoginControl extends HTMLElement {
   }
 }
 ```
+This example is largely for showing how the event and props are set up, and doesn't make full use of the features of Web Component. I have a [web component cheatsheet](https://dsriseah.com/memo/webdev/web-components/) that distills my understanding of it.
