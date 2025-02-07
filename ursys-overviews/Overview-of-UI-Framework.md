@@ -39,7 +39,8 @@ In an SNA App, there are two runtime entry points: the `<script>` tag in the `in
 ```
 
 #### Minimal `index.html`
-````html
+
+``` html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -54,7 +55,9 @@ In an SNA App, there are two runtime entry points: the `<script>` tag in the `in
 
 </html>
 ```
+
 #### Minimal `app.ts`
+
 This is transpiled by esbuild to `js/app.js` and loaded by `index.html` using a deferred script. Deferred scripts are parsed asynchronously as fast as possible, but invoked only after the DOM has completed rendered. This is important for both ensuring non-blocking asset loads and ensuring that our application has a stable DOM before any dependent code runs.
 ```ts
 import { DeclareComponents, AttachRouter } from './ur_view';
@@ -75,14 +78,93 @@ globalThis.UR = UR; // make UR available to html fragments
 Navigating to a **hash** will load an **html fragment** from the correspondingly named **view file** (an html fragment) in `public/views/`, loading it dynamically and replacing the `shell-view` container with its contents. This preserves the running state of the Javascript engine between route changes.
 
 - The main `app-static/index.html` has a **container div** with the id `shell-view`
-
+- The router source is located in `app-source/ur-view/router.ts`
 
 ## Views
 
+Views are html fragments that have a **root div** with optional **data attributes** that the router uses to sideload additional assets. Here is an example:
+``` html
+<!-- #netcreate view -->
+<div id="netcreate" data-viewcss="netcreate" data-viewjs="nc-bundle">
+  <div class="header-row">
+    <div class="header-left">NetCreateLogo</div>
+    <nc-login></nc-login>
+  </div>
+</div>
+
+<!-- optional script for setup -->
+<script>
+  if (UR) {
+    const PR = UR.ConsoleStyler('fragment', 'TagPink');
+    console.log(...PR('UR is defined!!!'));
+  }
+  const login = document.querySelector('nc-login');
+  const validatorModule = {
+    decodeToken: token => {}
+  };
+  login.validator = validatorModule;
+</script>
+```
+
+NOTES:
 - The html fragment can make use of **[web components](https://developer.mozilla.org/en-US/docs/Web/API/Web_components)** that are declared in the `app-source/ur_view` module.
 - The html fragment has a **root element** that uses `data-viewcss` and `data-viewjs` attributes to sideload CSS from the same directory in `app-static/views`, and additional bundles in in the `public/js` directory at runtime.
 - The html fragment can also include **<script>** tags for per-view javascript initialization. These scripts can access URSYS modules through `globalThis.UR` and any other modules that are so-defined in the main `app.js` bundle.
-
-## Runtime Configuration 
-
+ 
 The scripting environment in the html fragments is used for attaching runtime props to Web Components for data binding purposes. This isn't ideal, but the URVIEW system tries to stay **pure vanilla** without needing runtime transformations. 
+
+## Web Components
+
+This is an example implementation of the `<nc-login>` component used in the `#netcreate` html fragment above.
+
+```ts
+class NCLoginControl extends HTMLElement {
+  validator: Validator;
+
+  constructor() {
+    super();
+    // create shadow DOM
+    const shadow = this.attachShadow({ mode: 'open' });
+    shadow.innerHTML = `
+    <div class="--NCLoginControl">
+      <span>type your login token</span>
+      <input name="sessionToken" type="text" placeholder="CLASSID-PROJID-CODE" />
+      <button>LOGIN</button>
+    </div>
+    `;
+    // attach event listeners
+    const input = shadow.querySelector('input');
+    input.addEventListener('input', this.onInput.bind(this));
+    const button = shadow.querySelector('button');
+    button.addEventListener('click', this.onSubmit.bind(this));
+    // add styling
+    const style = document.createElement('style');
+    style.textContent = ``;
+    shadow.appendChild(style);
+    // is UR available?
+    if (globalThis.UR) {
+      console.log('UR is available');
+    }
+  }
+
+  /** handle change events locally for 
+  onInput(e: Event) {
+    const input = e.target as HTMLInputElement;
+    const token = input.value;
+    if (this.validator) {
+      console.log('validating token');
+      const data = this.validator.decodeToken(token);
+      const hint = data.error ? data.hint : 'valid token';
+      input.title = hint;
+    }
+  }
+
+  /** handle data submission */
+  onSubmit() { ... }
+
+  /** STATIC: assign web component to custom tag */
+  static DeclareCustomElement(tag: string = 'nc-login') {
+    customElements.define(tag, NCLoginControl);
+  }
+}
+```
