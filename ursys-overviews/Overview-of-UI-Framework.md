@@ -81,9 +81,11 @@ Example hash routes:
 - `localhost/#netcreate`
 - `localhost:8080/#netcreate`
 
-Other Notes
-- The main `app-static/index.html` has a **container div** with the id `shell-view`
-- The router source is located in `app-source/ur-view/router.ts`
+The router fires on two window events:
+- `window.addEventListener('hashchange', m_RouteHash)`;
+- `window.addEventListener('load', m_RouteHash);
+
+See the source in `app-source/ur-view/router.ts` to see how it uses the `data-*` attributes to sideload additional CSS and JS files.
 
 ## Views
 
