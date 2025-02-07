@@ -77,6 +77,11 @@ globalThis.UR = UR; // make UR available to html fragments
 
 Navigating to a **hash** will load an **html fragment** from the correspondingly named **view file** (an html fragment) in `public/views/`, loading it dynamically and replacing the `shell-view` container with its contents. This preserves the running state of the Javascript engine between route changes.
 
+Example hash routes:
+- `localhost/#netcreate`
+- `localhost:8080/#netcreate`
+
+Other Notes
 - The main `app-static/index.html` has a **container div** with the id `shell-view`
 - The router source is located in `app-source/ur-view/router.ts`
 
