@@ -89,7 +89,15 @@ See the source in `app-source/ur-view/router.ts` to see how it uses the `data-*`
 
 ## Views
 
-Views are html fragments that have a **root div** with optional **data attributes** that the router uses to sideload additional assets. Here is an example:
+Views are used to define **application layout** of key areas and components, so it's easy to see the structure of the main system areas. 
+
+> [!TIP]
+> Complexity is pushed into into **custom web components** that (hopefully) follow URSYS code practices of distinguishing between data, derived data, ui state, app state, operations, and user actions. Additionally, components should follow the reactive pattern for updates when a data operation is performed instead of optimistically assuming that the change worked.
+
+Technically, views are html fragments that have a **root div** with optional **data attributes** that the router uses to sideload additional assets. 
+
+
+Here is an example:
 #### minimal `netcreate.html` view
 ``` html
 <!-- #netcreate view -->
