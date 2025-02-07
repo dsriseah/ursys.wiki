@@ -147,7 +147,9 @@ class NCLoginControl extends HTMLElement {
     }
   }
 
-  /** handle change events locally for 
+  /** handle change events locally for input control
+   *  calls validator if one is set
+   */
   onInput(e: Event) {
     const input = e.target as HTMLInputElement;
     const token = input.value;
