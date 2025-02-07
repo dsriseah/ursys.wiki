@@ -179,4 +179,4 @@ class NCLoginControl extends HTMLElement {
   }
 }
 ```
-This example is largely for showing how the event and props are set up, and doesn't make full use of the features of Web Component. I have a [web component cheatsheet](https://dsriseah.com/memo/webdev/web-components/) that distills my understanding of it.
+This example is largely for showing how the event and props are set up, and doesn't make full use of the features of Web Component. I made a [web component cheatsheet](https://dsriseah.com/memo/webdev/web-components/) that distills my initial understanding of how it works.
