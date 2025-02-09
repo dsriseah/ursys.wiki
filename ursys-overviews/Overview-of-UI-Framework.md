@@ -186,7 +186,7 @@ class NCLoginControl extends HTMLElement {
 ```
 This example is largely for showing how the event and props are set up, and doesn't make full use of the features of Web Component. I made a [web component cheatsheet](https://dsriseah.com/memo/webdev/web-components/) that distills my initial understanding of how it works.
 
-### Adding a Custom Web Component to VIEWLIB
+#### Adding a Custom Web Component to VIEWLIB
 
 To add a custom webcomponent to VIEWLIB, create this boilerplate in `app-source/viewlib/webc` and name it as you want the custom tag to be declared:
 ```ts
