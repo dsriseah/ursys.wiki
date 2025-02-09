@@ -182,11 +182,38 @@ class NCLoginControl extends HTMLElement {
 
   /** handle data submission */
   onSubmit() { ... }
-
-  /** STATIC: assign web component to custom tag */
-  static DeclareCustomElement(tag: string = 'nc-login') {
-    customElements.define(tag, NCLoginControl);
-  }
 }
 ```
 This example is largely for showing how the event and props are set up, and doesn't make full use of the features of Web Component. I made a [web component cheatsheet](https://dsriseah.com/memo/webdev/web-components/) that distills my initial understanding of how it works.
+
+### Adding a Custom Web Component to VIEWLIB
+
+To add a custom webcomponent to VIEWLIB, create this boilerplate in `app-source/viewlib/webc` and name it as you want the custom tag to be declared:
+```ts
+export default class MyCustomElement extends HTMLElement {
+  constructor() {
+    super();
+    const shadow = this.attachShadow({ mode: 'open' });
+    shadow.innerHTML = ``;
+    const style = document.createElement('style');
+    style.textContent = ``;
+    shadow.appendChild(style);
+  }
+}
+```
+The name you pick for the file will be used to **define the custom tag**. For example:
+- filename: `my-component.ts`
+- defined as `<my-component>`
+
+The filename has to follow the [valid custom element name spec](https://html.spec.whatwg.org/multipage/custom-elements.html#valid-custom-element-name); in short, the pattern is to use two lowercase strings with a hyphen between them.
+
+All *top-level* files declared in the `app-source/viewlib/webc` directory that match the pattern will be defined in the auto-generated file `auto-webc-imports.ts`. They are not declared by default; you must use the VIEWLIB method `DeclareComponents()` to do that. You can see the example in `app-source/app.ts`:
+
+```ts
+import { DeclareComponents, AttachRouter } from './viewlib';
+
+(async () => {
+  DeclareComponents();
+  AttachRouter(document.getElementById('shell-view'));
+})();
+```
