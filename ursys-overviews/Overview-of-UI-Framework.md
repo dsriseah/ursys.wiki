@@ -188,9 +188,10 @@ This example is largely for showing how the event and props are set up, and does
 
 #### Adding a Custom Web Component to VIEWLIB
 
-To add a custom webcomponent to VIEWLIB, create this boilerplate in `app-source/viewlib/webc` and name it as you want the custom tag to be declared:
+First create a file that exports a subclasser of HTMLElement. Put this file in `app-source/viewlib/webc` and name it as you want the custom tag to be declared:
 ```ts
-export default class MyCustomElement extends HTMLElement {
+/// BOILERPLATE EXAMPLE ///
+class MyCustomElement extends HTMLElement {
   constructor() {
     super();
     const shadow = this.attachShadow({ mode: 'open' });
@@ -200,6 +201,7 @@ export default class MyCustomElement extends HTMLElement {
     shadow.appendChild(style);
   }
 }
+export default MyCustomElement;
 ```
 The name you pick for the file will be used to **define the custom tag**. For example:
 - filename: `my-component.ts`
