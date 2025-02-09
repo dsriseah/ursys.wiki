@@ -209,7 +209,9 @@ The name you pick for the file will be used to **define the custom tag**. For ex
 
 The filename has to follow the [valid custom element name spec](https://html.spec.whatwg.org/multipage/custom-elements.html#valid-custom-element-name); in short, the pattern is to use two lowercase strings with a hyphen between them.
 
-All *top-level* files declared in the `app-source/viewlib/webc` directory that match the pattern will be defined in the auto-generated file `auto-webc-imports.ts`. They are not declared by default; you must use the VIEWLIB method `DeclareComponents()` to do that. You can see the example in `app-source/app.ts`:
+All *top-level* files declared in the `app-source/viewlib/webc` directory that match the pattern will be defined in the auto-generated file `auto-webc-imports.ts`. 
+
+To make the web components available for use, you must use the VIEWLIB method `DeclareComponents()`. You can see the example in `app-source/app.ts`:
 
 ```ts
 import { DeclareComponents, AttachRouter } from './viewlib';
