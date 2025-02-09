@@ -28,7 +28,7 @@ In an SNA App, there are two runtime entry points: the `<script>` tag in the `in
           auto-webc-imports.ts .. auto-generated registration module
           nc-login.ts          .. custom HTMLElement mapped to <nc-login>
     app-static/                SNA assets copied as-is to public
->>>   index.html               .. imports js/app.js to initialize app
+>>>   index.html               .. define page layout, load js bundle
       css/                     .. css files
       views/                   .. views loaded by hashrouter
         myview.html            .. html fragment routed to #myview
