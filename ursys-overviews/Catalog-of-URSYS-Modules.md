@@ -7,7 +7,7 @@ This is a running list of old code to port into the URSYS library, either as a c
 - **VSENV** CLI - a script that runs within VSCODE to check environment (nodejs version, machine architecture)
 - **Net** Addon - implementing refactored URNET server-client support for websockets, http+websockets, and unix domain sockets.
 
-Being developed as part of NetCreate ITEST (2023).
+Being developed as part of NetCreate ITEST (2023) and MEME (2024)
 
 - **Commenting** - commenting database system WIP
 - **Templating** - project data management, customizable by end users to set app-level settings within a domain
