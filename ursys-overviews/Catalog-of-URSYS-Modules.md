@@ -12,9 +12,9 @@ Being developed as part of NetCreate ITEST (2023) and MEME (2024)
 
 - **Commenting** - commenting database system WIP
 - **Templating** - project data management, customizable by end users to set app-level settings within a domain
-- **Dataset** - an addressable universal persisted data storage area for templates, runtime data, assets
+- **[[Dataset | Dataset Concepts]]** - an addressable universal persisted data storage area for templates, runtime data, assets
 - **Authentication** - authenticate a user's identity, granting also **Permissions** to Dataset assets, including admin
-- **Viewlib** - a plain JS/HTML/CSS UI based on custom Web Components, to be used for Admin and App UI
+- **[[Viewlib | Overview-of-UI-Framework]]** - a plain JS/HTML/CSS UI based on custom Web Components, to be used for Admin and App UI
 
 Testing Modules
 
