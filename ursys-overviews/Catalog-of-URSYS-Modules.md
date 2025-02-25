@@ -9,8 +9,11 @@ This is a running list of old code to port into the URSYS library, either as a c
 
 Being developed as part of NetCreate ITEST (2023).
 
-- **Commenting** Addon - commenting database system WIP
-- **Templating** Addon - project data management, customizable by end users to set app-level settings within a domain
+- **Commenting** - commenting database system WIP
+- **Templating** - project data management, customizable by end users to set app-level settings within a domain
+- **Dataset** - an addressable universal persisted data storage area for templates, runtime data, assets
+- **Authentication** - authenticate a user's identity, granting also **Permissions** to Dataset assets, including admin
+- **Viewlib** - a plain JS/HTML/CSS UI based on custom Web Components, to be used for Admin and App UI
 
 Testing Modules
 
@@ -50,6 +53,7 @@ NetCreate implements a group-editable network graph.
 - **Electron Build System** - This is kind of interesting in how it uses Webpack to do its bidding
 - **Electron** aka **App Versions** - This might still be worth porting over, but would need a huge rework with the build system
 - **SVG Renderer** - This is what draws the MEME model, might have some stuff worth pulling out though it's not that sophisticated. The nested box renderer might be worthwhile to make universal.
+- **Screenshot Manager** - Handle load/save of screenshots from web browsers
 
 ### [GEM-STEP](https://embodiedplay.org/) (2019)
 
