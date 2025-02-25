@@ -6,7 +6,7 @@ This is a running list of old code to port into the URSYS library, either as a c
 - **UR HTTPS** Core - adding secure server-compatible operation via HTTPS and websocket upgrades.
 - **VSENV** CLI - a script that runs within VSCODE to check environment (nodejs version, machine architecture)
 - **[[URNET | URSYS-Network-Concepts]]** - implementing refactored URNET server-client support for websockets, http+websockets, and unix domain sockets.
-- **[[SNA | Overview-of-SNA]] ** - simplified client/server setup with URNET and component-based lifecycle
+- **[[SNA | Overview-of-SNA]]** - simplified client/server setup with URNET and component-based lifecycle
 
 Being developed as part of NetCreate ITEST (2023) and MEME (2024)
 
