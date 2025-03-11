@@ -75,3 +75,41 @@ getltemList(listName): ItemList // return ItemList
 
 // other types are to be implemented as needed
 ```
+
+**RecordSet** (`class-data-recordset.ts`) is a query-enabled object from the `Databin.query()` method. The query method shares the same **search criteria** as the `Databin.find()` method:
+```ts
+type SearchOptions {
+  preFilter?: (items: UR_Item[]) => UR_Item[];
+  missingFields?: string[];
+  hasFields?: string[];
+  matchCount?: number; // when set, limits the number of matches
+  matchExact?: MatchObj;
+  matchRange?: RangeObj;
+  postFilter?: (items: UR_Item[]) => UR_Item[];
+}
+```
+The difference between `query` and `find` is that the former returns the `RecordSet` object, whereas the latter return an array of Items.
+
+To use the RecordSet object:
+```ts
+// basic access
+.getItems()        // return result items[]
+.getStats()        // return recordset stats 
+.getSrcltems()     // return original itemset
+
+// chainable methods
+.sort(sortOpts)      // return a sorted recordset
+.format(formatOpts)  // make derived recordset
+.analyze(testOpts)   // add groups, stats to recordset
+.reset()             // reset RecordSet to source
+.paginate(pageSize)  // define page structure
+.goPage(pageNum)     // set index
+.nextPage()          // set index++ 
+.prevPage()          // set index--
+.getPage()           // return items in page index
+.getPagelndex()      // return current page index
+.getPageCount()      // get total pages
+.getPageSize()       // get num of items per page
+.isLastPage()        // true if last page
+.isFirstPage()       // true if first page
+```
