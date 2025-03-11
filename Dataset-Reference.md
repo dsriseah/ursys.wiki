@@ -33,22 +33,45 @@ off(eventName, eventListenerFunc): OpResult
 notify(eventName, dataObj): OpResult
 ```
 
-**DatasetAdapter** (`abstract-dataset-adapter.ts`) is a client-side bridge that converts Dataset API calls to whatever a dataset server requires. In our default implementation, this is using URSYS messages `SYNC:SRV_DSET` and `SYNC:SRV_DATA`. It's used by SNA DataClient to send/receive commands.
+**DatasetAdapter** (`abstract-dataset-adapter.ts`) is a **client-side bridge** that converts Dataset API calls to whatever a dataset server requires. In our default implementation, this is using URSYS messages `SYNC:SRV_DSET` and `SYNC:SRV_DATA`. It's used by SNA DataClient to send/receive commands.
 ```ts
-
-selectDataset(dataURI): Promise<DatasetRes> // make this dataset available to me
-execDataset(datasetReq): Promise<DatasetRes> // client req dataset operation
-getDataObj(dataURI?): Promise<DatasetObj> // fetch the whole dataset object
-syncData(syncReq): Promise<DataSyncRes> // normal databin operation
-handleError(errData): Promise<any> // generic error handler?
+selectDataset(dataURI): Promise<DatasetRes> // load dataset 
+execDataset(datasetReq): Promise<DatasetRes> // request dataset operation
+getDataObj(dataURI?): Promise<DatasetObj> // fetch dataset object
+syncData(syncReq): Promise<DataSyncRes> // request databin operation
+handleError(errData): Promise<any> // default handler for dataserver errors
 ```
-The list of syncData request operations mirror the DataBin API
+The list of syncData request operations mirror the DataBin API, and is defined in `dataset.ts`
 ```
 ADD      UPDATE   WRITE   DELETE   REPLACE
 CLEAR    GET      FIND    QUERY
 ```
-The list of execDataset requests mirror ops for whole Dataset API
+The list of execDataset requests mirror ops for whole Dataset API, and is defined in `dataset.ts`
 ```
 LOAD             UNLOAD          PERSIST  
 GET_MANIFEST     GET_DATA
+```
+
+**Dataset** (`class-data-dataset.ts`) implements our notion of a **collection of named bins with objects that have ids**. It's a manager that is designed for eventual optimized realtime data storage, providing several ways to serialize/deserialize access to data on both clients and server.
+```ts
+// dataset create and modify
+_getDataObj(): DataSetObj       // return Dataset obj
+_setFromDataObj(datasetObj)     // set Dataset from obj
+_serializeToJSON()              // return JSON string
+_deserializeFromJSON(json)      // deserialize from JSON
+getManifest(): ManifestObj      // return manifest for dataset
+getDataBin(binName, binType)    // get obj with DataBin API
+createDataBin(binName, binType) // add a databin
+deleteDataBin(binName)          // delete a databin
+
+// placeholder bin housekeeping
+openDataBin(binName, binType)   // could allocate mem
+closeDataBin(binName)           // could deallocate mem
+
+// placeholder type-specific databin
+createltemList(listName, opts)  // create an ItemList
+clearltemList(listName)         // remove all items in itemlist
+getltemList(listName): ItemList // return ItemList      
+
+// other types are to be implemented as needed
 ```
