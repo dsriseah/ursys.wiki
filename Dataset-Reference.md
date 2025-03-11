@@ -98,16 +98,18 @@ To use the RecordSet object:
 .getSrcltems()     // return original itemset
 
 // chainable methods
+.format(formatOpts)  // return new derived recordset
 .sort(sortOpts)      // return a sorted recordset
-.format(formatOpts)  // make derived recordset
 .analyze(testOpts)   // add groups, stats to recordset
 .reset()             // reset RecordSet to source
+
+// pagination methods
 .paginate(pageSize)  // define page structure
 .goPage(pageNum)     // set index
 .nextPage()          // set index++ 
 .prevPage()          // set index--
 .getPage()           // return items in page index
-.getPagelndex()      // return current page index
+.getPageIndex()      // return current page index
 .getPageCount()      // get total pages
 .getPageSize()       // get num of items per page
 .isLastPage()        // true if last page
