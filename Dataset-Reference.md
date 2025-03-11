@@ -1,39 +1,18 @@
-(SERVER) **DataObjAdapter** (`abstract-dataobj-adapter.ts`) is the mediator between the Dataset API and the underlying storage mechanism used to persist data between sessions. It is an abstract class implemented by `sna-dataobj-adapter` for the server to (1) interpret `SYNC` requests from clients and (2) do the necessary platform-specific actions to execute requests.
+## Items are Objects with an ID
+
+The **UR_Item** is an object with an id and any number of additional properties. It's efined in `dataset.ts` as something like:
 ```ts
-// manifest
-abstract getManifest(dataURI): Promise<UR_ManifestObj>
-// whole dataset
-abstract readDatasetObj(dataURI): Promise<DS_DatasetObj>
-abstract writeDatasetObj(dataURI, datasetObj): Promise<any>
-// dataset bins
-abstract readDataBinObj(dataURI, binID): Promise<any>
-abstract writeDataBinObj(dataURI, bindID, dataObj): Promise<any>
+{ 
+   _id: string;
+   [key:string]:any;
+}
 ```
 
-(CLIENT) **DatasetAdapter** (`abstract-dataset-adapter.ts`) is a **client-side bridge** that converts Dataset API calls to whatever a dataset server requires. In our default implementation, this is using URSYS messages `SYNC:SRV_DSET` and `SYNC:SRV_DATA`. It's used by SNA DataClient to send/receive commands.
-```ts
-selectDataset(dataURI): Promise<DatasetRes> // load dataset 
-execDataset(datasetReq): Promise<DatasetRes> // request dataset operation
-getDataObj(dataURI?): Promise<DatasetObj> // fetch dataset object
-syncData(syncReq): Promise<DataSyncRes> // request databin operation
-handleError(errData): Promise<any> // default handler for dataserver errors
-```
-DataClients send `SYNC` messages to the DataServer for interpretation and execution. 
-The list of **syncData** (see method above) request operations mirror the DataBin API, and is defined in `dataset.ts`
-```
-ADD      UPDATE   WRITE   DELETE   REPLACE
-CLEAR    GET      FIND    QUERY
-```
-The list of **execDataset** (see method above) requests mirror ops for whole Dataset API, and is defined in `dataset.ts`
-```
-LOAD             UNLOAD          PERSIST  
-GET_MANIFEST     GET_DATA
-```
-> [!NOTE]
-> The DataClient writes its operations to the DataServer, which eventually sends an `SYNC:CLI_DATA` message that will update the local instance of Dataset. As common wisdom suggests, client write operations should not assume that the change has happened right after the remote write operation, but instead subscribe to databin changes.
+## DataBins are Item Collections with CRUD methods
 
+**DataBin** (`abstract-data-databin.ts`) is the template class for implementing a "collection of objects with unique ids". To implement a new databin type, you extend this class (e.g. `ItemList`).
 
-**DataBin** (`abstract-data-databin.ts`) is the template class for implementing a "collection of objects with unique ids" in the DATASET paradigm. To implement a new databin type, you extend this class.
+Each DataBin implementation has to implement the following methods:
 ```ts
 // universal collection methods
 abstract add(items): { added, error }
@@ -56,7 +35,9 @@ off(eventName, eventListenerFunc): OpResult
 notify(eventName, dataObj): OpResult
 ```
 
-**Dataset** (`class-data-dataset.ts`) implements our notion of a **collection of named bins with objects that have ids**. It's a manager that is designed for eventual optimized realtime data storage, providing several ways to serialize/deserialize access to data on both clients and server.
+## Datasets manage a Collection of DataBins
+
+**Dataset** (`class-data-dataset.ts`) implements our notion of a **collection of named DataBins** or different types. Each dataset is associated with a **DataURI**, an address and identifier for the collection of databins. 
 ```ts
 // dataset create and modify
 _getDataObj(): DataSetObj       // return Dataset obj
@@ -79,6 +60,8 @@ getltemList(listName): ItemList // return ItemList
 
 // other types are to be implemented as needed
 ```
+
+## RecordSets are results of DataBin Queries
 
 **RecordSet** (`class-data-recordset.ts`) is a query-enabled object from the `Databin.query()` method. The query method shares the same **search criteria** as the `Databin.find()` method:
 ```ts
@@ -119,3 +102,39 @@ To use the RecordSet object:
 .isLastPage()        // true if last page
 .isFirstPage()       // true if first page
 ```
+
+## Adapters implement low-level Dataset and DataBin APIs for cross-platform independence
+
+(SERVER) **DataObjAdapter** (`abstract-dataobj-adapter.ts`) is the mediator between the Dataset API and the underlying storage mechanism used to persist data between sessions. It is an abstract class implemented by `sna-dataobj-adapter` for the server to (1) interpret `SYNC` requests from clients and (2) do the necessary platform-specific actions to execute requests.
+```ts
+// manifest
+abstract getManifest(dataURI): Promise<UR_ManifestObj>
+// whole dataset
+abstract readDatasetObj(dataURI): Promise<DS_DatasetObj>
+abstract writeDatasetObj(dataURI, datasetObj): Promise<any>
+// dataset bins
+abstract readDataBinObj(dataURI, binID): Promise<any>
+abstract writeDataBinObj(dataURI, bindID, dataObj): Promise<any>
+```
+
+(CLIENT) **DatasetAdapter** (`abstract-dataset-adapter.ts`) is a **client-side bridge** that converts Dataset API calls to whatever a dataset server requires. In our default implementation, this is using URSYS messages `SYNC:SRV_DSET` and `SYNC:SRV_DATA`. It's used by SNA DataClient to send/receive commands.
+```ts
+selectDataset(dataURI): Promise<DatasetRes> // load dataset 
+execDataset(datasetReq): Promise<DatasetRes> // request dataset operation
+getDataObj(dataURI?): Promise<DatasetObj> // fetch dataset object
+syncData(syncReq): Promise<DataSyncRes> // request databin operation
+handleError(errData): Promise<any> // default handler for dataserver errors
+```
+DataClients send `SYNC` messages to the DataServer for interpretation and execution. 
+The list of **syncData** (see method above) request operations mirror the DataBin API, and is defined in `dataset.ts`
+```
+ADD      UPDATE   WRITE   DELETE   REPLACE
+CLEAR    GET      FIND    QUERY
+```
+The list of **execDataset** (see method above) requests mirror ops for whole Dataset API, and is defined in `dataset.ts`
+```
+LOAD             UNLOAD          PERSIST  
+GET_MANIFEST     GET_DATA
+```
+> [!NOTE]
+> The DataClient writes its operations to the DataServer, which eventually sends an `SYNC:CLI_DATA` message that will update the local instance of Dataset. As common wisdom suggests, client write operations should not assume that the change has happened right after the remote write operation, but instead subscribe to databin changes.
