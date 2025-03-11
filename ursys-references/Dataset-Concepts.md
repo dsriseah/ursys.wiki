@@ -1,3 +1,5 @@
+_note: this is more of a design doc that tracks the evolution of the system_
+
 New to URSYS in 2024 is the **Dataset** architecture for managing a set of related data collections under one address.
 
 A **Dataset** consists of several **DataBins** that have a unique `binID` name and a `binType`. A client application can request a particular Dataset by specifying its `dataURI` and authentication credentials. After the dataset request succeeds, the client can then perform CRUD, Search, and Query operations on any given DataBin by specifying its `binID` and operation.
