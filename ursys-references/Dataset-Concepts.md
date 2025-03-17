@@ -6,6 +6,36 @@ A **Dataset** consists of several **DataBins** that have a unique `binID` name a
 
 The API for Datasets is exposed through the modules **sna-dataclient.ts** and **sna-dataserver.mts**. Synchronization is maintained from the server's instance of the loaded dataset with the client's copy. From the client's perspective, data mutations use a **write followed by notify** pattern that is accessible through an URSYS `EventMachine` pub/sub interface. Data reads, by comparison, use **read from cached dataset** which is guaranteed to be "up to date" at time of request. 
 
+## Core Architecture
+_New as of March 17, 2025_
+
+> [!NOTE]
+> This is the reworked dataset architecture, taking the newly clarified idea of a **layered schema metadata architecture** into account for defining properties in settings. It further defines the high-level relationship of `_schemaID` and `_storageMap` properties to a dataset.
+
+Core Concepts
+- **datasets** that are defined by a `dataURI`, `_schemaID`, and `_storageMap`  that distinguishes between different kinds of schemas: entity, collection, manifest, etc. It is a collection of nested data objects.
+- **schema registry** is a module that stores/loads schema definitions
+- **storage map registry** is a module that manifest files by `_storageMap` 
+- **dataset registry** is a module that manages the "live dataset collection" consisting of different named collections of objects (aka a **data-group**), loading/saving datasets from the `dataURI` and the selected `_storageMap`.
+
+Supporting Concepts
+- **base schema** is a data structure defines **groups** of **named properties** with a **type**, which is defined as YAML. These schemas are identified by a `_schemaID`
+- **object mapper** is a module that serializes/deserializes data objects. It also validates data objects based on a schema defined schema registry.
+- **storage mapper** is a module that loads/saves serialized data objects to the `dataURI`  according to the `_storageMap` in use, using a **storage adapter**
+- **storage adapter** is a platform-specific module that converts the `dataURI` into an addressable persistance object (e.g. a folder of files in a filesystem, or an AWS thingy)
+- **UI renderer** is a module which creates a property editor that is capable for combining **layered metadata** on top of the base schema, reading/writing data objects according to the schema. Our new system is based on generated web components.
+
+Additionally, the client-server architecture imposes additional modules
+
+- **server dataset manager** - this is the registry that serves clients request a particular dataset providing `dataURI` with optional `_schemaID`, and `_storageMap`. The server can implement various **dataset protocol listeners** to handle different connection types. The default protocol listener is URSYS messaging `SYNC:SRV_DSET` and `SYNC:SRV_DATA` over a web socket.
+- **client dataset manager** - this is a mirror of the server version, capable of running independently in the browser or synchronized via a **dataset protocol connector**. The default protocol connector uses URSYS messaging, dispatching `SYNC:SRV_DSET` and `SYNC:SRV_DATA` over a web socket, and receiving synchronization state via `SYNC:CLI_DATA` from the web socket.
+
+NOTE: The connection is authenticated based on the URSYS **connection authentication** protocol followed by the **user credentials **that determine **permissions and access control**, which is a separate system but is expected to be checked by the server dataset manager
+
+```
+--- REFERENCE MATERIAL FOLLOWS ---
+```
+
 ## Component: Dataserver
 _source: sna-dataserver.mts_
 
