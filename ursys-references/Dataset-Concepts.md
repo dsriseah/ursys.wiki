@@ -30,7 +30,7 @@ Additionally, the client-server architecture imposes additional modules
 - **server dataset manager** - this is the registry that serves clients request a particular dataset providing `dataURI` with optional `_schemaID`, and `_storageMap`. The server can implement various **dataset protocol listeners** to handle different connection types. The default protocol listener is URSYS messaging `SYNC:SRV_DSET` and `SYNC:SRV_DATA` over a web socket.
 - **client dataset manager** - this is a mirror of the server version, capable of running independently in the browser or synchronized via a **dataset protocol connector**. The default protocol connector uses URSYS messaging, dispatching `SYNC:SRV_DSET` and `SYNC:SRV_DATA` over a web socket, and receiving synchronization state via `SYNC:CLI_DATA` from the web socket.
 
-NOTE: The connection is authenticated based on the URSYS **connection authentication** protocol followed by the **user credentials **that determine **permissions and access control**, which is a separate system but is expected to be checked by the server dataset manager
+NOTE: The connection is authenticated based on the URSYS **connection authentication** protocol followed by the **user credentials** that determine **permissions and access control**, which is a separate system but is expected to be checked by the server dataset manager
 
 ```
 --- REFERENCE MATERIAL FOLLOWS ---
