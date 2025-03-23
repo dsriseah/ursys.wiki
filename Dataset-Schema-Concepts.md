@@ -1,4 +1,4 @@
-(WIP)
+## Work in Progress
 
 Currently, the property editor work refactors the NetCreate template-schema code into distinct concerns. The original implementation is a kitchen sink collection of ad-hoc properties, types, ui settings, and saved values.
 
@@ -130,3 +130,12 @@ commentPrompts:
         help: 'Can you tell me more about ... '
         feedback: ''
 ```
+---
+## Extensions
+
+There are special metaproperty keys that begin with an underscore:
+
+- `schemaVersion` specifies a string that all files must match
+- Optional `_key` specifies that the following properties are all to be stored in this key. The values currently specified are `TypeDefs`, `PropertyDefs`, and `LayoutDefs`.
+
+It may be necessary to add annotations like `_typeof` inside **values** dictionaries
