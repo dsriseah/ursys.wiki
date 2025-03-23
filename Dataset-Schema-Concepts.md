@@ -1,6 +1,6 @@
 ## Work in Progress
 
-Currently, the property editor work refactors the NetCreate template-schema code into distinct concerns. The original implementation is a kitchen sink collection of ad-hoc properties, types, ui settings, and saved values.
+The upcoming **property editor** work required refactoring NetCreate's template-schema code into distinct concerns. 
 
 I've defined a YAML-based file structure that declares:
 - a **base schema**, declaring **types and enums** and **named groups** of **named properties** 
