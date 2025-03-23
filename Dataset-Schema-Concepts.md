@@ -135,7 +135,7 @@ commentPrompts:
 
 There are special metaproperty keys that begin with an underscore:
 
-- `schemaVersion` specifies a string that all files must match
+- `_schemaVersion` specifies a string that all files must match
 - Optional `_key` specifies that the following properties are all to be stored in this key. The values currently specified are `TypeDefs`, `PropertyDefs`, and `LayoutDefs`.
 
 It may be necessary to add annotations like `_typeof` inside **values** dictionaries
