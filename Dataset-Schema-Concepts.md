@@ -24,6 +24,7 @@ The actual values are stored in separate files that use the above schema to vali
 # derived from base, props
 'layout-edge',           # ui layout metatdata
 'layout-node',
+'layout-proj',           
     
 # derived from base, props
 'values-comment-prompts' # stored values
@@ -137,5 +138,7 @@ There are special metaproperty keys that begin with an underscore:
 
 - `_schemaVersion` specifies a string that all files must match
 - Optional `_key` specifies that the following properties are all to be stored in this key. The values currently specified are `TypeDefs`, `PropertyDefs`, and `LayoutDefs`.
+- `_groupMeta` is used when the collection itself needs description independent of its properties
 
-It may be necessary to add annotations like `_typeof` inside **values** dictionaries
+IN THE FUTURE:
+- It may be necessary to add annotations like `_typeof` inside **values** dictionaries
