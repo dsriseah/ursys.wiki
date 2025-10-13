@@ -22,4 +22,7 @@ Additionally, SNA leverages existing URSYS capabilities
 9. **DATASET** provides data services over URNET with automatic synchronization.
 
 ## Q. What's the easiest way to set up an SNA project?
-See [[Guide: SNA App Minimal Tooling]]
+
+Clone the [Example SNA NodeJS](https://github.com/dsriseah/example-sna-nodejs) repository and follow the instructions in the README.
+
+There are a lot of annoying Typescript configuration things that are handled by this repo.
