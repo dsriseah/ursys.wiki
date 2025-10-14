@@ -30,6 +30,7 @@ Welcome to the URSYS Wiki! This is a work in progress, driven by questions from 
 * [[Guide: Debugging Memory Usage]]
 * [[Guide: Securing URSYS]]
 * [[Guide: Ubuntu Server Administration]]
+* [[Procedure: Creating Releases]]
 
 </details>
 
