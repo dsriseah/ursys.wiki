@@ -37,6 +37,9 @@ You'll see output that looks something like this:
 
 In the output text, the webserver is running on `localhost:3000` and you can open that in a web browser.
 
+### Learning More
+
+URSYS is a framework for developing code ideas that can be packaged into a library, so it is both a collection of build utilities and a monorepo-like package development system that shares a common codebase. The Wiki page [[Basics: Using URSYS]] gets into more examples, but URSYS is more useful as a testing platform than it is a deployable library.
 
 ### Detailed Installation
 - **[MacOS](Installation-on-MacOS)**
