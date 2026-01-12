@@ -31,6 +31,13 @@ After ensuring that `git` and `nvm` are installed correctly, follow the instruct
 3. Open the integrated terminal (`ctrl ~`), type: `nvm use; npm ci`
 4. Run the test app with `npm run example`
 
+You'll see output that looks something like this:
+
+<img width="840" height="438" alt="image" src="https://github.com/user-attachments/assets/4355a7f8-9321-4ab2-9935-994b5e6a1f06" />
+
+In the output text, the webserver is running on `localhost:3000` and you can open that in a web browser.
+
+
 ### Detailed Installation
 - **[MacOS](Installation-on-MacOS)**
 - **[Ubuntu](Installation-on-Digital-Ocean)** (on Digital Ocean)
