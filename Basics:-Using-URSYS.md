@@ -46,7 +46,7 @@ tbd
 The root directory contains:
 
 1. The URSYS "Core" (`_ur` directory) Runtime
-2. URSYS "AddOns" (`_ud_addons` directory)
+2. URSYS "AddOns" (`_ur_addons` directory)
 3. Apps (any directory in the root directory beginning with `app-`)
 
 
