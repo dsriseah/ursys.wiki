@@ -26,8 +26,8 @@ The Live environment is dependent on configuration files that are tailored for d
 After ensuring that `git` and `nvm` are installed correctly, follow the instructions for your specific system:
 
 1. From the terminal: `git clone https://github.com/dsriseah/ursys.git`
-2. Open **Visual Studio Code** and remove `-example` from the end of the `ursys.code-workspace-example` file.
-2. Use "Open Workspace" to open `ursys.code-workspace` project file.
+2. cd to the `ursys` directory and remove remove `-example` from the end of the `ursys.code-workspace-example` file.
+2. Open **Visual Studio Code**, then use "Open Workspace" to open `ursys.code-workspace` project file you just renamed.
 3. Open the integrated terminal (`ctrl ~`), type: `nvm use; npm ci`
 4. Run the test app with `npm run example`
 
